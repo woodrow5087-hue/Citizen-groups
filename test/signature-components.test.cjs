@@ -8,6 +8,7 @@ const Session=require('../foundation2/member-session.js');
 const Today=require('../foundation2/today-model.js');
 const AppState=require('../rally-one-app-state.js');
 
+const commands=(page,name)=>{const sel='[data-command="'+name+'"]';return [...page.querySelectorAll(sel),...[...page.querySelectorAll('template')].flatMap(t=>[...t.content.querySelectorAll(sel)])];};
 const now=new Date('2026-11-26T12:00:00Z');
 const conversation={status:'ok',unreadCount:3};
 const ui={name:'Alex',campus:'north',memberships:{group:true,team:true}};
@@ -119,8 +120,8 @@ test('Signature Today remains a read-only projection of canonical commitments, d
  assert.equal(page.querySelector('.priority h2').textContent,vm.primary.title);
  assert.equal(page.querySelectorAll('.responsibility').length,vm.secondary.length);
  assert.equal(page.querySelectorAll('.schedule a.event[data-route]').length,vm.schedule.length);
- assert.equal(page.querySelectorAll('[data-command=leader]').length,vm.leaderIds.length,'Leader follow-ups cannot be lost behind a two-card visual simplification');
- for(const item of [vm.primary,...vm.secondary].filter(Boolean))assert.ok(page.querySelector('[data-command="'+item.command+'"]'));
+ assert.equal(commands(page,'leader').length,vm.leaderIds.length,'Leader follow-ups cannot be lost behind a two-card visual simplification');
+ for(const item of [vm.primary,...vm.secondary].filter(Boolean))assert.ok(commands(page,item.command).length,'Actual primary or contextual response for '+item.id);
  for(const item of vm.schedule){
   const control=page.querySelector('[data-return-focus="agenda-'+item.id+'"]');
   assert.equal(control.getAttribute('data-route'),item.id==='group'?'groups':'team');
@@ -141,7 +142,9 @@ test('Signature All Set follows real saved responses, leaving optional unread an
  assert.ok(page.querySelector('.sig-completion--complete'));
  assert.equal(page.querySelector('.greeting h1').textContent,'You’re all set.');
  assert.equal(page.querySelectorAll('[data-command]').length,0);
- assert.match(page.querySelector('a.utility[href="?screen=connect"]').textContent,/3 new group messages/);
+ assert.equal(page.querySelector('a.community').getAttribute('href'),'?screen=connect&thread=group');
+ assert.equal(page.querySelector('a.community').dataset.unread,'3');
+ assert.match(page.querySelector('a.community').textContent,/3 New group messages/);
  assert.doesNotMatch(page.body.textContent,/Reading Set|\b\d+%|\bOnline\b/);
 });
 
@@ -165,9 +168,9 @@ test('Signature Today escapes member, commitment, receipt and optional source te
   primary:{...vm.primary,title:payload,detail:payload,label:payload},secondary:vm.secondary.map(item=>({...item,label:payload,title:payload})),
   schedule:vm.schedule.map(item=>({...item,status:payload})),passage:payload},payload));
  assert.equal(page.querySelector('[onerror],script'),null);
- assert.equal(page.querySelector('.member-context button').textContent,payload);
+ assert.equal(page.querySelector('.profile-entry').textContent,payload);
  assert.equal(page.querySelector('.receipt').textContent,payload);
- assert.equal(page.querySelector('.sig-today-cover img').getAttribute('src'),'../assets/campuses/central.jpg');
+ assert.equal(page.querySelector('.priority-photo img').getAttribute('src'),'../assets/campuses/central.jpg');
 });
 
 test('Signature gallery has no application engine/store imports and primitives cannot perform IO',()=>{

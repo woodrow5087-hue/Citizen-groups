@@ -1,84 +1,110 @@
-/* Approved Adaptive Today V2: literal visual roles scoped to Today.
-   Geometry may grow for real copy/enlarged text; no clipping of information. */
+/* Approved Adaptive Today V2, corrected within the same presentation lane.
+   All type scales with the root size; cuts/photographs never clip controls. */
 body.signature-mode{background:#e5ded3}
-.shell.signature-shell{background:#f7efe4;--sig-ivory:#f7efe4;--sig-ink:#242424;--sig-red:#d91f29;--sig-paper:#fff9ef;--sig-muted:#6e6359;padding-top:16px}
+.shell.signature-shell{--sig-shell-inset:15px;--sig-ivory:#f7efe4;--sig-ink:#242424;--sig-red:#d91f29;--sig-paper:#fff9ef;--sig-muted:#6e6359;background:#f7efe4;padding-top:8px}
 .shell.signature-shell .header{background:#f7efe4;color:#242424;padding-top:env(safe-area-inset-top);min-height:44px}
-.shell.signature-shell .brand{color:#242424;font:900 25px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-1.5px}
+.shell.signature-shell .brand{color:#242424;font:900 23px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-1.5px}
 .shell.signature-shell .header-actions :is(button,a),.shell.signature-shell .preview-tools>summary{background:#fff9ef;color:#242424;border:1px solid #d7c9b9}
 .shell.signature-shell .header-actions :is(button,a){border-radius:50%}
+.shell.signature-shell .header-actions .member-help{display:none}
 .shell.signature-shell .preview-avatar{background:#fff9ef;color:#242424}
-.shell.signature-shell .adaptive-today{font:1rem -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#242424;background:#f7efe4;padding:0;min-width:0}
+.shell.signature-shell .adaptive-today{font:1rem/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#242424;background:#f7efe4;padding:0;min-width:0;overflow-wrap:anywhere}
 .shell.signature-shell .adaptive-today *{box-sizing:border-box}
 .shell.signature-shell .adaptive-today :is(h1,h2,p){margin:0}
-.shell.signature-shell .adaptive-today h1{font:bold 2rem/1.12 Georgia,serif;letter-spacing:-1.5px;color:#242424;overflow-wrap:anywhere}
-.shell.signature-shell .adaptive-today .greet{margin:8px 0 12px}
-.shell.signature-shell .adaptive-today .member-context{margin:3px 0;gap:4px 10px}
-.shell.signature-shell .adaptive-today .member-context button{color:#242424;min-height:44px;background:transparent;border:0;border-bottom:1px solid #d7c9b9;font:700 0.8125rem/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:3px 0}
-.shell.signature-shell .adaptive-today .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.5rem,100%),1fr));gap:10px}
+.shell.signature-shell .adaptive-today h1{font:bold 1.75rem/1.08 Georgia,serif;letter-spacing:-1.1px;color:#242424;overflow-wrap:anywhere;min-width:0;flex:1}
+.shell.signature-shell .adaptive-today .greet{margin:4px 0 10px}
+.shell.signature-shell .adaptive-today .receipt:not(:empty){margin:4px 0 8px;padding:5px 9px;font-size:.75rem;line-height:1.4}
+.shell.signature-shell .adaptive-today .welcome-line{display:flex;align-items:center;gap:8px;min-width:0}
+.shell.signature-shell .adaptive-today .profile-entry{color:#242424;min-height:44px;min-width:44px;max-width:30%;border:0;border-bottom:1px solid #d7c9b9;background:transparent;font:750 .75rem/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif;padding:3px;overflow-wrap:anywhere}
+.shell.signature-shell .adaptive-today .member-context{display:block;margin:0;font-size:.75rem;line-height:1.5;color:#6e6359}
+.shell.signature-shell .adaptive-today .member-context span{font-weight:650;margin-left:6px}
+.shell.signature-shell .adaptive-today .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8.5rem,100%),1fr));gap:8px}
 .shell.signature-shell .adaptive-today .wide{grid-column:1/-1}
-.shell.signature-shell .adaptive-today .tile{display:block;min-width:0;border:0;border-radius:22px;padding:15px;position:relative;background:#fff9ef;color:#242424;box-shadow:0 3px 9px #4a352214;margin:0;overflow-wrap:anywhere;isolation:isolate}
-.shell.signature-shell .adaptive-today .tile h2{font:bold 1.3125rem/1.15 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.7px;margin:7px 0;color:inherit;overflow-wrap:anywhere}
-.shell.signature-shell .adaptive-today .tile p{font-size:1rem;line-height:1.4;color:inherit}
-.shell.signature-shell .adaptive-today .eyebrow{font-size:0.6875rem;line-height:1.4;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;color:inherit}
+.shell.signature-shell .adaptive-today .tile{display:block;min-width:0;border:0;border-radius:20px;padding:12px;position:relative;background:#fff9ef;color:#242424;box-shadow:0 3px 9px #4a352214;margin:0;overflow-wrap:anywhere;isolation:isolate}
+.shell.signature-shell .adaptive-today .tile h2{font:800 1.125rem/1.16 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.5px;margin:5px 0;color:inherit;overflow-wrap:anywhere}
+.shell.signature-shell .adaptive-today .tile p{font-size:.8125rem;line-height:1.4;color:inherit}
+.shell.signature-shell .adaptive-today .eyebrow{font-size:.6875rem;line-height:1.35;font-weight:750;letter-spacing:1px;text-transform:uppercase;color:inherit}
 .shell.signature-shell .adaptive-today .red{color:#b71824}
-.shell.signature-shell .adaptive-today .muted{color:#6e6359;font-size:0.8125rem;line-height:1.4}
-.shell.signature-shell .adaptive-today .dark,.shell.signature-shell .adaptive-today .community,.shell.signature-shell .adaptive-today .hero{background:#242424;color:#fff9ef}
-.shell.signature-shell .adaptive-today .hero{min-height:160px}
-.shell.signature-shell .adaptive-today .hero::before{content:'';position:absolute;inset:0 0 0 44%;background:linear-gradient(90deg,#242424,transparent 60%),url('signature-assets/adaptive/hero.jpg') center/cover;z-index:-1;border-radius:0 22px 22px 0}
-.shell.signature-shell .adaptive-today .hero h2{font:bold 1.875rem/1.03 Georgia,serif;max-width:70%;margin:8px 0}
+.shell.signature-shell .adaptive-today .route-preview-card .route-stage-label{color:#8f2125}
+.shell.signature-shell .adaptive-today .muted{color:#6e6359;font-size:.75rem;line-height:1.4}
+.shell.signature-shell .adaptive-today :is(.dark,.community,.hero){background:#242424;color:#fff9ef}
+.shell.signature-shell .adaptive-today .priority{min-height:142px;border-radius:20px 20px 6px 20px}
+.shell.signature-shell .adaptive-today .priority :is(.eyebrow,h2,p){position:relative;z-index:1;max-width:80%}
+.shell.signature-shell .adaptive-today .priority h2{font-size:1.375rem;margin:5px 0 3px}
+.shell.signature-shell .adaptive-today .priority--rsvp h2{font-family:Georgia,serif;font-size:1.5rem}
+.shell.signature-shell .adaptive-today .priority-photo{position:absolute;inset:0 0 0 45%;width:auto;height:auto;z-index:-1;overflow:hidden;border-radius:0 20px 6px 0;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.shell.signature-shell .adaptive-today .priority-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.shell.signature-shell .adaptive-today .priority-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#242424 0%,#24242440 65%,#24242415)}
+.shell.signature-shell .adaptive-today .priority::after{content:'';position:absolute;right:0;bottom:0;width:28px;height:28px;background:#d91f29;clip-path:polygon(100% 0,100% 100%,0 100%);pointer-events:none;z-index:-1}
+.shell.signature-shell .adaptive-today .hero{min-height:146px}
+.shell.signature-shell .adaptive-today .hero::before{content:'';position:absolute;inset:0 0 0 44%;background:linear-gradient(90deg,#242424,transparent 60%),url('signature-assets/adaptive/hero.jpg') center/cover;z-index:-1;border-radius:0 20px 20px 0}
+.shell.signature-shell .adaptive-today .hero h2{font:bold 1.5rem/1.05 Georgia,serif;max-width:75%;margin:7px 0}
 .shell.signature-shell .adaptive-today .hero p{max-width:75%}
-.shell.signature-shell .adaptive-today .actions{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+.shell.signature-shell .adaptive-today .actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;position:relative}
 .shell.signature-shell .adaptive-today :is(button,a.action,a.secondary){font:inherit;min-height:44px;cursor:pointer}
-.shell.signature-shell .adaptive-today :is(.action,.secondary){display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:13px;padding:10px 14px;font-size:1rem;line-height:1.3;font-weight:750;max-width:100%;overflow-wrap:anywhere}
-.shell.signature-shell .adaptive-today .action{background:#d91f29;color:white;border:0}
+.shell.signature-shell .adaptive-today :is(.action,.secondary){display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:13px;padding:8px 12px;font-size:.875rem;line-height:1.3;font-weight:750;max-width:100%;overflow-wrap:anywhere}
+.shell.signature-shell .adaptive-today .action{width:auto;flex:none;background:#d91f29;color:white;border:0;border-radius:13px 5px 13px 5px}
 .shell.signature-shell .adaptive-today .secondary{background:#fff9ef;color:#242424;border:1px solid #d8c9b9}
-.shell.signature-shell .adaptive-today .big{font:bold 2.625rem/1 Georgia,serif;margin-top:8px}
-.shell.signature-shell .adaptive-today .arrow{display:grid;place-items:center;border-radius:50%;width:44px;height:44px;min-height:44px;margin-top:6px;background:#242424;color:white;text-decoration:none;flex:none;margin-left:auto}
+.shell.signature-shell .adaptive-today .big{font:bold 2rem/1 Georgia,serif;margin-top:4px;font-variant-numeric:tabular-nums}
+.shell.signature-shell .adaptive-today .arrow{display:grid;place-items:center;border-radius:50%;width:44px;height:44px;min-height:44px;min-width:44px;background:#242424;color:white;text-decoration:none;flex:none;border:0;padding:0}
 .shell.signature-shell .adaptive-today .community .arrow{background:#fff9ef;color:#242424}
 .shell.signature-shell .adaptive-today .arrow svg{width:22px;height:22px}
-.shell.signature-shell .adaptive-today .mini{display:flex;gap:5px;margin-top:8px}
-.shell.signature-shell .adaptive-today .mini img{width:28px;height:28px;border-radius:50%;border:2px solid #fff9ef;object-fit:cover}
-.shell.signature-shell .adaptive-today .serve-tile{background:#f1e1d0}
-.shell.signature-shell .adaptive-today .serve-tile::after{content:'';position:absolute;right:0;bottom:0;width:26px;height:26px;background:#d91f29;clip-path:polygon(100% 0,100% 100%,0 100%);pointer-events:none}
-.shell.signature-shell .adaptive-today .quiet{background:#e6dfd1}
-.shell.signature-shell .adaptive-today .quiet h2{font:bold 1.8125rem/1.15 Georgia,serif}
-.shell.signature-shell .adaptive-today .quiet .secondary{margin-top:8px}
-.shell.signature-shell .adaptive-today .people{display:flex;justify-content:space-between;gap:4px;margin-top:8px}
-.shell.signature-shell .adaptive-today .person{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;min-width:0;flex:1;font-size:0.75rem;font-weight:bold;color:#242424;line-height:1.4}
-.shell.signature-shell .adaptive-today .person img{width:56px;height:56px;max-width:100%;object-fit:cover;border-radius:50%;border:3px solid #fff9ef;display:block;margin:auto auto 0}
-.shell.signature-shell .adaptive-today .round{display:grid;place-items:center;border-radius:50%;width:54px;height:54px;max-width:100%;border:1px solid #d7c9b9;background:#fff9ef;font-size:1.375rem}
-.shell.signature-shell .adaptive-today .scripture{display:flex;align-items:center;gap:12px}
+.shell.signature-shell .adaptive-today .mini{display:flex;gap:4px;min-width:0}
+.shell.signature-shell .adaptive-today .mini img{width:27px;height:27px;border-radius:50%;border:2px solid #fff9ef;object-fit:cover}
+.shell.signature-shell .adaptive-today .responsibility{display:flex;flex-direction:column;align-items:stretch;transform:none;min-height:154px;gap:0;text-align:left}
+.shell.signature-shell .adaptive-today .screen-reader-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.shell.signature-shell .adaptive-today .tile-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:4px}
+.shell.signature-shell .adaptive-today .tile-foot>p{min-width:0;flex:1}
+.shell.signature-shell .adaptive-today .serve-tile{background:#f1e1d0;border-radius:20px 6px 20px 20px}
+.shell.signature-shell .adaptive-today .serve-tile::after{content:'';position:absolute;right:0;bottom:0;width:23px;height:23px;background:#d91f29;clip-path:polygon(100% 0,100% 100%,0 100%);pointer-events:none}
+.shell.signature-shell .adaptive-today a.community{display:flex;flex-direction:column;text-decoration:none;min-height:154px;border-radius:6px 20px 20px 20px}
+.shell.signature-shell .adaptive-today .community-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.shell.signature-shell .adaptive-today .community .big{font-size:2.25rem;margin-top:4px}
+.shell.signature-shell .adaptive-today a.community.wide{flex-direction:row;align-items:center;justify-content:space-between;gap:10px;min-height:82px;border-radius:20px 6px 20px 20px}
+.shell.signature-shell .adaptive-today .community.wide .community-copy{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;min-width:0}
+.shell.signature-shell .adaptive-today .community.wide .eyebrow{grid-column:1/-1}
+.shell.signature-shell .adaptive-today .community.wide .big{margin:0;font-size:1.875rem}
+.shell.signature-shell .adaptive-today .community.wide .community-foot{margin:0;padding:0;flex:none}
+.shell.signature-shell .adaptive-today .community.is-caught-up .community-copy{display:block}
+.shell.signature-shell .adaptive-today .community.is-caught-up h2{font-size:1.0625rem;margin:3px 0}
+.shell.signature-shell .adaptive-today .community.is-caught-up p{font-size:.75rem;color:#e5d9ca}
+.shell.signature-shell .adaptive-today .quiet{background:#e6dfd1;display:flex;gap:12px;align-items:center;padding:12px}
+.shell.signature-shell .adaptive-today .complete-mark{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:2px solid #b71824;border-radius:50%;color:#b71824}
+.shell.signature-shell .adaptive-today .complete-mark svg{width:21px;height:21px}
+.shell.signature-shell .adaptive-today .quiet h2{font:bold 1.25rem/1.16 Georgia,serif;margin:3px 0}
+.shell.signature-shell .adaptive-today .people{display:flex;justify-content:space-between;gap:4px;margin-top:6px}
+.shell.signature-shell .adaptive-today .community-people>h2{font:800 1.125rem/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:3px 0}
+.shell.signature-shell .adaptive-today .person{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;min-width:0;flex:1;font-size:.75rem;font-weight:bold;color:#242424;line-height:1.35}
+.shell.signature-shell .adaptive-today .person img{width:49px;height:49px;max-width:100%;object-fit:cover;border-radius:50%;border:3px solid #fff9ef;display:block;margin:auto auto 0}
+.shell.signature-shell .adaptive-today .round{display:grid;place-items:center;border-radius:50%;width:49px;height:49px;max-width:100%;border:1px solid #d7c9b9;background:#fff9ef;font-size:1.25rem}
+.shell.signature-shell .adaptive-today .scripture{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:76px}
 .shell.signature-shell .adaptive-today .scripture>div{flex:1;min-width:0}
-.shell.signature-shell .adaptive-today .scripture h2,.shell.signature-shell .adaptive-today .leader h2{font-family:Georgia,serif}
+.shell.signature-shell .adaptive-today .scripture h2{font:bold 1.1875rem/1.15 Georgia,serif;margin:3px 0}
 .shell.signature-shell .adaptive-today .leader{background:#f0e0cf}
-.shell.signature-shell .adaptive-today .ask{display:flex;justify-content:space-between;width:100%;background:#d91f29;color:white;font-weight:800;text-align:left;padding:14px 20px;border:0;border-radius:12px;position:relative}
+.shell.signature-shell .adaptive-today .leader h2{font-family:Georgia,serif}
+.shell.signature-shell .adaptive-today .team-room{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:82px}
+.shell.signature-shell .adaptive-today .adaptive-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:start}
+.shell.signature-shell .adaptive-today .ask{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;background:transparent;color:white;font-weight:800;font-size:.875rem;text-align:left;padding:10px 16px;border:0;border-radius:12px;position:relative;isolation:isolate}
 .shell.signature-shell .adaptive-today .ask::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:12px;background:#d91f29;clip-path:polygon(5% 0,100% 0,95% 100%,0 100%);z-index:-1}
-.shell.signature-shell .adaptive-today .coming summary{min-height:44px;font-weight:750;cursor:pointer}
+.shell.signature-shell .adaptive-today .coming{background:transparent;color:#242424;box-shadow:none;padding:0;border:0;border-radius:0;margin:0;min-width:0}
+.shell.signature-shell .adaptive-today .coming summary{display:flex;align-items:center;min-height:44px;padding:8px;font-size:.8125rem;font-weight:750;cursor:pointer}
+.shell.signature-shell .adaptive-today .coming summary::before{content:'+';margin-right:5px;color:#b71824;font-size:1.125rem}
+.shell.signature-shell .adaptive-today .coming[open]{grid-column:1/-1;grid-row:2}
+.shell.signature-shell .adaptive-today .coming[open] summary::before{content:'−'}
 .shell.signature-shell .adaptive-today .schedule{background:transparent;border:0;border-radius:0;display:block}
 .shell.signature-shell .adaptive-today .event{display:block;color:#242424;padding:10px 0;border:0;border-top:1px solid #d7c9b9;min-height:44px}
-.shell.signature-shell .adaptive-today .event small{display:block;font-size:0.8125rem;line-height:1.5;letter-spacing:0;text-transform:none;color:#6e6359}
-.shell.signature-shell .adaptive-today :focus-visible{outline:3px solid #1374ba;outline-offset:3px;box-shadow:none}
-@media(max-width:350px){.shell.signature-shell .adaptive-today .grid{gap:7px}.shell.signature-shell .adaptive-today .tile{padding:11px}.shell.signature-shell .brand{font-size:1.3125rem}.shell.signature-shell .adaptive-today .person img{width:43px;height:43px}.shell.signature-shell .adaptive-today .hero h2{font-size:1.625rem}}
-@media(prefers-reduced-motion:no-preference){.shell.signature-shell .adaptive-today :is(.action,.secondary,.person,.arrow){transition:transform .18s}.shell.signature-shell .adaptive-today :is(.action,.secondary,.person,.arrow):active{transform:scale(.985)}}
-@media(prefers-reduced-motion:reduce){.shell.signature-shell .adaptive-today *{transition:none!important;animation:none!important}}
-.shell.signature-shell .adaptive-today .action{width:auto;flex:none}
-.shell.signature-shell .adaptive-today .responsibility{display:block;transform:none;min-height:0}
-.shell.signature-shell .adaptive-today .responsibility :is(h2,p,.big){display:block;position:static;color:inherit;opacity:1;visibility:visible}
-.shell.signature-shell .adaptive-today .community-people>h2{font:bold 1.3125rem/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:4px 0}
-.shell.signature-shell .adaptive-today .quiet{border:0}
-.shell.signature-shell .adaptive-today .hero h2{font-size:1.3125rem}
+.shell.signature-shell .adaptive-today .event small{display:block;font-size:.8125rem;line-height:1.5;letter-spacing:0;text-transform:none;color:#6e6359}
+.shell.signature-shell .adaptive-today .adaptive-connection-menu{grid-column:1/-1;min-width:0}
+.shell.signature-shell .adaptive-today .relational-actions{margin:0;padding:0;border:0}
+.shell.signature-shell .adaptive-today .relational-actions>details{width:100%}
+.shell.signature-shell .adaptive-today .relational-actions summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;padding:5px 0}
+.shell.signature-shell .adaptive-today .relational-actions h2{font:750 .8125rem/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0}
+.shell.signature-shell .adaptive-today .relational-actions .sig-community-menu{padding-top:3px}
+.shell.signature-shell .adaptive-today .rel-leader-coverage{font-size:.75rem;line-height:1.5;color:#6e6359}
 .shell.signature-shell .adaptive-today .adaptive-response{position:fixed;margin:auto;width:min(410px,94vw);max-height:80dvh;overflow:auto;padding:22px;border:0;border-radius:24px;background:#fff9ef;color:#242424;box-shadow:0 8px 28px #0003}
 .shell.signature-shell .adaptive-today .adaptive-response::backdrop{background:#0008}
 .shell.signature-shell .adaptive-today .adaptive-response h2{font:bold 1.75rem/1.2 Georgia,serif;margin:12px 0}
-@media(max-width:350px){.shell.signature-shell .adaptive-today .hero h2{font-size:1.625rem}}
-.shell.signature-shell .adaptive-today .responsibility h2{width:100%;max-width:none}
-.shell.signature-shell .adaptive-today .coming{padding-block:0;background:transparent;box-shadow:none}
-.shell.signature-shell .adaptive-today .coming summary{font-size:0.8125rem;color:#6e6359}
-.shell.signature-shell .adaptive-today .scripture{text-decoration:none}
-.shell.signature-shell .adaptive-today a.community{text-decoration:none}
-
-.shell.signature-shell .adaptive-today{overflow-wrap:anywhere}
-
-@media(max-width:350px){.shell.signature-shell .brand{font-size:21px}}
-/* The signature cut belongs to paint, leaving native focus/hit bounds intact. */
-.shell.signature-shell .adaptive-today .ask{background:transparent;isolation:isolate}
+.shell.signature-shell .adaptive-today :focus-visible{outline:3px solid #1374ba;outline-offset:3px;box-shadow:none}
+@media(max-width:350px){.shell.signature-shell .brand{font-size:21px}.shell.signature-shell .adaptive-today .grid{gap:7px}.shell.signature-shell .adaptive-today .person img,.shell.signature-shell .adaptive-today .round{width:44px;height:44px}}
+@media(prefers-reduced-motion:no-preference){.shell.signature-shell .adaptive-today :is(.action,.secondary,.person,.arrow){transition:transform .18s}.shell.signature-shell .adaptive-today :is(.action,.secondary,.person,.arrow):active{transform:scale(.985)}}
+@media(prefers-reduced-motion:reduce){.shell.signature-shell .adaptive-today *{transition:none!important;animation:none!important}}

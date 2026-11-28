@@ -2,6 +2,9 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const Intelligence=require('../rally-one-intelligence.js'),Context=require('../rally-one-member-context.js'),Model=require('../foundation2/today-model.js'),View=require('../foundation2/today-view.js');
 const now=new Date('2026-11-26T12:00:00Z'),ui={name:'Friend',campus:'north',memberships:{group:true,team:true}},conversation={status:'ok',unreadCount:3};
+// Secondary controls live in native popover templates until opened. Inspect the
+// actual template content rather than requiring hidden live command buttons.
+const commands=(doc,name)=>{const sel='[data-command="'+name+'"]';return [...doc.querySelectorAll(sel),...[...doc.querySelectorAll('template')].flatMap(t=>[...t.content.querySelectorAll(sel)])];};
 const initial=()=>({role:'leader',rsvp:'',teamStatus:'pending',reached:[],prayers:[],rhythm:{},teamMessages:[]});
 const project=(state,u=ui,c=conversation)=>Model.project(Intelligence.derive({state,ui:u,conversation:c,now}),now);
 test('Foundation 2 shows every leader responsibility and chronological dates',()=>{const v=project(initial());assert.equal(v.primary.id,'serve-response');assert.deepEqual(v.secondary.map(x=>x.id),['group-rsvp','leader-checkins']);assert.deepEqual(v.schedule.map(x=>x.id),['serve','group']);assert.match(View.render(v),/data-command="leader"/);});
@@ -22,12 +25,13 @@ test('Foundation 2 direct Today matches the approved hierarchy without legacy ma
  assert.equal(doc.querySelectorAll('article.priority').length,1);
  assert.equal(doc.querySelectorAll('.responsibility').length,2);
  assert.equal(doc.querySelectorAll('.coming .event').length,2);
- assert.equal(doc.querySelectorAll('[data-command="leader"]').length,2);
+ assert.equal(commands(doc,'leader').length,2);
  const groupOnly=project(initial(),{...ui,memberships:{group:true,team:false}});
  const groupDoc=new JSDOM('<main>'+View.render(groupOnly)+'</main>').window.document;
- assert.ok(groupDoc.querySelector('.priority-photo img[src$="/community.webp"]'));
- assert.equal(groupDoc.querySelectorAll('.faces img').length,3);
- assert.match(doc.querySelector('.utility strong').textContent,/3 new group messages/);
+ assert.ok(groupDoc.querySelector('.priority-photo img[src="signature-assets/adaptive/hero.jpg"]'));
+ assert.equal(groupDoc.querySelectorAll('.community .mini img').length,3);
+ assert.equal(doc.querySelector('.community').dataset.unread,'3');
+ assert.match(doc.querySelector('.community').textContent,/3 New group messages/);
  assert.equal(doc.querySelector('[data-command="serve"]').tagName,'BUTTON');
 });
 test('Foundation 2 displays a truthful All Set, guest and unavailable state',()=>{
@@ -38,8 +42,8 @@ test('Foundation 2 displays a truthful All Set, guest and unavailable state',()=
  }
  const parse=x=>new JSDOM('<main>'+View.render(x)+'</main>').window.document;
  const calm=parse(project(s));assert.equal(calm.querySelector('h1').textContent,'You’re all set.');
- assert.ok(calm.querySelector('.settled-photo img'));assert.equal(calm.querySelectorAll('[data-command]').length,0);
- assert.equal(calm.querySelector('.utility a, a.utility').getAttribute('href'),'?screen=connect');
+ assert.ok(calm.querySelector('.settled.sig-completion--complete'));assert.equal(calm.querySelector('.settled .coming'),null);assert.equal(calm.querySelectorAll('[data-command]').length,0);
+ assert.equal(calm.querySelector('.utility a, a.utility').getAttribute('href'),'?screen=connect&thread=group');
  const guest=parse(project(initial(),{...ui,memberships:{group:false,team:false}}));
  assert.ok(guest.querySelector('.welcome-card a[href="?screen=groups"][data-route="groups"]'));
  assert.equal(guest.querySelector('.priority'),null);
@@ -72,26 +76,31 @@ test('Foundation 2 escapes source-backed responsibility, status and optional tex
  assert.match(doc.querySelector('.priority h2').textContent,/svg onload/);
 });
 
+const vTitle=(v,command)=>[v.primary,...v.secondary].find(x=>x?.command===command).title;
 test('Foundation 2 visual reconciliation keeps compact actions meaningful and prioritizes authentic imagery',()=>{
  const {JSDOM}=require('jsdom');
  const current=project(initial()),doc=new JSDOM('<main>'+View.render(current)+'</main>').window.document;
- const compact=doc.querySelector('.responsibility .action-compact');
+ const trigger=doc.querySelector('.responsibility button[popovertarget]');
+ assert.equal(trigger.getAttribute('aria-label'),'Review '+vTitle(current,'rsvp'));
+ const compact=doc.querySelector('.responsibility template').content.querySelector('[data-command=rsvp]');
  assert.ok(compact);
- assert.equal(compact.textContent.trim(),'RSVP'); // Sunday serve precedes Wednesday group
- assert.equal(compact.getAttribute('aria-label'),'RSVP · I’m in');
+ assert.equal(compact.textContent.trim(),'I’m going'); // Sunday serve precedes Wednesday group
+ assert.equal(compact.getAttribute('aria-label'),'I’m going · '+vTitle(current,'rsvp'));
  assert.equal(compact.getAttribute('data-command'),'rsvp');
  const earlier=new Date('2026-11-25T12:00:00Z');
  const earlyModel=Model.project(Intelligence.derive({state:initial(),ui,conversation,now:earlier}),earlier);
  const earlyDoc=new JSDOM('<main>'+View.render(earlyModel)+'</main>').window.document;
- const serveCompact=earlyDoc.querySelector('.responsibility .action-compact');
+ const serveCompact=earlyDoc.querySelector('.responsibility template').content.querySelector('[data-command=serve]');
  assert.equal(serveCompact.textContent.trim(),'Confirm');
- assert.equal(serveCompact.getAttribute('aria-label'),'Confirm availability');
+ assert.equal(serveCompact.getAttribute('aria-label'),'Confirm · '+vTitle(earlyModel,'serve'));
  assert.equal(serveCompact.getAttribute('data-command'),'serve');
  const guest=project(initial(),{...ui,memberships:{group:false,team:false}});
  const guestDoc=new JSDOM('<main>'+View.render(guest)+'</main>').window.document;
- assert.equal(guestDoc.querySelector('.welcome-photo img')?.getAttribute('src'),'../assets/rally-one/community.webp');
- assert.notEqual(guestDoc.querySelector('.welcome-photo img')?.getAttribute('src'),'../assets/rally-one/title-card.jpg');
- assert.match(guestDoc.querySelector('.welcome-card h2').textContent,/no one stands alone/);
+ assert.ok(guestDoc.querySelector('.welcome-card.hero'));
+ assert.match(guestDoc.querySelector('.welcome-card h2').textContent,/Life together/);
+ assert.equal(guestDoc.querySelector('.welcome-card a').dataset.route,'groups');
+ const adaptiveCss=require('node:fs').readFileSync(require('node:path').join(__dirname,'../foundation2/adaptive-today.css'),'utf8');
+ assert.match(adaptiveCss,/url\('signature-assets\/adaptive\/hero.jpg'\)/);
  const fs=require('node:fs'),path=require('node:path');
  const markup=new JSDOM(fs.readFileSync(path.join(__dirname,'../foundation2/index.html'),'utf8')).window.document;
  assert.equal(markup.querySelector('.preview-avatar')?.textContent,'D');

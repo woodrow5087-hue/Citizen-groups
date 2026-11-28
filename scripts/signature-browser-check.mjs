@@ -25,9 +25,9 @@ async function scenario(page,name){
  if(await page.locator('#preview-tools').getAttribute('open')===null)await page.locator('#preview-tools>summary').click();
  if(await page.locator('#scenario').inputValue()!==name)await page.locator('#scenario').selectOption(name);
  else await page.locator('#preview-tools>summary').click();
- await page.locator('.signature-today .greeting h1').waitFor();
+ await page.locator('.adaptive-today .greeting h1').waitFor();
 }
-async function today(page){await page.locator('#primary-nav [data-route=today]').click();await page.locator('.signature-today').waitFor();}
+async function today(page){await page.locator('#primary-nav [data-route=today]').click();await page.locator('.adaptive-today').waitFor();}
 async function currentOriginals(page){return page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),originalKeys);}
 async function closeMemberDialog(page){
  await page.evaluate(()=>{window.__signatureMemberClosed=false;document.getElementById('member-dialog').addEventListener('close',()=>{window.__signatureMemberClosed=true;},{once:true});});
@@ -54,13 +54,14 @@ try{
   const context=await browser.newContext({viewport:{width,height:width===390?500:760},isMobile:true,hasTouch:true,reducedMotion:'reduce',timezoneId:'America/Denver'});
   const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.clock.setFixedTime(new Date('2026-11-26T12:00:00Z'));
-  await page.goto(new URL('/foundation2/',base).href);await page.locator('.signature-today').waitFor();
+  await page.goto(new URL('/foundation2/',base).href);await page.locator('.adaptive-today').waitFor();
   const originals=await currentOriginals(page),cursorBefore=await raw(page,'rally-one-foundation2-v1:connected:conversation');
   assert.equal(await page.locator('#primary-nav a').count(),4);
   assert.equal(await page.locator('.header-connect').count(),1);
   assert.equal(await page.locator('body.signature-mode .shell.signature-shell').count(),1);
-  assert.ok(await page.locator('.sig-stack-layer').count()>=2);
-  assert.ok(await page.locator('.sig-stack-layer').evaluateAll(layers=>layers.every(e=>e.getAttribute('aria-hidden')==='true')));
+  assert.equal(await page.locator('[data-motion-task]').count(),2,'Two real pending commitments');
+  assert.equal(await page.locator('.community.wide').count(),0,'Community shares the secondary row while two responses remain');
+  assert.ok(await page.locator('.priority-photo img').evaluate(img=>img.complete&&img.naturalWidth>0),'Approved photographic composition loads');
   await overflow(page,'Today '+width);await axe(page,'Today '+width);await capture(page,width+'-today-pending');
   await page.evaluate(()=>document.documentElement.style.fontSize='200%');await nextFrames(page);
   await overflow(page,'Pending Today 200% '+width);await axe(page,'Pending Today 200% '+width);
@@ -73,7 +74,9 @@ try{
   assert.equal(await page.locator('.greeting h1').innerText(),'You’re all set.');
   assert.equal(await page.locator('.sig-completion--complete').count(),1);
   assert.equal(await page.locator('[data-command]').count(),0);
-  assert.match(await page.locator('a.utility[href="?screen=connect"]').innerText(),/3 new group messages/);
+  assert.equal(await page.locator('a.community').getAttribute('data-unread'),'3');
+  assert.match(await page.locator('a.community').innerText(),/New group messages/);
+  assert.equal(await page.locator('.community.wide').count(),1,'Remaining community reclaims the full row');
   assert.equal(await raw(page,'rally-one-foundation2-v1:connected:conversation'),cursorBefore,'Responding must not mark messages read');
   const saved=JSON.parse(await raw(page,'rally-one-foundation2-v1:connected:primary'));
   assert.equal(Object.keys(saved.eventResponses.records).length,2,'Both responses require explicit dated records');
@@ -84,8 +87,9 @@ try{
   await overflow(page,'Today 200% '+width);await axe(page,'Today 200% '+width);
   const labels=await page.locator('#primary-nav a>span').evaluateAll(nodes=>nodes.map(node=>{const range=document.createRange();range.selectNodeContents(node);return {text:node.textContent,lines:range.getClientRects().length,overflow:node.scrollWidth>node.clientWidth+1};}));
   assert.ok(labels.every(label=>label.lines===1&&!label.overflow),'Enlarged navigation keeps each destination name whole: '+JSON.stringify(labels));
-  assert.equal(await page.locator('#ask-rally').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true,'Enlarged Ask label fits its utility control');
-  assert.equal(await page.locator('.sig-today-cover>div').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(36, 37, 37)','Editorial title must retain an ink backing over the photograph');
+  assert.equal(await page.locator('.adaptive-today [data-ask-entry]').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true,'Enlarged Ask label fits its utility control');
+  assert.equal(await page.locator('.quiet').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(230, 223, 209)','Compact All Set retains the approved matte surface');
+  assert.equal(await page.locator('[data-ask-entry]:visible').count(),1,'One visible Ask entry');
   await capture(page,width+'-today-enlarged');
   await page.evaluate(()=>document.documentElement.style.fontSize='');
   // Ask/profile keep their existing owner and return target after a redraw.
@@ -95,7 +99,7 @@ try{
   await page.locator('[data-profile-entry]').focus();await page.keyboard.press('Enter');
   await page.locator('#member-profile').waitFor();await closeMemberDialog(page);
   await page.waitForFunction(()=>document.activeElement?.dataset.returnFocus==='today-profile');
-  const controls=page.locator('.sig-community-tools details>summary');
+  const controls=page.locator('.adaptive-connection-menu details>summary');
   if(await controls.count()){
    await controls.focus();await page.keyboard.press('Enter');await page.keyboard.press('Enter');
    assert.equal(await controls.evaluate(e=>e===document.activeElement),true);
@@ -105,20 +109,20 @@ try{
   const priorPrimary=await raw(page,'rally-one-foundation2-v1:connected:primary');
   for(const [route,selector] of [['groups','.group-page'],['team','.team-page'],['read','.read-page']]){
    await page.locator('#primary-nav [data-route='+route+']').click();await page.locator(selector).waitFor();
-   assert.equal(await page.locator('body.signature-mode,.shell.signature-shell,.signature-today').count(),0,route+' must not inherit the Today visual rollout');
+   assert.equal(await page.locator('body.signature-mode,.shell.signature-shell,.adaptive-today').count(),0,route+' must not inherit the Today visual rollout');
    assert.equal(await page.locator('#primary-nav a').count(),4);assert.equal(await page.locator('.header-connect').count(),1);
    if(route==='read')assert.equal(await page.locator('.read-game-link').count(),3,'Existing game entry owners remain reachable');
    await today(page);
   }
   await page.locator('.header-connect').click();await page.frameLocator('#premium-connect').locator('body.connect-member').waitFor();
   assert.equal(await page.locator('body.signature-mode,.shell.signature-shell').count(),0);
-  await page.locator('.connect-return').click();await page.locator('.signature-today').waitFor();
+  await page.locator('.connect-return').click();await page.locator('.adaptive-today').waitFor();
   assert.equal(await page.locator('.header-connect').evaluate(e=>e===document.activeElement),true);
   assert.equal(await raw(page,'rally-one-foundation2-v1:connected:primary'),priorPrimary,'Navigation must not save another member action');
   for(const role of ['visitor','leader','unavailable','group-denied','serving-outage']){
    await scenario(page,role);await overflow(page,role+' Today '+width);
    if(role==='leader'){
-    assert.equal(await page.locator('[data-command=leader]').count(),2);
+    assert.equal(await page.locator('.responsibility template').evaluateAll(nodes=>nodes.reduce((n,t)=>n+t.content.querySelectorAll('[data-command=leader]').length,0)),2,'Both actual leader follow-ups remain available in the contextual review');
     assert.equal(await page.locator('[data-rel-entry=leader]').count(),1);
    }else{
     assert.equal(await page.locator('.sig-completion--complete').count(),0,role+' is not a completed member');
@@ -132,10 +136,10 @@ try{
   }
   await scenario(page,'team');
   const malformed=await page.evaluate(()=>{const s=RallyAppState.initialize(()=>null,true);s.eventResponses={version:1,records:{bad:{kind:'team'}}};const raw=JSON.stringify(s);localStorage.setItem('rally-one-foundation2-v1:team:primary',raw);return raw;});
-  await page.reload();await page.locator('.signature-today').waitFor();
+  await page.reload();await page.locator('.adaptive-today').waitFor();
   assert.equal(await page.locator('.sig-completion--complete').count(),0);
   assert.equal(await raw(page,'rally-one-foundation2-v1:team:primary'),malformed);
-  assert.match(await page.locator('.signature-today').innerText(),/unavailable|review/i);
+  assert.match(await page.locator('.adaptive-today').innerText(),/unavailable|review/i);
   await nextFrames(page);
   assert.deepEqual(await page.evaluate(()=>document.getAnimations().filter(a=>['running','pending'].includes(a.playState)).map(a=>a.effect?.target?.className)),[],'Reduced motion must suppress current native effects');
   assert.deepEqual(await currentOriginals(page),originals);assert.deepEqual(errors,[]);

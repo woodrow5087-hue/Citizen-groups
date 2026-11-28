@@ -31,6 +31,9 @@ try{
  assert.equal(destination.searchParams.get('rallyOne'),'1');
  await fallback.click();
  await page.waitForURL(/rallyOne=1/);
+ // URL commitment can precede the deferred legacy script. Observe its actual
+ // UI-ready signal before asserting the retained Rally One layout.
+ await page.locator('body.rally-one').waitFor({state:'attached'});
  assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('rally-one')));
  assert.deepEqual(errors,[]);
  console.log('PASS: published Foundation route, fictional Dec 2 as-of, Dec 5/6 events and explicit legacy Rally One return.');

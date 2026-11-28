@@ -54,7 +54,7 @@ try{
     assert.doesNotMatch(await page.locator('#member-dialog').innerText(),/Marcus|Taylor/,'Visitor Ask cannot expose restricted care fixtures');
    }
    await page.keyboard.press('Escape');
-   await page.waitForFunction(()=>document.activeElement?.id==='ask-rally');
+   await page.waitForFunction(()=>document.activeElement?.dataset.returnFocus==='today-ask');
    assert.equal(await saved(primary(role)),state,'Viewing Ask must not write a response');
    assert.equal(await saved(conversation(role)),cursor,'Viewing Ask must not mark messages read');
   }
@@ -62,6 +62,7 @@ try{
    const source=page.locator('a[data-return-focus="agenda-'+id+'"]');
    assert.equal(await source.count(),1,role+' needs one canonical agenda entry for '+id);
    const state=await saved(primary(role)),cursor=await saved(conversation(role));
+   const disclosure=page.locator('.coming');if(await disclosure.getAttribute('open')===null)await disclosure.locator(':scope > summary').click();
    await source.click();await page.locator(destination).waitFor();
    assert.equal(new URL(page.url()).searchParams.get('screen'),route,'Agenda destination');
    assert.equal(await saved(primary(role)),state,'Agenda navigation must not confirm a commitment');
@@ -81,7 +82,7 @@ try{
   await page.getByRole('button',{name:'Save local profile',exact:true}).click();
   if(hasInline)await page.waitForFunction(()=>document.activeElement?.matches('[data-profile-entry]'));
   await page.reload();await page.locator('.greeting h1').waitFor();
-  assert.match(await page.locator('.member-context').innerText(),/Alex/,'Today must use the saved canonical identity');
+  assert.match(await page.locator('.profile-entry').innerText(),/Alex/,'Today must use the saved canonical identity');
   assert.match(await page.locator('.greeting').innerText(),/central/i,'Saved campus must be consistent');
   await agendaRoundTrip('connected','group','groups','.group-gathering');
   await agendaRoundTrip('connected','serve','team','.team-assignment');
@@ -122,7 +123,8 @@ try{
   await scenario('group');await page.locator('[data-command=rsvp]').click();
   assert.equal(await page.locator('.greeting h1').innerText(),'You’re all set.');
   assert.equal(await page.locator('[data-command]').count(),0,'All Set must not invent response tasks');
-  assert.match(await page.locator('a.utility[href="?screen=connect"]').innerText(),/3 new group messages/,'Unread is optional, not silently read');
+  assert.equal(await page.locator('a.community').getAttribute('data-unread'),'3','Unread is optional, not silently read');
+  assert.match(await page.locator('a.community').innerText(),/New group messages/);
   await page.reload();await page.locator('.greeting h1').waitFor();
   assert.equal(await page.locator('.greeting h1').innerText(),'You’re all set.','Completion must survive reload');
   await askIsReadOnly('group');
@@ -145,7 +147,7 @@ try{
   await page.reload();await page.locator('.greeting h1').waitFor();
   assert.notEqual(await page.locator('.greeting h1').innerText(),'You’re all set.','Deferred is not completed');
   assert.equal(await page.locator('article.priority').count(),0,'Deferred commitments should not invent an urgent priority');
-  assert.equal(await page.locator('.deferred-panel [data-command]').count(),2,'Deferred responses remain recoverable');
+  assert.equal(await page.locator('.deferred-panel [data-command=rsvp],.deferred-panel [data-command=serve]').count(),2,'Deferred responses remain recoverable');
   await askIsReadOnly('connected');
   await scenario('unavailable');
   assert.notEqual(await page.locator('.greeting h1').innerText(),'You’re all set.','Unavailable cannot masquerade as completion');

@@ -90,7 +90,7 @@ async function bottomClearance(page,label){
  const value=await page.evaluate(()=>{
   const nav=document.getElementById('primary-nav').getBoundingClientRect();
   const nodes=[...document.querySelectorAll('.preview-footer>span,.preview-footer>a')];
-  const last=document.querySelector('.signature-today')?.lastElementChild;if(last)nodes.push(last);
+  const last=document.querySelector('.adaptive-today')?.lastElementChild;if(last)nodes.push(last);
   return {navTop:nav.top,items:nodes.map(node=>{const rect=node.getBoundingClientRect();return {tag:node.tagName,className:node.className,bottom:rect.bottom};})};
  });
  assert.ok(value.items.length>=3&&value.items.every(item=>item.bottom<=value.navTop-3),label+' final content/footer clear floating navigation: '+JSON.stringify(value));
@@ -122,16 +122,17 @@ async function enlargedNavigation(page,label){
   const target=page.locator('#primary-nav [data-route='+route+']');await target.focus();await page.keyboard.press('Enter');
   await page.locator(selector).waitFor();
   assert.equal(new URL(page.url()).searchParams.get('screen'),route,label+' native keyboard route '+route);
-  assert.equal(await page.locator('body.signature-mode,.shell.signature-shell,.signature-today').count(),0,'S3 is Today-only');
+  assert.equal(await page.locator('body.signature-mode,.shell.signature-shell,.adaptive-today').count(),0,'S3 is Today-only');
   if(route==='read')assert.equal(await page.locator('.read-game-link').count(),3,'Original game entries remain reachable');
-  await page.goBack();await page.locator('.signature-today').waitFor();
+  await page.goBack();await page.locator('.adaptive-today').waitFor();
   assert.equal(await page.locator('#today').evaluate(node=>node===document.activeElement),true,'Browser Back preserves existing main-focus fallback');
   await page.evaluate(()=>window.scrollTo(0,0));await frames(page);await navigationHits(page,label+' returned '+route+' 200%');
  }
  // An existing named agenda origin exercises the app-owned return-focus path.
  const agenda=page.locator('[data-return-focus=agenda-group]');assert.equal(await agenda.count(),1);
+ await page.locator('.coming>summary').focus();await page.keyboard.press('Enter');
  await agenda.scrollIntoViewIfNeeded();await agenda.focus();await page.keyboard.press('Enter');await page.locator('.group-page').waitFor();
- await page.goBack();await page.locator('.signature-today').waitFor();
+ await page.goBack();await page.locator('.adaptive-today').waitFor();
  const restored=await page.locator('[data-return-focus=agenda-group]').evaluate(node=>{
   const rect=node.getBoundingClientRect(),nav=document.getElementById('primary-nav').getBoundingClientRect(),hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
   return {focused:node===document.activeElement,clear:rect.top>=0&&rect.bottom<=nav.top-3,hit:!!hit&&(hit===node||node.contains(hit))};
@@ -140,7 +141,7 @@ async function enlargedNavigation(page,label){
  await page.evaluate(()=>window.scrollTo(0,0));await frames(page);
  await page.locator('.header-connect').focus();await page.keyboard.press('Enter');
  await page.frameLocator('#premium-connect').locator('body.connect-member').waitFor();
- await page.locator('.connect-return').click();await page.locator('.signature-today').waitFor();
+ await page.locator('.connect-return').click();await page.locator('.adaptive-today').waitFor();
  assert.equal(await page.locator('.header-connect').evaluate(node=>node===document.activeElement),true,'Connect return preserves its named origin at 200%');
  assert.equal(await raw(page,primaryKey),primaryBefore,'Navigation does not save another response');
  assert.equal(await raw(page,conversationKey),conversationBefore,'Inbox navigation does not read a conversation');
@@ -160,15 +161,9 @@ async function realResponses(page,reduced,label){
   const evidence=window.__signatureS3Motion;evidence.phase='promotion';evidence.effects=[];evidence.frames=[];
   const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
   function layerState(){
-   const domain=document.querySelector('.sig-priority-domain');
-   function inspect(selector){
-    const node=domain?.querySelector(selector);if(!node)return null;
-    const style=getComputedStyle(node),bounds=node.getBoundingClientRect();
-    return {display:style.display,visibility:style.visibility,opacity:Number(style.opacity),width:bounds.width,height:bounds.height,
-     visible:style.display!=='none'&&!['hidden','collapse'].includes(style.visibility)&&Number(style.opacity)>0&&bounds.width>0&&bounds.height>0};
-   }
-   return {size:domain?.dataset.stackSize,count:domain?.querySelectorAll('.sig-stack-layer').length??0,
-    back:inspect('.sig-stack-layer--back'),middle:inspect('.sig-stack-layer--middle')};
+   const domain=document.querySelector('.sig-priority-domain'),community=domain?.querySelector('.community'),bounds=community?.getBoundingClientRect(),grid=domain?.getBoundingClientRect();
+   return {size:domain?.dataset.stackSize,tasks:domain?.querySelectorAll('[data-motion-task]').length??0,
+    communityWide:community?.classList.contains('wide'),width:bounds?.width,gridWidth:grid?.width};
   }
   const twoLayers=layerState();
   const initial=document.querySelector('.priority[data-motion-task]'),secondary=document.querySelector('.responsibility[data-motion-task]');
@@ -225,9 +220,9 @@ async function realResponses(page,reduced,label){
  },reduced);
  assert.equal(motion.promoted,motion.promotedId,'Actual secondary identity becomes primary');assert.notEqual(motion.promoted,motion.oldPrimaryId);
  assert.equal(motion.oneSize,'1','Real first save reduces the stack domain to one');assert.equal(motion.zeroSize,'0','Real last save clears the stack domain');
- assert.ok(motion.layers.two.size==='2'&&motion.layers.two.count===2&&motion.layers.two.back?.visible&&motion.layers.two.middle?.visible,label+' two actual responses paint both decorative layers: '+JSON.stringify(motion.layers.two));
- assert.ok(motion.layers.one.size==='1'&&motion.layers.one.back?.display==='none'&&!motion.layers.one.back.visible&&motion.layers.one.middle?.visible,label+' one real response hides the back plane and retains its thin middle base: '+JSON.stringify(motion.layers.one));
- assert.ok(motion.layers.zero.size==='0'&&motion.layers.zero.count===0&&motion.layers.zero.back===null&&motion.layers.zero.middle===null,label+' real completion removes decorative stack layers: '+JSON.stringify(motion.layers.zero));
+ assert.ok(motion.layers.two.size==='2'&&motion.layers.two.tasks===2&&!motion.layers.two.communityWide&&motion.layers.two.width<motion.layers.two.gridWidth*.6,label+' two real responses use the paired bento row: '+JSON.stringify(motion.layers.two));
+ assert.ok(motion.layers.one.size==='1'&&motion.layers.one.tasks===1&&motion.layers.one.communityWide&&Math.abs(motion.layers.one.width-motion.layers.one.gridWidth)<1,label+' first real save recomposes community across the full row: '+JSON.stringify(motion.layers.one));
+ assert.ok(motion.layers.zero.size==='0'&&motion.layers.zero.tasks===0&&motion.layers.zero.communityWide&&Math.abs(motion.layers.zero.width-motion.layers.zero.gridWidth)<1,label+' real completion leaves no empty grid position: '+JSON.stringify(motion.layers.zero));
  for(const [phase,hits] of [['promotion',motion.promotionHits],['completion',motion.completionHits]])assert.ok(hits.length===5&&hits.every(hit=>hit.width>=44&&hit.height>=44&&hit.visible&&hit.hit),label+' '+phase+' native nav/Connect hit testing: '+JSON.stringify(hits));
  assert.ok(motion.control.hit&&motion.control.focused&&!motion.control.blocked,label+' remaining real control is hit-testable/focusable');
  assert.deepEqual(motion.layoutAfter,motion.layoutBefore,'Finished completion leaves its final layout unchanged');
@@ -246,7 +241,8 @@ async function realResponses(page,reduced,label){
  }
  assert.equal(await page.locator('.greeting h1').innerText(),'You’re all set.');
  assert.equal(await page.locator('.sig-completion--complete').count(),1);assert.equal(await page.locator('[data-command]').count(),0);
- assert.match(await page.locator('a.utility[href="?screen=connect"]').innerText(),/3 new group messages/,'Unread remains optional after completion');
+ assert.equal(await page.locator('a.community').getAttribute('data-unread'),'3','Unread remains optional after completion');
+ assert.match(await page.locator('a.community').innerText(),/New group messages/);
  assert.equal(await raw(page,conversationKey),initialConversation,'Responses do not mark messages read');
  const saved=JSON.parse(await raw(page,primaryKey));
  const records=Object.entries(saved.eventResponses?.records||{});assert.equal(records.length,2,'Both explicit responses are dated records');
@@ -265,7 +261,7 @@ async function noPersonaReplay(page,label){
  for(const role of ['visitor','unavailable','connected']){
   await page.evaluate(()=>{window.__signatureS3Motion.phase='persona';window.__signatureS3Motion.effects=[];});
   const tools=page.locator('#preview-tools');if(await tools.getAttribute('open')===null)await tools.locator(':scope > summary').click();
-  await page.locator('#scenario').selectOption(role);await page.locator('.signature-today').waitFor();await frames(page);
+  await page.locator('#scenario').selectOption(role);await page.locator('.adaptive-today').waitFor();await frames(page);
   assert.deepEqual(await page.evaluate(()=>window.__signatureS3Motion.effects),[],label+' '+role+' switch cannot reuse captured commitment motion');
   if(role!=='connected')assert.equal(await page.locator('.sig-completion--complete').count(),0,role+' is not a completed member');
  }

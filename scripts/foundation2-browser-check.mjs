@@ -117,7 +117,8 @@ try{
   await page.locator('[data-command=rsvp]').first().click();
   await page.locator('[data-command=serve]').first().click();
   assert.equal(await page.locator('.greeting h1').innerText(),'You’re all set.');
-  assert.match(await page.locator('.utility').innerText(),/3 new group messages/);
+  assert.equal(await page.locator('a.community').getAttribute('data-unread'),'3');
+  assert.match(await page.locator('a.community').innerText(),/New group messages/);
   await check(page,'all-set-'+width);
   await page.reload();
   await page.locator('.greeting h1').waitFor();
@@ -205,6 +206,7 @@ try{
    assert.equal(await page.locator('#scenario').inputValue(),'group','Synthetic scenario did not survive reload');
    assert.equal(await page.locator('.group-response-status strong').innerText(),'Maybe','Group RSVP did not survive reload');
    await page.locator('#primary-nav a[data-route=today]').click();
+   await page.locator('.coming>summary').click();
    assert.match(await page.locator('.schedule').innerText(),/Maybe/,'Today did not share Groups RSVP');
    await page.locator('#primary-nav a[data-route=groups]').click();
    await page.locator('[data-group-action=group-rsvp][data-value=going]').click();
@@ -219,6 +221,7 @@ try{
    assert.equal(await page.locator('.group-conversation').count(),1,'thread return must restore Groups');
    await check(page,'group-rsvp-shared-'+width);
    await page.locator('#primary-nav a[data-route=today]').click();
+   await page.locator('.coming>summary').click();
    assert.match(await page.locator('.schedule').innerText(),/Going/,'Today did not share Groups confirmation');
    // Gate 5B: Team availability uses the same guarded response as Today.
    await change(page,'team');
@@ -472,7 +475,8 @@ try{
   assert.equal(await journey.locator('[data-command=serve]').count(),0);
   await journey.locator('.utility[data-route=connect]').click();
   await journey.frameLocator('#premium-connect').locator('body.connect-member').waitFor();
-  assert.equal(await journey.frameLocator('#premium-connect').locator('.conversation-row[data-open=thread]:visible').count(),1);
+  await journey.frameLocator('#premium-connect').locator('#screen-thread:not([hidden])').waitFor();
+  assert.equal(await journey.frameLocator('#premium-connect').locator('#thread-new-messages .message').count(),4,'Contextual Today action opens the actual group thread');
   await journey.goBack();
   assert.equal(await currentFocus(),'today-connect');
   await primary('groups').click();
@@ -488,6 +492,7 @@ try{
   await auditJourney('gate8-group');
   await journey.locator('[data-group-action=group-rsvp][data-value=maybe]').click();
   await primary('today').click();
+  await journey.locator('.coming>summary').click();
   assert.match(await journey.locator('.schedule').innerText(),/Maybe/);
 
   await change(journey,'team');

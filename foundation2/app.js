@@ -215,6 +215,9 @@ window.addEventListener('popstate',event=>{
  chatFeedback='';groupFeedback='';teamFeedback='';readFeedback='';
  draw();
  const control=event.state?.focusId&&document.querySelector('[data-return-focus="'+CSS.escape(event.state.focusId)+'"]');
+ // A named Today plan origin may be inside the compact native disclosure.
+ // Reveal its presentation before restoring the existing focus/scroll state.
+ control?.closest('.adaptive-today details')?.setAttribute('open','');
  if(route!=='connect'||!premium)(control||root).focus({preventScroll:true});
  restorePosition(event.state);
 });
