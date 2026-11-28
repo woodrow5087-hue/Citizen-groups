@@ -119,6 +119,8 @@ test('Signature Today remains a read-only projection of canonical commitments, d
  assert.equal(JSON.stringify({state,vm}),before);
  assert.equal(page.querySelector('.priority h2').textContent,vm.primary.title);
  assert.equal(page.querySelectorAll('.responsibility').length,vm.secondary.length);
+ assert.equal(vm.secondary.length,2);
+ assert.ok(page.querySelector('.community.wide'),'Leader context with two secondary responsibilities fills the remaining community row');
  assert.equal(page.querySelectorAll('.schedule a.event[data-route]').length,vm.schedule.length);
  assert.equal(commands(page,'leader').length,vm.leaderIds.length,'Leader follow-ups cannot be lost behind a two-card visual simplification');
  for(const item of [vm.primary,...vm.secondary].filter(Boolean))assert.ok(commands(page,item.command).length,'Actual primary or contextual response for '+item.id);

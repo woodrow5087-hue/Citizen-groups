@@ -14,7 +14,7 @@ Deliver one exact immutable preview with matched390×844 pending/partial/All Set
 
 Correction implementation/evidence: [final-corrections.md](reference-evidence/adaptive-today-v2/final-corrections.md). Compact2→1→0 bento, full photographic cut, compact All Set/caught-up, consolidated plans/Ask and disclosure focus restoration. Local1004 units/72 Foundation scenes pass; exact final CI/immutable/phone comparisons are source-labeled in PR163 closeout. No historical blocker or physical gate is cleared.
 
-Exact-head continuation: cd3a865 Foundation46191779852 exposed the pre-existing E3B deferred inbox focus race at390×500; reproduced unchanged on f75 and cd3 with both animation frames observed. Minimal shared Foundation focus-adapter guard preserves a user move outside the iframe; protected messaging engines remain unchanged. The existing E3B assertion is strengthened to wait for its actual callback. Prior failure retained; normal new-head checks run without manual rerun. No further design change.
+Exact-head continuation: cd3a865 Foundation46191779852 exposed the pre-existing E3B deferred inbox focus race at390×500; reproduced unchanged on f75 and cd3 with both animation frames observed. Minimal shared Foundation focus-adapter guard preserves a user move outside the iframe; protected messaging engines remain unchanged. The existing E3B assertion is strengthened to wait for its actual callback. Prior failure retained; normal new-head checks run without manual rerun. No further design change. Final five-context visual inspection corrects the leader-only3-responsibility row parity, with actual projection/browser coverage; combined-member composition is unchanged.
 
 ## Adaptive Today V2 — approved experience integration
 

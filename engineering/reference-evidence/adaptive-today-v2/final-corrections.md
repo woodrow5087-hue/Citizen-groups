@@ -30,6 +30,8 @@ First correction commit `cd3a865c8ad8c1d246a10c1d2a5bd1d470017247`: Foundation46
 
 The only corrective continuation adds the already-established parent-focus guard to that existing deferred callback in `foundation2/connect-frame.js`; a user move outside the iframe wins. Protected root Connect HTML/controllers/records remain byte-identical. The existing test now explicitly observes both callback frames before asserting the same focus guarantee, eliminating an early false pass without relaxing behavior. No historical pixel investigation or additional design work. Normal new-head CI remains enabled; no manual rerun.
 
+Final five-context visual inspection also caught the leader-only parity case: two secondary responsibilities followed by community left a half-empty row. The existing span condition now follows actual secondary-count parity (0/2 full row,1 paired), with canonical leader projection and browser coverage. Member pending/partial/All Set styling is unchanged; no new component/state/design.
+
 ## Validation and acceptance boundary
 
 Local development verification:1004/1004 units;172/172 VersePlay units;72 Foundation responsive scenes with zero page errors/axe violations; retained member/profile/Ask/care/leader/game/conversation journeys; Signature phone and native motion/navigation checks;60 S4 destination scenes; five-role Adaptive journeys in Chromium/WebKit,200% and reduced motion. Exact-head remote results supersede local source-status labels in the final PR report; historical failure evidence is not cleared by later passes.

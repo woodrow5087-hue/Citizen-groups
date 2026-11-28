@@ -29,7 +29,7 @@ function responsePanel(p,v){
 }
 function render(v,receipt='',schedulePreview=''){
  const items=[v.primary,...v.secondary].filter(Boolean),p=items[0],second=items.slice(1);
- const paired=second.length>0,wide=paired?'':' wide';
+ const paired=second.length>0,wide=second.length%2?'':' wide';
  const campus=['north','central','maui','online'].includes(v.campus)?v.campus:'central';
  const photo=p?.command==='serve'?'../assets/campuses/'+campus+'.jpg':'signature-assets/adaptive/hero.jpg';
  const visual=p&&p.command!=='leader'?'<div class="priority-photo" aria-hidden="true"><img src="'+photo+'" alt="" width="260" height="150" decoding="async"></div>':'';
