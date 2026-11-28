@@ -5,7 +5,7 @@
 // Native popover content is instantiated only while open. This keeps inactive
 // response controls out of the live tree; browser focus/Escape retain ownership.
 if(typeof document!=='undefined'){
- document.addEventListener('beforetoggle',event=>{const panel=event.target;if(!panel.matches?.('.adaptive-response')||event.newState!=='open'||panel.querySelector('.adaptive-response-content'))return;panel.append(panel.querySelector('template').content.cloneNode(true));},true);
+ document.addEventListener('beforetoggle',event=>{const panel=event.target;if(!panel.matches?.('.adaptive-response')||event.newState!=='open'||panel.querySelector('.adaptive-response-content'))return;panel.append(panel.querySelector('template').content.cloneNode(true));if(panel.closest('#today')?.querySelector('.storage-warning'))panel.querySelectorAll('[data-command]').forEach(button=>{button.disabled=true;button.setAttribute('aria-disabled','true');});},true);
  document.addEventListener('toggle',event=>{if(event.target.matches?.('.adaptive-response')&&event.newState==='closed')event.target.querySelector('.adaptive-response-content')?.remove();},true);
 }
 const esc=W.esc,arrow=W.icon('arrow');
