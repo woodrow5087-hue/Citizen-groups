@@ -1,0 +1,52 @@
+{
+  "method": "Existing archived PNGs only; exact RGBA comparison, no rendering, masks, threshold changes or reference generation",
+  "current85e8": {
+    "size": [
+      375,
+      667
+    ],
+    "rawDifferentPixels": 1321,
+    "bounds": [
+      33,
+      23,
+      343,
+      631
+    ],
+    "referenceSHA256": "fe740cc07f39f7d056f610c62cca81935f4965b32ba5e9931ebb539f1a611002",
+    "candidateSHA256": "60b62202fe96451bad610917e87020c9ee716bc0ae7d5846c63ff6495cac9600"
+  },
+  "historical44530cc": {
+    "size": [
+      375,
+      667
+    ],
+    "rawDifferentPixels": 1321,
+    "bounds": [
+      33,
+      23,
+      343,
+      631
+    ],
+    "referenceSHA256": "fe740cc07f39f7d056f610c62cca81935f4965b32ba5e9931ebb539f1a611002",
+    "candidateSHA256": "60b62202fe96451bad610917e87020c9ee716bc0ae7d5846c63ff6495cac9600"
+  },
+  "s4_0784": {
+    "size": [
+      390,
+      500
+    ],
+    "rawDifferentPixels": 1321,
+    "bounds": [
+      34,
+      23,
+      358,
+      464
+    ],
+    "referenceSHA256": "a4fdb4de5f420597d9430ad828ff1ae11c1dd19b501db29420742a4eeba3bea0",
+    "candidateSHA256": "a95458f21f260ea16da740311630290d8cd83ec21e0a1d300f9a9b2a4059f163"
+  },
+  "same375ReferencePixels": true,
+  "same375CandidatePixels": true,
+  "same375MismatchCoordinates": true,
+  "same375PixelDeltas": true
+}

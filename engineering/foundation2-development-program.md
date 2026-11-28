@@ -1,6 +1,16 @@
 # Rally One Foundation 2.0 — Gated Development Program
-Status: Adaptive Today V2 final integration corrections authorized on existing PR163/lane `rally-one/adaptive-today-v2`, from review checkpoint f75f206. Stop for owner review; physical/promotion gates remain open.
+Status: Adaptive Today runtime85e8fd0 frozen on draft PR163; bounded Connect QA reconciliation confirms an exact historical recurrence. Promotion HOLD; physical gates remain as separately recorded.
 Canonical: `076a3393eef013304e715c6bc283031af4040df1` (authorized PR155 merge; accepted2C tree unchanged).
+
+## Connect QA reconciliation — owner follow-up, November28
+
+Runtime **`85e8fd0e2b99d950d240c43dce3c35c60b4a2b77`**, draft PR163, remains frozen. The owner reports other checks satisfactory and authorizes only reconciliation of the remaining QA step, with a minimal product correction only if a new regression is proven. No new physical/device acceptance is inferred from this statement.
+
+**Verdict: exact historical recurrence; no Adaptive Today regression in the failed check.** FullQA46193122849 fails `standalone/375-667-inbox.png`, WebKit27.2, at the unchanged `rawDifferentPixels===0` assertion:1321raw/390nonAA/931AA. Both current PNGs are byte-identical to the earlier44530cc/fullQA45921674326 pair (same complete pixels, mismatch coordinates/deltas and SHA256s). The previously CLI-inaccessible historical artifact15165396705 is now recovered through GitHub; provider ZIP digest/integrity verified. All10 protected source files match approved bb8f244,44530cc,S4 and85e8; the standalone entry does not load Today/its Foundation adapter. Underlying historical rendering cause remains undiagnosed; no issue153/standalone rendering investigation.
+
+All six previously failing units pass in85e8 (1004/1004 overall). Foundation46193122780 passes72 scenes, the actual group-thread/message/named-Back expectation and unchanged separate inbox/draft/history coverage. The explicit legacy-return smoke passes after observing its existing deferred UI-ready signal. Candidate standalone Connect behavior/focus/axe checks pass before pixel comparison; the failed step stops before its candidate embedded comparisons. Existing S4 standalone390×5001321raw and canonical/2D embedded320395raw failures stay separately retained.
+
+[Reconciliation evidence, archived PNGs and source/result hashes](reference-evidence/connect-reconciliation-85e8fd0/README.md). **Promotion remains HOLD.** Documentation/evidence only; preserve runtime85e8, Today, active lane, references, thresholds, owners, canonical/production and recovery refs. No product correction, merge, default cutover or production. Documentation-only descendants use published-file equivalence and preserve exact85e8 CI labels; do not suppress normal CI or manually rerun accepted gates.
 
 ## Adaptive Today V2 — final integration corrections (owner, November 28)
 
