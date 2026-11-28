@@ -80,3 +80,5 @@ body.signature-mode{background:#e5ded3}
 .shell.signature-shell .adaptive-today{overflow-wrap:anywhere}
 
 @media(max-width:350px){.shell.signature-shell .brand{font-size:21px}}
+/* The signature cut belongs to paint, leaving native focus/hit bounds intact. */
+.shell.signature-shell .adaptive-today .ask{background:transparent;isolation:isolate}
