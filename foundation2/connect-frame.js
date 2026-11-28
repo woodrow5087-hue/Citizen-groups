@@ -37,6 +37,10 @@ member.show=function(next,name){
  screen=next;person=name||'';show(next,name);context();
  if(next==='inbox')requestAnimationFrame(()=>requestAnimationFrame(()=>{
   if(!window.frameElement?.isConnected||screen!=='inbox')return;
+  // The deferred inbox-return callback follows the same parent-focus rule as
+  // initial readiness below. A user move outside the frame always wins.
+  const parentActive=parent.document.activeElement;
+  if(parentActive!==window.frameElement&&parentActive!==parent.document.body&&parentActive!==parent.document.getElementById('today'))return;
   const active=document.activeElement;
   if(active!==document.body&&active?.isConnected&&!active.closest('[hidden]'))return;
   const selector=priorScreen==='direct'?'.conversation-row[data-person="'+priorPerson+'"]':priorScreen==='thread'||priorScreen==='room'?'.conversation-row[data-open="'+priorScreen+'"]':'#screen-inbox h2';

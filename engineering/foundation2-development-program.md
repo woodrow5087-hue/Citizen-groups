@@ -14,6 +14,8 @@ Deliver one exact immutable preview with matched390×844 pending/partial/All Set
 
 Correction implementation/evidence: [final-corrections.md](reference-evidence/adaptive-today-v2/final-corrections.md). Compact2→1→0 bento, full photographic cut, compact All Set/caught-up, consolidated plans/Ask and disclosure focus restoration. Local1004 units/72 Foundation scenes pass; exact final CI/immutable/phone comparisons are source-labeled in PR163 closeout. No historical blocker or physical gate is cleared.
 
+Exact-head continuation: cd3a865 Foundation46191779852 exposed the pre-existing E3B deferred inbox focus race at390×500; reproduced unchanged on f75 and cd3 with both animation frames observed. Minimal shared Foundation focus-adapter guard preserves a user move outside the iframe; protected messaging engines remain unchanged. The existing E3B assertion is strengthened to wait for its actual callback. Prior failure retained; normal new-head checks run without manual rerun. No further design change.
+
 ## Adaptive Today V2 — approved experience integration
 
 Owner supplied original self-contained HTML, retained privately under `engineering/reference-evidence/adaptive-today-v2/approved-prototype.html`, SHA256 `5aa40604d632454fac96c8561f91fbb2ea73d7d0edcb859c60b53ec556ed1c00`. It is the primary experience reference, superseding the Today composition freeze only for this bounded integration. Base S4 PR162 exact `0784afd86f70f93a9fc636229a4d17ce0dcbd24d` remains frozen. Its Foundation46165631257 passed; fullQA46165631184 failed protected standalone390×500 inbox1321raw/390nonAA/931AA, distinct from prior embedded320395raw. No historical investigation/rerun.

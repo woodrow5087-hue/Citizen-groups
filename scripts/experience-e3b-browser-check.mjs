@@ -41,6 +41,9 @@ try{
   releaseController();await page.unroute('**/connect-design-lab.js');
   const f=page.frameLocator('#premium-connect');
   await page.waitForFunction(()=>{const f=document.querySelector('#premium-connect');return f&&getComputedStyle(f).visibility!=='hidden';});
+  // Also observe the existing deferred inbox-return callback. Visibility can
+  // become ready before its two animation frames have actually run.
+  await page.evaluate(()=>new Promise(resolve=>{const w=document.querySelector('#premium-connect').contentWindow;w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve));}));
   if(!baseline){
    if(movedFocus)assert.equal(await page.getByRole('button',{name:'Ask Rally',exact:true}).evaluate(e=>e===document.activeElement),true,'Readiness must not steal focus after the user moved elsewhere');
    else assert.equal(await f.locator('#screen-inbox .inbox-headline h2').evaluate(e=>e===document.activeElement),true,'Ready conversation entry restores the controller heading focus');

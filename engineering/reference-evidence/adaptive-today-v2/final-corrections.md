@@ -24,6 +24,12 @@ Owner authorization: final correction block on existing PR163 and `rally-one/ada
 
 The bounded legacy probe held **only** deferred `rallypoint.js`: native URL committed with document `interactive` and empty body class; release produced `complete` and `rally-one rp-welcome-active`. No legacy runtime fix, retry loop, arbitrary sleep or threshold relaxation. Original f75 failures remain evidence: Foundation46182227617 and fullQA46182227621 (998/1004 units). The extra profile escaping assertion affected by compact name placement still checks the original hostile input, on its actual new control. All test/reference inventories and unrelated thresholds remain intact.
 
+## Exact-head CI discovery: existing deferred focus race
+
+First correction commit `cd3a865c8ad8c1d246a10c1d2a5bd1d470017247`: Foundation46191779852 passed72 scenes and2B/2C/2D/E1/E2/E2B/E3A, then failed the retained E3B delayed-readiness focus assertion at390×500. The same controlled probe reproduces on original f75: Ask has focus before controller release, then the existing two-frame inbox callback focuses its heading. This is a real pre-existing Foundation presentation defect, not an obsolete assertion or a new messaging engine change. Raw CI and both-source observations are retained in the closeout bundle.
+
+The only corrective continuation adds the already-established parent-focus guard to that existing deferred callback in `foundation2/connect-frame.js`; a user move outside the iframe wins. Protected root Connect HTML/controllers/records remain byte-identical. The existing test now explicitly observes both callback frames before asserting the same focus guarantee, eliminating an early false pass without relaxing behavior. No historical pixel investigation or additional design work. Normal new-head CI remains enabled; no manual rerun.
+
 ## Validation and acceptance boundary
 
 Local development verification:1004/1004 units;172/172 VersePlay units;72 Foundation responsive scenes with zero page errors/axe violations; retained member/profile/Ask/care/leader/game/conversation journeys; Signature phone and native motion/navigation checks;60 S4 destination scenes; five-role Adaptive journeys in Chromium/WebKit,200% and reduced motion. Exact-head remote results supersede local source-status labels in the final PR report; historical failure evidence is not cleared by later passes.
