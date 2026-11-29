@@ -15,7 +15,13 @@ try{
   await page.goto(url);await audit('consent');await click('Opt in as Sample A');await page.getByRole('heading',{name:'Wednesday Group'}).waitFor();await audit('member');
   await click('Simulate outage');await page.getByRole('heading',{name:'Information temporarily unavailable'}).waitFor();assert.equal(await page.getByText('Wednesday Group',{exact:true}).count(),0);await audit('unavailable');
   await click('Restore simulated service');await page.getByRole('heading',{name:'Wednesday Group'}).waitFor();
+  await click('Simulate stale provider data');await page.getByRole('heading',{name:'Information temporarily unavailable'}).waitFor();
+  assert.equal(await page.getByText('Wednesday Group',{exact:true}).count(),0);await audit('stale');
+  await click('Restore simulated service');await page.getByRole('heading',{name:'Wednesday Group'}).waitFor();
   await click('Opt in / switch to Sample B');await page.getByRole('heading',{name:'Sunday Group'}).waitFor();assert.equal(await page.getByText('Wednesday Group',{exact:true}).count(),0);
+  await click('Revoke this sample member’s access');await page.getByRole('heading',{name:'Choose to participate'}).waitFor();
+  assert.equal(await page.getByText('Sunday Group',{exact:true}).count(),0);await audit('revoked');
+  await click('Opt in as Sample A');await page.getByRole('heading',{name:'Wednesday Group'}).waitFor();
   await click('Withdraw sample consent');await page.getByRole('heading',{name:'Choose to participate'}).waitFor();await audit('withdrawn');
   await click('Stop lab and revoke all sample grants');await page.getByRole('heading',{name:'Review paused'}).waitFor();await click('Reset fictional lab (fresh opt-in required)');await page.getByRole('heading',{name:'Choose to participate'}).waitFor();
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);results.push({width,status:'passed',synthetic:true});

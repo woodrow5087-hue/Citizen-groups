@@ -26,6 +26,28 @@ test('11E.3 explicit opt-in executes existing chain, outage/empty distinguished,
  await h.post(p,'consent-beta');p=await h.get(p.cookie);assert.match(p.html,/Sunday Group/);assert.doesNotMatch(p.html,/Wednesday Group/);
  await h.post(p,'withdraw');p=await h.get(p.cookie);assert.doesNotMatch(p.html,/Sunday Group|Wednesday Group/);assert.match(p.html,/Choose to participate/);
 });
+test('E6A stale provider observations never expose old protected group data; restoration requires a fresh read',async t=>{
+ const h=await lab(t);let p=await h.get();assert.equal((await h.post(p,'consent-alpha')).status,303);
+ p=await h.get(p.cookie);assert.match(p.html,/Wednesday Group/);
+ assert.equal((await h.post(p,'stale')).status,303);
+ p=await h.get(p.cookie);assert.match(p.html,/Information temporarily unavailable/);
+ assert.doesNotMatch(p.html,/Wednesday Group|Wednesday gathering|No upcoming gathering in this verified sample/);
+ assert.equal((await h.post(p,'normal')).status,303);
+ p=await h.get(p.cookie);assert.match(p.html,/Wednesday Group/);
+});
+
+test('E6A explicit sample access revocation destroys current grants and requires fresh opt-in',async t=>{
+ const h=await lab(t);let p=await h.get();await h.post(p,'consent-alpha');
+ p=await h.get(p.cookie);assert.match(p.html,/Wednesday Group/);
+ assert.equal((await h.post(p,'revoke-access')).status,303);
+ p=await h.get(p.cookie);assert.match(p.html,/Choose to participate/);
+ assert.doesNotMatch(p.html,/Wednesday Group|Wednesday gathering|sessionToken|person-alpha/);
+ assert.equal((await h.post(p,'normal')).status,303);
+ p=await h.get(p.cookie);assert.doesNotMatch(p.html,/Wednesday Group/);
+ assert.equal((await h.post(p,'consent-beta')).status,303);
+ p=await h.get(p.cookie);assert.match(p.html,/Sunday Group/);assert.doesNotMatch(p.html,/Wednesday Group/);
+});
+
 test('11E.4 shutdown and reset require fresh opt-in, browser lab instances isolated',async t=>{
  const h=await lab(t);let a=await h.get(),b=await h.get();
  await h.post(a,'consent-alpha');await h.post(b,'consent-beta');a=await h.get(a.cookie);b=await h.get(b.cookie);

@@ -29,7 +29,7 @@ function createLab(now){
    else if(req.path===root)body={data:{type:'Group',id:groupId,attributes:{name:profile.group}}};
    else if(req.path===root+'/events?filter=not_canceled&per_page=25&offset=0')body={data:lab.mode==='empty'?[]:[{type:'Event',id:'event-'+subject,attributes:{name:profile.event,starts_at:new Date(now()+86400000).toISOString(),canceled:false,canceled_at:null},relationships:{group:rel('Group',groupId)}}],links:{next:null}};
    else return {status:403};
-   return {status:200,organizationId,subject:req.subject,observedAt:new Date(now()).toISOString(),body};
+   return {status:200,organizationId,subject:req.subject,observedAt:new Date(now()-(lab.mode==='stale'?61_000:0)).toISOString(),body};
   },resilienceOptions:{baseDelayMs:5}});
  return lab;
 }
@@ -46,8 +46,8 @@ async function act(lab,action){
   if(action==='shutdown'){stop(lab);return true;}
   if(action==='restart'){stop(lab);lab.pilot.administration.setPilotEnabled(true);lab.stopped=false;lab.mode='normal';return true;}
   if(lab.stopped)return false;
-  if(action==='logout'||action==='withdraw'){revoke(lab);return true;}
-  if(['outage','empty','normal'].includes(action)){lab.mode=action;return true;}
+  if(action==='logout'||action==='withdraw'||action==='revoke-access'){revoke(lab);return true;}
+  if(['outage','empty','stale','normal'].includes(action)){lab.mode=action;return true;}
   if(!['consent-alpha','consent-beta'].includes(action))return false;
   revoke(lab);lab.mode='normal';
   const subject=action.slice(8);
