@@ -1,6 +1,18 @@
 # Rally One Foundation 2.0 — Gated Development Program
-Status: Owner accepted/froze Adaptive Today design and tested runtime85e8fd0. December2 Groups/Team assessment only; implementation awaits experience-direction approval. Historical Connect promotion HOLD remains.
+Status: Owner-approved focused Groups/Team presentation integration on existing PR163/lane; accepted Today85e8 remains frozen. Stop for candidate review; historical Connect promotion HOLD retained.
 Canonical: `076a3393eef013304e715c6bc283031af4040df1` (authorized PR155 merge; accepted2C tree unchanged).
+
+## Groups and Team presentation integration — owner approval, November29
+
+Owner approved the [Groups/Team recommendations](reference-evidence/december2-groups-team-review-85e8fd0/README.md) as **one focused presentation integration**. Continue the existing sole lane `rally-one/adaptive-today-v2`/draft PR163 from documentation HEAD254b66e4bed361eb76a3cbac0197398bc275517c; it has230 published files byte-identical to accepted runtime85e8fd0e2b99d950d240c43dce3c35c60b4a2b77. Do not restart from canonical, create another design program or alter frozen Today. Owner acceptance checkpoint remains pinned to85e8.
+
+Scope: Groups unified identity/photo/gathering/RSVP, prominent existing contacts, earlier real conversation access and smaller saved states. Team unified existing campus photo/date/time/location/availability, earlier Room/existing fictional huddle context, and conditional emphasis on actual declined-shift coverage. Reuse compact headers, existing widget/angled/circular control families, functional sans/selective serif and lighter confirmations; retain distinct destination compositions.
+
+Affected dependencies fixed before editing: `foundation2/groups.js`/`team.js` **rendering only**, appended Groups/Team-scoped rules in existing destination CSS, a route-scoped shell flag and narrowly necessary disclosure focus handling in `app.js`, and existing huddle placement in `relational-ui.js`. Keep projections, commands, member/conversation/permission/record/storage/game owners unchanged. All existing actions/route/focus hooks remain; no Team roster/presence is invented. Today renderer/styles/motion, Read, protected Connect and root publication are preserved.
+
+Preserve existing behavioral assertions/source guards/reference inventory/zero-pixel requirements; only intentionally superseded presentation interaction expectations may follow the genuine UI with equivalent coverage. Focused member/volunteer/leader/visitor/provider/unknown/blocked save tests;320/375/390/430, short screens,200%, native targets/focus/Back and reduced motion; applicable normal final-head suites, immutable source/served-byte proof and matched pending/saved/declined/coverage screenshots. Verify frozen Today and unaffected surfaces against85e8. No manual rerun of historical protected failures, reference regeneration or tolerance relaxation.
+
+Implementation/evidence: [Groups/Team integration](reference-evidence/groups-team-integration/README.md). Local1004 units,72 Foundation scenes, retained journeys/showcase/S4 matrix and13 journeys per browser pass; eight frozen Today/Read/Connect pairs have0raw difference. Return one exact candidate/immutable preview, matched comparison media, actual validation/failure evidence and targeted physical Safari/VoiceOver requirements; stop for owner review. Earlier protected Connect discrepancies and separately recorded physical/promotion gates remain. No new features/architecture/refactor/infrastructure, live data/outreach, issue153/history investigation, canonical merge/default cutover or production.
 
 ## Owner acceptance / December2 Groups and Team assessment — November28
 

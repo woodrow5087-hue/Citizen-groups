@@ -113,6 +113,7 @@ function draw(focus=false){
  document.querySelector('.shell').classList.toggle('signature-shell',route==='today');
  document.querySelector('.shell').classList.add('signature-app');
  document.querySelector('.shell').classList.toggle('signature-destinations',route!=='today');
+ document.querySelector('.shell').classList.toggle('signature-community',route==='groups'||route==='team');
  document.body.classList.toggle('signature-mode',route==='today');
  document.body.classList.toggle('signature-destination-mode',route!=='today');
  const now=new Date(),chat=conversation(),session=FoundationMemberSession.derive({owner:localScenario(select.value),state,ui,conversation:chat,now}),snapshot=session.snapshot;
@@ -215,9 +216,9 @@ window.addEventListener('popstate',event=>{
  chatFeedback='';groupFeedback='';teamFeedback='';readFeedback='';
  draw();
  const control=event.state?.focusId&&document.querySelector('[data-return-focus="'+CSS.escape(event.state.focusId)+'"]');
- // A named Today plan origin may be inside the compact native disclosure.
+ // A named plan/care origin may be inside a compact native disclosure.
  // Reveal its presentation before restoring the existing focus/scroll state.
- control?.closest('.adaptive-today details')?.setAttribute('open','');
+ control?.closest('.adaptive-today details,.group-page details,.team-page details')?.setAttribute('open','');
  if(route!=='connect'||!premium)(control||root).focus({preventScroll:true});
  restorePosition(event.state);
 });

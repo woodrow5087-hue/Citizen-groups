@@ -37,10 +37,10 @@ function commandFor(kind,value){
 }
 function response(vm){
  const status=vm.rsvp==='going'?'Going':vm.rsvp==='maybe'?'Maybe':'RSVP open';
- return '<div class="group-response" aria-label="Gathering response"><span class="group-response-status">Saved response: <strong>'+status+'</strong></span>'+
+ return '<div class="group-response'+(vm.rsvp?' is-saved':'')+'" aria-label="Gathering response"><span class="group-response-status">Your response: <strong>'+status+'</strong></span>'+
   '<div class="group-response-actions">'+
-  '<button type="button" class="'+(vm.rsvp==='going'?'is-selected':'')+'" data-group-action="group-rsvp" data-value="going"'+(vm.rsvp==='going'?' aria-pressed="true"':' aria-pressed="false"')+'>I’m going</button>'+
-  '<button type="button" class="'+(vm.rsvp==='maybe'?'is-selected':'')+'" data-group-action="group-rsvp" data-value="maybe"'+(vm.rsvp==='maybe'?' aria-pressed="true"':' aria-pressed="false"')+'>Maybe</button>'+
+  '<button type="button" class="'+(vm.rsvp==='going'?'is-selected':'')+'" data-group-action="group-rsvp" data-value="going" aria-pressed="'+String(vm.rsvp==='going')+'">I’m going</button>'+
+  '<button type="button" class="'+(vm.rsvp==='maybe'?'is-selected':'')+'" data-group-action="group-rsvp" data-value="maybe" aria-pressed="'+String(vm.rsvp==='maybe')+'">Maybe</button>'+
   (vm.rsvp?'<button type="button" data-group-action="group-rsvp" data-value="clear">Clear response</button>':'')+'</div></div>';
 }
 function contacts(blocked){
@@ -58,14 +58,13 @@ function render(vm,{feedback='',blocked=false,groupPreview=''}={}){
   '<div class="route-preview-card"><span class="route-stage-label">NO GROUP MEMBERSHIP</span>'+
   '<p>Find a place to connect at your own pace. Explore fictional groups here; browsing and interest never create membership or contact anyone.</p><button type="button" class="experience-discover" data-rel-entry="discovery" data-return-focus="visitor-discovery">Explore sample groups</button>'+
   '<a class="route-full-app" href="../index.html">Explore the existing demo <span aria-hidden="true">↗</span></a></div></section>';
- const calendar=vm.date?vm.date.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+' · '+vm.date.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Next gathering date unavailable';
+ const calendar=vm.date?vm.date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' · '+vm.date.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Next gathering date unavailable';
  const state=feedback?'<p class="group-feedback" role="status">'+esc(feedback)+'</p>':'';
- const top='<article class="group-feature"><img src="../assets/rally-one/community.webp" alt="" width="88" height="76" decoding="async">'+
-  '<div class="group-feature-copy"><span class="group-identity-label">'+peopleIcon+'<span>YOUR SMALL GROUP</span></span><strong>'+esc(vm.groupName)+'</strong><small>Fictional Wednesday Group · '+esc(vm.campus)+' campus</small></div></article>';
- const gather='<section class="group-gathering" aria-labelledby="group-gathering-title">'+
-  '<div class="group-overline">NEXT GATHERING</div><h2 id="group-gathering-title">Life together.</h2>'+
-  '<p>'+esc(calendar)+' · '+esc(vm.location)+'</p>'+
-  (blocked?'<p class="group-blocked">Your saved data needs attention. Responses are disabled.</p>':response(vm))+'</section>';
+ const gather='<article class="group-feature group-gathering group-primary'+(vm.rsvp?' is-answered':'')+'" aria-labelledby="group-gathering-title">'+
+  '<img src="../assets/rally-one/community.webp" alt="" width="260" height="180" decoding="async">'+
+  '<div class="group-primary-copy"><span class="group-identity-label">'+peopleIcon+'<span>Your small group · '+esc(vm.campus)+'</span></span>'+
+  '<h2 id="group-gathering-title">'+esc(vm.groupName)+'</h2><p class="group-calendar">'+esc(calendar)+'</p><p class="group-location">'+esc(vm.location)+'</p></div>'+
+  (blocked?'<p class="group-blocked">Your saved data needs attention. Responses are disabled.</p>':response(vm))+state+'</article>';
  const msgStatus=vm.conversationStatus==='unavailable'?'Conversation source unavailable; messages cannot be assumed read.':
   vm.unread===null?'Conversation state is unknown.':
   vm.unread>0?vm.unread+' new group '+(vm.unread===1?'message':'messages'):
@@ -81,17 +80,16 @@ function render(vm,{feedback='',blocked=false,groupPreview=''}={}){
   care='<section class="group-care" aria-label="Optional group care"><div class="group-care-heading"><span class="group-overline">PRAY FOR ONE ANOTHER</span><span class="group-optional">Optional</span>'+
    '<h2>A small moment of care.</h2></div>'+
    '<blockquote><strong>'+esc(m.person)+'</strong><p>'+esc(m.request)+'</p></blockquote>'+
-   '<p class="group-care-note">'+esc(m.guidance)+'</p>'+
    '<div class="group-care-actions">'+(m.stage==='ready'?'<button type="button" data-group-action="group-care-prayed">I prayed</button>':
    m.stage==='paused'?'<button type="button" data-group-action="group-care-resume">Revisit this request</button>':
    '<span class="group-care-status">'+(done?'Follow-up recorded in the existing fixture':'Prayer marked on this device')+'</span>')+
-   '<button type="button" data-chat-open="group" data-return-focus="groups-care-conversation"'+(vm.conversationStatus!=='ok'?' disabled':'')+'>Open group conversation</button></div>'+
-   '<small>Fictional care · no automated outreach</small></section>';
+   '</div><details class="group-care-detail"><summary>Care details '+arrow+'</summary><p class="group-care-note">'+esc(m.guidance)+'</p><button type="button" data-chat-open="group" data-return-focus="groups-care-conversation"'+(vm.conversationStatus!=='ok'?' disabled':'')+'>Open group conversation</button>'+
+   '<small>Fictional care · no automated outreach</small></details></section>';
  }
  const leaders=vm.leader&&vm.leaderIds.length?'<section class="group-leader" aria-labelledby="leader-title">'+
   '<span class="group-overline">HUMAN-LED CARE</span><h2 id="leader-title">Leader follow-ups</h2><p>Only available in the explicitly authorized leader scenario.</p>'+
   vm.leaderIds.map(id=>'<button type="button" data-group-action="group-leader" data-value="'+esc(id)+'">Mark '+esc(id)+' reviewed</button>').join('')+'</section>':'';
- return heading+state+top+gather+contacts(blocked)+conversation+care+leaders+'</section>';
+ return heading+gather+contacts(blocked)+'<div class="group-community-grid">'+conversation+care+'</div>'+leaders+'</section>';
 }
 return Object.freeze({project,commandFor,render});
 });
