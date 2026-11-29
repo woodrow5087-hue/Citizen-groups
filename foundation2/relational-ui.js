@@ -44,7 +44,9 @@ function create(api){
   if(!local()||api.session().snapshot.context.permissions.team)return;
   const example=servingExamples.find(entry=>entry.id===id);if(!example)return;
   mode='serving-role';
-  shell(example.name,'<p>'+esc(example.detail)+'</p><p>This is a fictional example, not a real opening or enrollment. Nothing is saved or sent.</p>'+
+  const saved=Array.isArray(api.state().interest)&&api.state().interest.includes('serve:'+example.id);
+  shell(example.name,'<p>'+esc(example.detail)+'</p><p>This is a fictional example, not a real opening or enrollment. Interest is saved only on this device; no one is contacted.</p>'+
+   '<button type="button" data-rel="serving-interest" data-id="'+esc(example.id)+'" aria-pressed="'+saved+'">'+(saved?'Interested · undo':'Save sample interest')+'</button>'+
    '<button type="button" data-rel="serving-discovery">Back to sample roles</button>');
  }
  function prayer(){if(!local()||!api.session().snapshot.context.permissions.group)return;mode='prayer';shell('Prayer and human care','<p>Fictional requests only. Nothing is sent automatically.</p>'+(Array.isArray(api.state().prayers)?api.state().prayers:[]).map(p=>'<blockquote><strong>'+esc(p.name)+'</strong><p>'+esc(p.text)+'</p></blockquote>').join('')+'<label>Fictional request<textarea id="rel-prayer" maxlength="700"></textarea></label><button data-rel="post">Save local prayer request</button>'+(api.session().snapshot.care?.completed?'<p>Optional follow-up recorded on this device. No external delivery.</p>':api.session().snapshot.care?.paused?'<p>You paused this optional reminder.</p><button data-rel="review-care">Revisit from Groups when ready</button>':api.session().snapshot.care?'<button data-rel="pause">Leave care reminder for tomorrow</button><button data-rel="followup">Write an optional check-in for Marcus</button>':''));}
@@ -60,9 +62,9 @@ function create(api){
   if(action==='people')people();if(action==='contact')contact(b.dataset.id);if(action==='message')direct();if(action==='discovery')discovery();if(action==='serving-discovery')servingDiscovery();if(action==='serving-role')servingRole(b.dataset.id);if(action==='prayer')prayer();if(action==='leader')leader();
   if(action==='review-care'){close();api.navigate('groups',null,opener);}
   if(action==='group'){close();api.navigate('connect','?screen=connect&thread=group',opener);}
-  if(['interest','attendance','post','pause'].includes(action)){
-   const r=api.perform({type:({interest:'interest',attendance:'attendance',post:'prayer-post',pause:'care-pause'})[action],id:b.dataset.id,value:b.dataset.value,text:dialog.querySelector('#rel-prayer')?.value});
-   if(r.ok){if(action==='interest')discovery();else if(action==='attendance')leader();else prayer();}status(r.ok?'Saved only on this device. No outreach.':r.reason);
+  if(['interest','serving-interest','attendance','post','pause'].includes(action)){
+   const r=api.perform({type:({interest:'interest','serving-interest':'serving-interest',attendance:'attendance',post:'prayer-post',pause:'care-pause'})[action],id:b.dataset.id,value:b.dataset.value,text:dialog.querySelector('#rel-prayer')?.value});
+   if(r.ok){if(action==='interest')discovery();else if(action==='serving-interest')servingRole(b.dataset.id);else if(action==='attendance')leader();else prayer();}status(r.ok?'Saved only on this device. No outreach or enrollment.':r.reason);
   }
   if(action==='followup'){person=FoundationRelationalDomain.contacts.find(p=>p.id==='marcus');direct(true);}
   if(b.dataset.action==='send'){

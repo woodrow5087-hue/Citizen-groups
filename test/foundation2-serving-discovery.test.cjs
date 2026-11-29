@@ -5,8 +5,9 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {JSDOM}=require('jsdom');
 const Team=require('../foundation2/team.js');
+const Domain=require('../foundation2/relational-domain.js');
 
-function buildHarness({team=false,local=true}={}){
+function buildHarness({team=false,local=true,initialInterest=[]}={}){
  const dom=new JSDOM('<!doctype html><main id="root"></main>',{
   url:'https://rally.example/foundation2/',runScripts:'outside-only'
  });
@@ -22,15 +23,21 @@ function buildHarness({team=false,local=true}={}){
  opener.textContent='Explore sample serving roles';
  root.append(opener);
  const effects=[];
+ let state={interest:[...initialInterest]};
  const api={
   root,owner:()=> 'visitor',local:()=>local,blocked:()=>!local,
   session:()=>({snapshot:{context:{permissions:{team,group:false,groupLeader:false}}}}),
-  state:()=>({interest:[]}),route:()=> 'team',
-  perform:command=>{effects.push(command);return {ok:true};},
+  state:()=>state,route:()=> 'team',
+  perform:command=>{
+   const result=Domain.change({state,session:api.session(),command});
+   if(result.ok)state=result.state;
+   effects.push({command,ok:result.ok});
+   return result;
+  },
   navigate:(...args)=>effects.push(args)
  };
  window.FoundationRelational.create(api);
- return {window,root,opener,dialog:window.document.querySelector('dialog'),effects};
+ return {window,root,opener,dialog:window.document.querySelector('dialog'),effects,state:()=>state};
 }
 
 test('visitor Team supplies a native in-Foundation serving entry, without membership or signup',()=>{
@@ -57,7 +64,7 @@ test('fictional serving roles open, return, and close with focus; no command, st
  dialog.querySelector('[data-rel="serving-role"][data-id="kids"]').click();
  assert.equal(dialog.dataset.panel,'serving-role');
  assert.match(dialog.textContent,/screening and training/i);
- assert.match(dialog.textContent,/Nothing is saved or sent/i);
+ assert.match(dialog.textContent,/no one is contacted/i);
  dialog.querySelector('[data-rel="serving-discovery"]').click();
  assert.equal(dialog.dataset.panel,'serving-discovery');
  dialog.querySelector('[data-rel="close"]').click();
@@ -73,4 +80,35 @@ test('an existing team member or read-only provider scenario cannot enter fictio
   assert.equal(dialog.open,false);
   assert.deepEqual(effects,[]);
  }
+});
+
+test('serving interests use existing guarded interest owner, preserve group choices, and reverse safely',()=>{
+ const {opener,dialog,state,effects}=buildHarness({initialInterest:['1']});
+ opener.click();
+ dialog.querySelector('[data-rel="serving-role"][data-id="kids"]').click();
+ const button=dialog.querySelector('[data-rel="serving-interest"][data-id="kids"]');
+ assert.equal(button.getAttribute('aria-pressed'),'false');
+ button.click();
+ assert.deepEqual(state().interest,['1','serve:kids']);
+ assert.equal(dialog.querySelector('[data-rel="serving-interest"]').getAttribute('aria-pressed'),'true');
+ dialog.querySelector('[data-rel="serving-discovery"]').click();
+ dialog.querySelector('[data-rel="serving-role"][data-id="kids"]').click();
+ assert.equal(dialog.querySelector('[data-rel="serving-interest"]').getAttribute('aria-pressed'),'true');
+ dialog.querySelector('[data-rel="serving-interest"]').click();
+ assert.deepEqual(state().interest,['1']);
+ assert.deepEqual(effects.map(x=>x.ok),[true,true]);
+});
+
+test('unknown role and team-member attempt cannot save serving interest',()=>{
+ const {opener,dialog,effects,state}=buildHarness();
+ opener.click();
+ dialog.querySelector('[data-rel="serving-role"][data-id="kids"]').click();
+ const unknown=Domain.change({state:state(),session:{snapshot:{context:{permissions:{team:false}}}},
+  command:{type:'serving-interest',id:'untrusted'}});
+ assert.equal(unknown.ok,false);
+ const member=Domain.change({state:state(),session:{snapshot:{context:{permissions:{team:true}}}},
+  command:{type:'serving-interest',id:'kids'}});
+ assert.equal(member.ok,false);
+ assert.deepEqual(state().interest,[]);
+ assert.deepEqual(effects,[]);
 });

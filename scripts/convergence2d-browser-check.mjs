@@ -21,6 +21,21 @@ try{for(const width of [320,375,390,430]){
  const axe=await new AxeBuilder({page}).analyze();assert.deepEqual(axe.violations.map(x=>({id:x.id,nodes:x.nodes.map(n=>n.target)})),[]);await page.screenshot({path:out+'/'+engine.name()+'-'+width+'-leader.png'});await dialog.locator('[data-rel=close]').click();
  await scenario('team');assert.equal(await page.locator('[data-rel-entry=prayer]').count(),0);assert.equal(await page.locator('[data-rel-entry=leader]').count(),0);await page.locator('#primary-nav [data-route=team]').click();await page.locator('.team-huddle button').click();await page.frameLocator('#premium-connect').locator('#room-scroll').waitFor();await page.locator('.connect-return').click();assert.equal(await page.locator('[data-return-focus=huddle-connect]').evaluate(e=>e===document.activeElement),true);
  await scenario('visitor');assert.equal(await page.locator('[data-rel-entry=leader]').count(),0);assert.equal(await page.locator('[data-rel-entry=prayer]').count(),0);await connections();await page.locator('[data-rel-entry=people]').click();assert.equal(await dialog.locator('[data-rel=contact]').count(),0);await dialog.locator('[data-person=dustin]').click();await dialog.locator('[data-action=gv2-back-discovery]').first().click();assert.equal(await dialog.getByRole('heading',{name:'Discover community',exact:true}).count(),1,'Visitor photo discovery return must reach discovery');await dialog.locator('[data-rel=interest][data-id="0"]').click();assert.equal(await dialog.locator('[data-rel=interest][data-id="0"]').getAttribute('aria-pressed'),'true');assert.equal(await page.locator('#scenario').inputValue(),'visitor','Interest cannot grant membership');await dialog.locator('[data-rel=interest][data-id="0"]').click();await dialog.locator('[data-rel=close]').click();
+ await page.locator('#primary-nav [data-route=team]').click();const servingEntry=page.locator('[data-rel-entry="serving-discovery"]').first();
+ await servingEntry.click();assert.match(await dialog.innerText(),/not current church openings/i);
+ await dialog.locator('[data-rel="serving-role"][data-id="welcome"]').click();
+ assert.equal(await dialog.locator('[data-rel="serving-interest"]').getAttribute('aria-pressed'),'false');
+ await dialog.locator('[data-rel="serving-interest"]').click();
+ assert.equal(await dialog.locator('[data-rel="serving-interest"]').getAttribute('aria-pressed'),'true');
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('rally-one-foundation2-v1:visitor:primary')).interest),['serve:welcome']);
+ await dialog.locator('[data-rel=close]').click();
+ assert.equal(await servingEntry.evaluate(e=>e===document.activeElement),true,'Serving discovery close returns focus');
+ await page.reload();await page.locator('[data-rel-entry="serving-discovery"]').first().click();
+ await dialog.locator('[data-rel="serving-role"][data-id="welcome"]').click();
+ assert.equal(await dialog.locator('[data-rel="serving-interest"]').getAttribute('aria-pressed'),'true','Serving interest persists on reload');
+ await dialog.locator('[data-rel="serving-interest"]').click();
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('rally-one-foundation2-v1:visitor:primary')).interest),[]);
+ await dialog.locator('[data-rel=close]').click();
  await page.locator('#primary-nav [data-route=read]').click();for(const kind of ['blank','circuit']){
   await page.locator('[data-game='+kind+']').click();const frame=page.frameLocator('#foundation-game');await frame.locator(kind==='blank'?'#bb-screen button':'.brand').first().waitFor();
   if(kind==='blank'){await frame.locator('[data-action=tile]').first().click();assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('rallypoint-blank-battle-v1')).games.romans.slots.some(x=>x!==null)));}

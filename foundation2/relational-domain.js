@@ -7,6 +7,11 @@ function change({state,session,command,now=new Date()}){
  if(c.type==='interest'){
   if(!['0','1','2'].includes(c.id)||!Array.isArray(s.interest))return deny('Unknown discovery option');
   next={...s,interest:s.interest.includes(c.id)?s.interest.filter(x=>x!==c.id):[...s.interest,c.id]};
+ }else if(c.type==='serving-interest'){
+  const allowed=new Set(['welcome','kids','production']);
+  if(p.team!==false||!allowed.has(c.id)||!Array.isArray(s.interest))return deny('Serving exploration not permitted');
+  const id='serve:'+c.id;
+  next={...s,interest:s.interest.includes(id)?s.interest.filter(x=>x!==id):[...s.interest,id]};
  }else if(c.type==='attendance'){
   if(!p.groupLeader||!contacts.some(x=>x.id===c.id)||!['here','excused','unknown'].includes(c.value))return deny('Attendance action not permitted');
   if(!s.attendance||Object.values(s.attendance).some(v=>!['here','excused','unknown'].includes(v)))return deny('Saved attendance needs review');
