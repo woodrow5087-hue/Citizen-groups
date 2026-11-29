@@ -34,7 +34,9 @@ member.setup=()=>{setup();$('.chat-caption').textContent='Fictional group conver
 const show=member.show;
 member.show=function(next,name){
  const priorScreen=screen,priorPerson=person;
- screen=next;person=name||'';show(next,name);context();
+ screen=next;person=name||'';
+ document.body.classList.toggle('foundation-conversation',['direct','thread','room'].includes(next));
+ show(next,name);context();
  if(next==='inbox')requestAnimationFrame(()=>requestAnimationFrame(()=>{
   if(!window.frameElement?.isConnected||screen!=='inbox')return;
   // The deferred inbox-return callback follows the same parent-focus rule as

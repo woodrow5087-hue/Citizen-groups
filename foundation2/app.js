@@ -99,6 +99,7 @@ function mountConnect(){
   onReturn:()=>{const entry=history.state;if(entry?.connectOrigin)history.go(-((entry.connectDepth||0)+1));else go(origin==='connect'?'today':origin);},
   onScreen:(screen,person)=>{
    const url=FoundationConnectPresentation.href(screen,person);if(new URL(url,location.href).href===location.href)return;
+   clearTimeout(scrollTimer);
    const entry=history.state||{};
    if(screen==='inbox'){
     if(entry.connectDepth>0){history.back();return;}
