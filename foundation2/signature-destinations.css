@@ -98,8 +98,11 @@ body.signature-destination-mode{background:#f5eee3;color:#1d1e1e;color-scheme:li
 .shell.signature-app.signature-community .group-primary{display:block;position:relative;isolation:isolate;overflow:visible;background:#242424;color:#fff9ef;border:0;border-radius:20px 20px 6px 20px;padding:14px;margin:0 0 10px;min-height:208px;box-shadow:0 3px 9px #4a352214}
 .shell.signature-app.signature-community .group-primary>img{position:absolute;z-index:-1;inset:0 0 0 auto;width:55%;height:100%;object-fit:cover;border-radius:0 20px 6px 0;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
 .shell.signature-community .group-primary::after{content:'';position:absolute;bottom:0;right:0;width:24px;height:24px;background:#d91f29;clip-path:polygon(100% 0,100% 100%,0 100%);z-index:-1;pointer-events:none}
-.shell.signature-community .group-primary-copy{padding-top:7px;padding-bottom:8px}
-.shell.signature-community .group-primary-copy :is(h2,p,.group-identity-label){width:fit-content;max-width:100%;background:#242424ed;padding-right:6px}
+/* One angled caption plane replaces the separate line backings. The image,
+   copy geometry and response controls retain the approved composition. */
+.shell.signature-community .group-primary-copy{position:relative;isolation:isolate;width:fit-content;max-width:100%;padding-top:7px;padding-bottom:8px}
+.shell.signature-community .group-primary-copy::before{content:'';position:absolute;z-index:-1;inset:0 -10px 0 -14px;background:#242424;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);pointer-events:none}
+.shell.signature-community .group-primary-copy :is(h2,p,.group-identity-label){width:fit-content;max-width:100%;background:transparent;padding-right:6px}
 .shell.signature-app.signature-community .group-primary h2{font:bold 1.5rem/1.08 Georgia,serif;letter-spacing:-.6px;margin:5px 0;color:#fff9ef}
 .shell.signature-community .group-primary .group-identity-label{color:#f1e4d4;font-size:.625rem;line-height:1.4;letter-spacing:.8px;text-transform:uppercase;display:flex;gap:5px;align-items:center}
 .shell.signature-community .group-identity-label svg{width:14px;height:14px;flex:none}

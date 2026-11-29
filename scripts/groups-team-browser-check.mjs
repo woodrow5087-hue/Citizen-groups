@@ -22,6 +22,18 @@ async function check(p,name){
  await p.screenshot({path:out+'/'+name+'.png',fullPage:true,animations:'disabled'});
 }
 async function focusOrigin(p,id){await p.waitForFunction(id=>document.activeElement?.dataset.returnFocus===id,id);}
+async function contentFocus(p,visible,name){
+ const state=await p.locator('#today').evaluate(e=>({active:e===document.activeElement,visible:e.matches(':focus-visible'),style:getComputedStyle(e).outlineStyle,width:parseFloat(getComputedStyle(e).outlineWidth)}));
+ assert.equal(state.visible,visible,name+' content focus-visible');
+ if(visible){assert.equal(state.active,true,name+' route handoff');assert.notEqual(state.style,'none',name+' visible keyboard outline');assert.ok(state.width>=2,name+' keyboard outline size');}
+ else assert.equal(state.style,'none',name+' no persistent content outline');
+}
+async function keyboardControl(p,name){
+ await p.keyboard.press('Tab');
+ const state=await p.evaluate(()=>{const e=document.activeElement;return{control:e?.matches('a,button,input,textarea,select,summary'),visible:e?.matches(':focus-visible'),style:getComputedStyle(e).outlineStyle,width:parseFloat(getComputedStyle(e).outlineWidth)}});
+ assert.equal(state.control,true,name+' native keyboard control');assert.equal(state.visible,true,name+' keyboard focus-visible');assert.notEqual(state.style,'none',name+' visible control outline');assert.ok(state.width>=2,name+' control outline size');
+ await contentFocus(p,false,name+' transfers from content');
+}
 try{
  for(const width of [320,375,390,430])for(const [role,route] of [['group','groups'],['team','team']]){
   const ctx=await browser.newContext({viewport:{width,height:844},timezoneId:'America/Denver',reducedMotion:width===320?'reduce':'no-preference'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -63,6 +75,23 @@ try{
   for(const route of ['groups','team']){await p.locator('#primary-nav [data-route='+route+']').click();await check(p,role+'-'+route);if(role==='visitor')assert.equal(await p.locator('[data-group-action],[data-team-action],[data-chat-open]').count(),0);}
   if(role==='leader')assert.equal(await p.locator('.team-leader-notice').count(),1);
   results.push({role,permissionViews:'passed'});await ctx.close();
+ }
+ for(const touch of [false,true]){
+  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'}),p=await ctx.newPage();
+  await p.clock.setFixedTime(new Date('2026-12-02T15:00:00Z'));await p.goto(new URL('/foundation2/',base).href);await p.locator('.adaptive-today').waitFor();await scenario(p,'connected');
+  const activate=async locator=>touch?locator.tap():locator.click();
+  await activate(p.locator('#primary-nav [data-route=groups]'));await contentFocus(p,false,'Pointer/touch route');
+  await activate(p.locator('[data-group-action=group-rsvp][data-value=going]'));await contentFocus(p,false,'Pointer/touch saved response');
+  await keyboardControl(p,'Tab after response');
+  for(let i=0;i<80;i++){if(await p.evaluate(()=>document.activeElement?.matches('#primary-nav [data-route=team]')))break;await p.keyboard.press('Tab');}
+  assert.equal(await p.evaluate(()=>document.activeElement?.matches('#primary-nav [data-route=team]')),true,'Team reached through native Tab order');
+  await p.keyboard.press('Enter');await p.locator('.team-primary').waitFor();await contentFocus(p,true,'Keyboard route');
+  await p.screenshot({path:out+'/focus-'+(touch?'touch':'pointer')+'-keyboard-content.png',animations:'disabled'});
+  await keyboardControl(p,'Tab after route');
+  await p.screenshot({path:out+'/focus-'+(touch?'touch':'pointer')+'-keyboard-control.png',animations:'disabled'});
+  await activate(p.locator('.team-primary .group-overline'));await contentFocus(p,false,'Pointer/touch clears keyboard indication');
+  await p.screenshot({path:out+'/focus-'+(touch?'touch':'pointer')+'-content-clear.png',animations:'disabled'});
+  results.push({touch,inputModality:'passed',persistentContentOutline:false,keyboardContentAndControlFocus:'passed'});await ctx.close();
  }
 }catch(e){failure=String(e.stack||e);throw e;}finally{await browser.close();await writeFile(out+'/results.json',JSON.stringify({source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceStatus:execFileSync('git',['status','--porcelain'],{encoding:'utf8'}).trim(),base,engine:engine.name(),results,failure},null,2));}
 console.log('Groups/Team passed '+results.length+' context/viewport journeys in '+engine.name());

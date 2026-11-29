@@ -1,6 +1,16 @@
 # Rally One Foundation 2.0 — Gated Development Program
-Status: Owner-approved focused Groups/Team presentation integration on existing PR163/lane; accepted Today85e8 remains frozen. Stop for candidate review; historical Connect promotion HOLD retained.
+Status: Groups/Team visual direction approved; bounded caption/focus verification and freeze on existing PR163/lane, followed by Connect/Read readiness assessment only. Accepted Today85e8 remains frozen; historical promotion HOLD retained.
 Canonical: `076a3393eef013304e715c6bc283031af4040df1` (authorized PR155 merge; accepted2C tree unchanged).
+
+## Groups/Team direction approval and final freeze checks — November 29
+
+Owner approves the Groups/Team visual and composition direction at **`2c9efcb76b0dcf571e91446403787e54c05687ff`**, same draft PR163/`rally-one/adaptive-today-v2`. Its exact-head Foundation46206964587 and fullQA46206964601 both passed normal attempt1, including86 strict Connect pairs. These later passes do not clear any historical protected failure. Preserve this checkpoint/ancestry and accepted frozen Today85e8.
+
+Only authorized refinements: verify the prominent blue content outline through actual pointer/touch/keyboard focus; preserve accessible keyboard focus; consolidate the Groups photo text's separate backgrounds into one cohesive caption treatment without changing image/copy/control composition. Recheck compact saved RSVP, serving confirmation, declined availability, actual request/withdraw coverage, conversation/Back and persistence. Presentation CSS and additive focused browser assertions only unless a genuine regression requires a minimal correction. No owner/command/permission/storage/navigation/engine change.
+
+Validate the bounded final candidate using focused Chromium/WebKit, applicable normal exact-head gates, independent immutable served proof and frozen Today preservation. Then **freeze Groups and Team**, recording remaining physical gates without inferring acceptance. Prepare a concise current Connect/Read executive-readiness assessment with source-backed screenshots/journeys; assessment does not authorize their implementation. No further Groups/Team design iteration, new program/features/architecture/infrastructure, historical rendering investigation/issue153, canonical merge/default cutover, live data/outreach or production. Final evidence and exact-source CI/preview belong in the existing PR/owner closeout; prior source labels remain intact.
+
+Evidence: [Groups/Team freeze and Connect/Read readiness](reference-evidence/groups-team-freeze/README.md).
 
 ## Groups and Team presentation integration — owner approval, November29
 
