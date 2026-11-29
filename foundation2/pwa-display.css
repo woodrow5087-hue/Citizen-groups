@@ -11,13 +11,50 @@ html[data-rally-display=standalone] .foundation-launch{
 .foundation-launch p{margin:0}.foundation-launch small{font-size:.8125rem;color:#d0cbc3}
 /* Existing top/bottom safe-area owners stay intact. Side insets are applied
    only to installed mode, including the temporary keyboard-fixed shell. */
-html[data-rally-display=standalone] body{
- padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);
+html[data-rally-display=standalone]{
+ --rally-safe-top:env(safe-area-inset-top,0px);
+ --rally-safe-bottom:env(safe-area-inset-bottom,0px);
+ --rally-safe-left:env(safe-area-inset-left,0px);
+ --rally-safe-right:env(safe-area-inset-right,0px);
 }
+html[data-rally-display=standalone]:has(body:is(.signature-mode,.signature-destination-mode)){
+ --sig-safe-bottom:var(--rally-safe-bottom);
+}
+html[data-rally-display=standalone] body{
+ padding-inline:var(--rally-safe-left) var(--rally-safe-right);
+}
+/* Center the floating navigation in the usable rectangle, not the whole
+   display: landscape camera/notch insets need not be symmetrical. */
 html[data-rally-display=standalone] .shell.signature-app :is(.primary-nav){
- width:min(420px,calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+ left:calc(50% + (var(--rally-safe-left) - var(--rally-safe-right)) / 2);
+ width:min(420px,calc(100% - 32px - var(--rally-safe-left) - var(--rally-safe-right)));
 }
 html[data-rally-display=standalone] body.foundation-connect-keyboard>.shell.signature-app.signature-destinations{
- left:env(safe-area-inset-left);right:env(safe-area-inset-right);
- width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));
+ left:var(--rally-safe-left);right:var(--rally-safe-right);
+ width:calc(100% - var(--rally-safe-left) - var(--rally-safe-right));
+}
+/* Native dialogs live in the top layer and do not inherit the shell's
+   padding. Constrain their own scrollable rectangle to the safe display. */
+html[data-rally-display=standalone] :is(.member-dialog,.relational-dialog)[open]{
+ position:fixed;inset:calc(var(--rally-safe-top) + 8px) calc(var(--rally-safe-right) + 8px)
+  calc(var(--rally-safe-bottom) + 8px) calc(var(--rally-safe-left) + 8px);
+ margin:auto;max-width:calc(100% - var(--rally-safe-left) - var(--rally-safe-right) - 16px);
+ max-height:calc(100dvh - var(--rally-safe-top) - var(--rally-safe-bottom) - 16px);
+ overscroll-behavior:contain;
+}
+html[data-rally-display=standalone] .member-dialog[open]{
+ max-height:min(85dvh,calc(100dvh - var(--rally-safe-top) - var(--rally-safe-bottom) - 16px));
+}
+html[data-rally-display=standalone] .relational-dialog[open]{
+ max-height:min(90dvh,calc(100dvh - var(--rally-safe-top) - var(--rally-safe-bottom) - 16px));
+}
+/* Hosted Read games previously used a fixed negative margin even when the
+   shell used a different narrow-phone inset. Match the current shell. */
+html[data-rally-display=standalone] .shell.signature-destinations .read-standalone{
+ margin-inline:calc(-1 * var(--sig-shell-inset));
+}
+html[data-rally-display=standalone] .shell.signature-destinations .read-standalone>h1,
+html[data-rally-display=standalone] .shell.signature-destinations .read-standalone #standalone-mount>button,
+html[data-rally-display=standalone] .shell.signature-destinations .read-standalone #standalone-mount>p{
+ margin-inline:var(--sig-shell-inset);
 }
