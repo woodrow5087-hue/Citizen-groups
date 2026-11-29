@@ -21,3 +21,6 @@ Status: implementation rehearsal; **no real identity provider selected, no produ
 E7B: durable session store interface and replay/rotation/revocation concurrency rehearsal. E7C: reviewed actual OIDC library adapter and BFF integration using isolated test issuer, HTTPS, secret storage, cookie/CSRF and adversarial validation. Provider choice and configuration need explicit authorization; no live credentials until environment and church approvals. Confirm actual Planning Center member identity/token permissions separately. Obtain authorized organization mapping, notice/consent, safeguarding, retention, privacy and security review and restricted staging test before live pilot. Existing documentary release gates remain mandatory; successful synthetic CI is not a production security assessment.
 
 E7A modifies no UI, production configuration, synthetic session implementation or static bundle. Existing tests and immutable references remain unchanged. 
+
+## E7B successor
+The provisional lifecycle/store port and its limitations are documented in `engineering/e7b-session-lifecycle.md`. No production runtime wiring is authorized.
