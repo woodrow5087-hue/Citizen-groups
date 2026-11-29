@@ -225,7 +225,10 @@ window.addEventListener('popstate',event=>{
 });
 if(typeof ResizeObserver==='function'){
  new ResizeObserver(()=>{
-  document.documentElement.style.setProperty('--nav-clearance',Math.ceil(tabs.getBoundingClientRect().height+12)+'px');
+  // Full-screen conversations intentionally hide the nav. Retain its last
+  // real clearance for synchronous scroll restoration to the origin route.
+  const height=tabs.getBoundingClientRect().height;
+  if(height>0)document.documentElement.style.setProperty('--nav-clearance',Math.ceil(height+12)+'px');
  }).observe(tabs);
 }
 root.addEventListener('click',event=>{
