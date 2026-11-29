@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 const host=window.frameElement?.connectMember,member=window.RallyConnectMember;if(!host||!member)return;
-let screen='inbox',person='',restoring=false;
+let screen='inbox',person='',restoring=false,careEntry=false,groupCare=null;
 const failed=new Set(),$=s=>document.querySelector(s);
 // Track actual input modality inside this presentation, not a persisted flag.
 // Native keyboard focus remains visible; touch-origin heading focus need not
@@ -23,6 +23,7 @@ function sync(input){restoring=true;input.dispatchEvent(new Event('input',{bubbl
 function context(){
  const m=host.metadata(),care=m.care;
  const prayer=$('#prayer-moment');prayer.hidden=!care;
+ if(groupCare)groupCare.querySelector('summary').textContent=care?'Prayer request · Message ideas':'Message ideas';
  $('#moment-open').hidden=!care||!host.access().group;
  if(care){
   prayer.querySelector('h3').textContent='A moment for '+care.person;
@@ -40,13 +41,30 @@ function context(){
  }
 }
 const setup=member.setup;
-member.setup=()=>{setup();document.body.classList.add('foundation-connect-presentation');$('.chat-caption').textContent='Fictional group conversation · Saved only on this device.';
+member.setup=()=>{setup();document.body.classList.add('foundation-connect-presentation');
+ // The original controller owns messages and their chronology. Prayer and
+ // drafting suggestions are optional tools, not messages at the end of a
+ // thread. Move their existing nodes, preserving all bound handlers/state.
+ groupCare=document.createElement('details');groupCare.className='foundation-group-care';
+ const summary=document.createElement('summary');summary.textContent='Prayer request · Message ideas';
+ const content=document.createElement('div');content.className='foundation-group-care-content';
+ groupCare.append(summary,content);
+ $('#thread-scroll').before(groupCare);
+ content.append($('#prayer-moment'),$('.chat-caption'),$('.care-cues'));
+ $('#screen-thread .chat-header-title p').textContent='Wednesday Group · Group chat';
+ // An explicit inbox prayer shortcut still reveals the original prayer
+ // action. Ordinary group entry is a conversation, not a care dashboard.
+ $('#moment-open').addEventListener('click',()=>{careEntry=true;},true);
+ $('.chat-caption').textContent='Fictional group conversation · Saved only on this device.';
  const failure=()=>{if($('#thread-input').disabled)host.report($('.chat-caption').textContent);};
  $('#thread-input').addEventListener('input',failure);document.addEventListener('click',failure);};
 const show=member.show;
 member.show=function(next,name){
  const priorScreen=screen,priorPerson=person;
  screen=next;person=name||'';
+ if(next==='thread'&&groupCare&&(priorScreen!=='thread'||careEntry))groupCare.open=careEntry;
+ if(next!=='thread'&&groupCare)groupCare.open=false;
+ careEntry=false;
  document.body.classList.toggle('foundation-conversation',['direct','thread','room'].includes(next));
  show(next,name);context();
  if(next==='inbox')requestAnimationFrame(()=>requestAnimationFrame(()=>{

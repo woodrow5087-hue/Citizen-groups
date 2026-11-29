@@ -159,3 +159,43 @@ body.connect-member.foundation-connect-presentation[data-connect-input=pointer] 
  body.connect-member.foundation-connect-presentation.foundation-conversation .room-hero{padding-block:3px}
  body.connect-member.foundation-connect-presentation.foundation-conversation .room-tabs{padding-block:3px}
 }
+
+/* Group chat opens at the latest actual message. The existing optional
+   prayer and drafting tools occupy a small, explicitly named disclosure,
+   not the end of the conversation timeline. */
+body.connect-member.foundation-connect-presentation .foundation-group-care{
+ flex:0 0 auto;min-width:0;background:#202124;border-bottom:1px solid #393a3c;color:#f3e9d8;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care>summary{
+ min-height:44px;padding:10px 16px;cursor:pointer;font-size:.8125rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care>summary:focus-visible{
+ outline:2px solid #ffb5c2;outline-offset:-3px;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content{
+ max-height:min(32vh,240px);overflow-y:auto;overscroll-behavior:contain;
+ padding:0 14px 10px;scrollbar-width:thin;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .prayer-card{
+ background:#f3dfba;color:#252629;border:1px solid #e5cea9;border-radius:12px;
+ padding:12px 14px;margin:0 0 8px;box-shadow:none;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .prayer-card h3{
+ font-size:1.0625rem;line-height:1.3;margin:6px 0 4px;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .prayer-card p{
+ font-size:.875rem;line-height:1.45;margin-bottom:6px;overflow-wrap:anywhere;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .prayer-bottom{
+ flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content #prayer-action{
+ min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .care-cues{
+ margin:8px 0 0;padding:8px 0 0;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .chat-caption{
+ margin:0;padding:4px 0;color:#d0cbc3;
+}
+body.connect-member.foundation-connect-presentation #thread-scroll .date-break{margin:4px 0 16px}
