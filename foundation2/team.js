@@ -38,7 +38,8 @@ function render(vm,{feedback='',blocked=false,servingPreview=''}={}){
  if(!vm.member)return header+'<p class="route-lead">You have not joined a fictional serving team in this demo scenario.</p>'+
   '<div class="route-preview-card team-form-empty"><span class="team-empty-icon">'+Widgets.icon('people')+'</span>'+
   '<span class="route-stage-label">NO SERVING MEMBERSHIP</span><h2>Make people feel at home.</h2>'+
-  '<p>Explore serving opportunities in the existing full demo. Browsing never creates a membership.</p>'+
+  '<p>Explore fictional serving roles at your own pace. Browsing never creates a membership, commits you to a shift or sends a message.</p>'+ 
+  '<button type="button" class="experience-discover" data-rel-entry="serving-discovery" data-return-focus="team-serving-discovery">Explore sample serving roles</button>'+
   '<a class="route-full-app" href="../index.html">Explore the existing demo <span aria-hidden="true">↗</span></a></div></section>';
  const campus=['north','central','maui','online'].includes(vm.campus)?vm.campus:'north';
  const status=vm.response==='confirmed'?'Confirmed':vm.response==='declined'?'Unable to serve':vm.response==='pending'?'Response needed':'Response unavailable';

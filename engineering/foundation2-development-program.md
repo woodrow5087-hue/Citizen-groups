@@ -2,6 +2,14 @@
 Status: OWNER-ACCEPTED / FROZEN December 2 executive demonstration runtime0bebf2573cd8d1526be904781025b37f31eb3b29. All six consolidated physical Safari/VoiceOver journeys passed by owner confirmation. Development session concluded; historical promotion HOLD retained.
 Canonical: `076a3393eef013304e715c6bc283031af4040df1` (authorized PR155 merge; accepted2C tree unchanged).
 
+## Post-freeze product development — November 28 MDT / November 29 UTC
+
+The owner clarified the December 2 discussion is a casual feedback/brainstorming and timeline meeting, **not a final executive presentation or development deadline**; product building should continue. This supersedes the previous meeting-driven development stop **only on a new isolated successor lane**, not the accepted runtime, its recovery tag or the original PR163 acceptance and promotion hold.
+
+**First bounded successor candidate — visitor serving exploration.** New branch `rally-one/post-freeze-serving-discovery` descends from the PR163 documentation-only handoff `0c34dcf3286a1aa546e7607d30b30838e9b34c2a`. Goal: keep the Team visitor's sample serving discovery inside Foundation 2 rather than requiring a jump to the older application. Supply a few explicit fictional role descriptions and a reversible accessible dialog. No enrollment, commitment, real listing, team contact, network request, storage write or permission change. Preserve the frozen demo `0bebf2573cd8d1526be904781025b37f31eb3b29`; no changes to Today, Group member flows, Connect, Read, canonical, main or historical refs.
+
+**Review gate:** direct visitor entry, safe role detail/back/close with origin focus, blocked/read-only and member restrictions, zero state-write calls, current unit/full browser/accessibility regression and exact-head preview. Because historical protected Connect mismatches remain unresolved, promotion to canonical, default cutover and production remain HOLD regardless of new-patch CI outcomes. No historical rendering investigation or issue153 work under this slice. This is product iteration, not December2 demo polish; findings from casual feedback can inform later separately scoped work.
+
 ## Formal owner acceptance / December 2 demonstration freeze — November 29
 
 **Exact accepted runtime: `0bebf2573cd8d1526be904781025b37f31eb3b29`, PR163.** The owner explicitly confirms **all six consolidated physical Safari/VoiceOver acceptance journeys passed on this exact runtime, including the previously outstanding individual-message bounce check**. This is formal owner acceptance and a freeze as the **December 2, 2026 executive demonstration candidate**. It supersedes the pending physical-acceptance labels for these journeys on this runtime; older records remain preserved as historical evidence. Do not repeat completed acceptance testing. No device/OS details beyond Safari/VoiceOver were restated in this confirmation; do not copy earlier-runtime device claims into this record.
