@@ -1,0 +1,119 @@
+{
+  "candidate": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+  "preview": "https://6b0b82cfd11d54972bd77246--citizen-connect-test.netlify.app/foundation2/",
+  "ownerApprovedDirection": "2c9efcb76b0dcf571e91446403787e54c05687ff",
+  "acceptedToday": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+  "units": {
+    "passed": 1004,
+    "failed": 0
+  },
+  "localFocused": {
+    "chromium": 15,
+    "webkit": 15,
+    "precommitLabelsRetained": true
+  },
+  "captionGeometry": {
+    "scenarios": 4,
+    "responseStatesPerScenario": 3,
+    "unchanged": true
+  },
+  "today": {
+    "sourcePreserved": true,
+    "normalSmall200RawDifferences": 0,
+    "allSetThreeWayControl": [
+      {
+        "a": "accepted85",
+        "b": "approved2c9",
+        "rawDifferentPixels": 0,
+        "bounds": [
+          390,
+          844,
+          -1,
+          -1
+        ]
+      },
+      {
+        "a": "approved2c9",
+        "b": "caption-candidate",
+        "rawDifferentPixels": 0,
+        "bounds": [
+          390,
+          844,
+          -1,
+          -1
+        ]
+      },
+      {
+        "a": "accepted85",
+        "b": "caption-candidate",
+        "rawDifferentPixels": 0,
+        "bounds": [
+          390,
+          844,
+          -1,
+          -1
+        ]
+      }
+    ],
+    "initialCaptureVariance": {
+      "rawPixels": 421,
+      "bounds": [
+        286,
+        285,
+        308,
+        307
+      ],
+      "evidenceRetained": true,
+      "clearsHistoricalBlockers": false
+    }
+  },
+  "readConnectUnchangedPairs": 4,
+  "readConnectRawDifferences": 0,
+  "servedFilesVerified": 230,
+  "publishedFilesUnchangedFromApproved2c9": 229,
+  "onlyPublishedChange": [
+    "foundation2/signature-destinations.css"
+  ],
+  "historicalPromotionHold": true,
+  "physicalAcceptanceInferred": false,
+  "normalCI": {
+    "foundation": 46212350343,
+    "previewQA": 46212350350,
+    "manualReruns": 0,
+    "status": "completed",
+    "foundationStatus": "success",
+    "foundationScenes": 72,
+    "foundationErrors": 0,
+    "foundationAxeViolations": 0,
+    "previewQAStatus": "success",
+    "runAttempts": 1,
+    "historicalBlockersCleared": false,
+    "protectedComparisons": {
+      "ux03-visual/results.json": {
+        "pairs": 86,
+        "errors": 0,
+        "rawPixels": 0
+      },
+      "s8-visual/results.json": {
+        "pairs": 64,
+        "errors": 0,
+        "rawPixels": 0
+      }
+    }
+  },
+  "immutableWebkit": {
+    "source": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+    "sourceStatus": "",
+    "journeys": 15,
+    "failure": null
+  },
+  "freeze": {
+    "runtime": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+    "groupsTeam": "frozen",
+    "today": "unchanged and frozen at accepted85e8",
+    "connectRead": "assessment only; no changes",
+    "physicalAcceptance": "pending as separately recorded",
+    "promotion": "HOLD",
+    "noFurtherProductChangeWithoutAuthorization": true
+  }
+}

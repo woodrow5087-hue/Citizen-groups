@@ -1,0 +1,67 @@
+{
+  "recordType": "formal-owner-acceptance",
+  "recordedAtUTC": "2026-11-29T02:44:18.736831+00:00",
+  "ownerConfirmationDate": "2026-11-29",
+  "authority": "Direct owner confirmation in this conversation",
+  "acceptedRuntime": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+  "draftPR": 163,
+  "developmentLane": "rally-one/adaptive-today-v2",
+  "executiveDemonstrationDate": "2026-12-02",
+  "status": "OWNER_ACCEPTED_FROZEN",
+  "developmentSession": "concluded",
+  "physicalAcceptance": {
+    "method": "owner-reported physical Safari/VoiceOver",
+    "consolidatedJourneysPassed": 6,
+    "consolidatedJourneysFailed": 0,
+    "allSixPassed": true,
+    "outstandingIndividualMessageBounceCheck": "passed on exact accepted runtime by owner confirmation",
+    "individualJourneyLabels": "Not restated by owner; no invented breakdown.",
+    "deviceModel": null,
+    "osVersion": null,
+    "performedAt": null,
+    "acceptanceInferredFromAutomation": false,
+    "retestingRequiredForThisRecord": false,
+    "ownerStatement": "I confirm all six consolidated physical Safari/VoiceOver acceptance journeys passed on exact runtime 0bebf2573cd8d1526be904781025b37f31eb3b29, including the outstanding message-bounce check."
+  },
+  "immutableDeployment": {
+    "id": "6b0b82cfd11d54972bd77246",
+    "url": "https://6b0b82cfd11d54972bd77246--citizen-connect-test.netlify.app/foundation2/",
+    "commit": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+    "context": "deploy-preview",
+    "state": "ready",
+    "publishedToProduction": false,
+    "servedFilesVerified": 230
+  },
+  "recoveryReference": {
+    "name": "rally-one/checkpoints/2026-11-29-december2-owner-accepted",
+    "tagObject": "38a5a84d262f308e32fe3abde592468094ab0233",
+    "peeledCommit": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+    "earlierRecoveryReferencesPreserved": true
+  },
+  "exactRuntimeValidation": {
+    "source": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+    "foundationRun": 46212350343,
+    "previewQARun": 46212350350,
+    "normalAttempts": 1,
+    "conclusions": "success",
+    "applicationUnits": 1004,
+    "foundationScenes": 72,
+    "focusedJourneysPerBrowser": 15,
+    "immutableWebkitJourneys": 15,
+    "protectedPairs": 64,
+    "strictConnectPairs": 86,
+    "manualRerunsForAcceptanceRecord": 0
+  },
+  "evidenceBoundary": "Original pre-acceptance snapshots and failures remain unchanged. This explicit owner record supersedes covered physical-pending labels on exact0beb only; documentation descendants are not newly accepted product runtimes.",
+  "promotion": {
+    "status": "HOLD",
+    "historicalBlockersResolved": false,
+    "canonicalPromotionAuthorized": false,
+    "canonicalMergeAuthorized": false,
+    "defaultCutoverAuthorized": false,
+    "productionDeploymentAuthorized": false,
+    "protectedReferencesAndThresholdsPreserved": true
+  },
+  "furtherDevelopmentAuthorized": false,
+  "applicationCodeChangesAuthorized": false
+}

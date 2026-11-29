@@ -1,5 +1,7 @@
 # Groups/Team freeze and Connect/Read readiness
 
+**Current disposition, November 29:** owner formally accepts exact0bebf2573cd8d1526be904781025b37f31eb3b29 and all six consolidated physical Safari/VoiceOver journeys, including the outstanding message-bounce check. It is frozen as the December 2 executive demonstration candidate. [Formal acceptance and preserved evidence](../december2-owner-acceptance/README.md). The preparatory findings/pending gates below are retained as historical records; this acceptance supersedes their covered physical-pending labels for exact0beb only. Historical promotion blockers remain HOLD. No further development is authorized.
+
 Owner approves the visual/composition direction of2c9efcb76b0dcf571e91446403787e54c05687ff (PR163). This is a bounded pre-freeze caption/focus check, not another destination design iteration. Exact2c9 Foundation46206964587/fullQA46206964601 passed normal attempt1; retain that evidence and all historical failures.
 
 Scope: verify pointer/touch/keyboard outline behavior and preserve accessible focus; unify the Groups photographic text backing without changing composition; verify real compact/reversible RSVP and availability, coverage request/withdraw, conversation origins and persistence. Today stays frozen at accepted85e8fd0e2b99d950d240c43dce3c35c60b4a2b77. No state/permission/storage/command/engine/navigation contract changes. The candidate closeout records exact source, applicable checks, immutable metadata/served bytes, focus/overlay evidence and remaining physical acceptance.

@@ -1,0 +1,100 @@
+{
+  "candidate": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+  "approvedDirection": "2c9efcb76b0dcf571e91446403787e54c05687ff",
+  "acceptedToday": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+  "clean": true,
+  "tree": "6145c22728b4e3279ac4bf5af2aaa86fdc775901",
+  "testMerge": "3f5e388de6147267c66a164acbe831a4df15453a",
+  "testMergeTreeEqualsCandidate": true,
+  "preservedRemoteIdentities": 419,
+  "canonical": "076a3393eef013304e715c6bc283031af4040df1",
+  "productionSource": "32bed048a18d7bdd7e1ebb8b420736664a2521b2",
+  "productionPublishedDeploy": "6b00560bc816d49907a2911e",
+  "acceptedCheckpointPreserved": true,
+  "onlyPublishedChangeFromApproved2c9": [
+    "foundation2/signature-destinations.css"
+  ],
+  "publishedFilesUnchangedFromApproved2c9": 229,
+  "unchangedFiles": [
+    {
+      "file": "foundation2/today-view.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": true,
+      "sha256": "972d0dadf58aa67d7f0cdaf0241ed5b4a849a5c6203b782c6df8775d2b93cef9"
+    },
+    {
+      "file": "foundation2/today-model.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": true,
+      "sha256": "7f88f194f2e09d87eae055f2b3f2740df713d7490bccaa32b9324b9ca0eefc1f"
+    },
+    {
+      "file": "foundation2/adaptive-today.css",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": true,
+      "sha256": "de20bbf812d9fca4c91d4b1a401d81e74a408f12db739f6de842501061324ede"
+    },
+    {
+      "file": "foundation2/signature-today.css",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": true,
+      "sha256": "1dcd5e32cd76f6b538dcf96938cdeaff4cb0f24026ba46b8758c21bc2859bad7"
+    },
+    {
+      "file": "foundation2/app.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": false,
+      "sha256": "622afd6fee0f835d443d86b80264be2e0a36a3b12b61661e980c3ad3d5d321b0"
+    },
+    {
+      "file": "foundation2/groups.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": false,
+      "sha256": "15cfdcbf7d98bcb3f68546045bc58ee9ea7177e2c0ce1893941e0cee5f161b4d"
+    },
+    {
+      "file": "foundation2/team.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": false,
+      "sha256": "ba0364b911f9a5c1752292267bd2147a5e6ca8eb50d0b0746305d22293eadf07"
+    },
+    {
+      "file": "foundation2/connect-frame.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": true,
+      "sha256": "312582e1bd8e3e8140cb519fc304279172a46bfb33af65b85a259831670358d4"
+    },
+    {
+      "file": "foundation2/connect-presentation.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": true,
+      "sha256": "cf0ac6620791c958a08e196ca76f665d523b70073bf27a6ce0288aeb042f35e7"
+    },
+    {
+      "file": "foundation2/read.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": true,
+      "sha256": "ed34d4b3b22cfa0dbca44cf292a396e53ca39fc3614b249adb77bf187ee2553d"
+    },
+    {
+      "file": "foundation2/motion.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": true,
+      "sha256": "c9f20a53a2a7bbbf7dd1c9f802bbf7a0f4d87116baed1c8ba3e52ebd7f6ec7e3"
+    },
+    {
+      "file": "foundation2/member-session.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": true,
+      "sha256": "dd3cadc3b4876397917de6a2e0d3fe742b10afc9c3d871a6dc3a4dd61f381141"
+    },
+    {
+      "file": "foundation2/state-store.js",
+      "identicalToApproved2c9": true,
+      "identicalToAcceptedToday85": true,
+      "sha256": "9751c382b9a00a401b8e0dfe9ef08e8be0bf2eaa4c0b8598aa85480ddbe44348"
+    }
+  ],
+  "focusRuleAndAllFocusHandlersUnchanged": true,
+  "boundaries": "No new application engine/state/permission/storage/navigation/feature, protected reference or threshold change; Today is frozen; Connect/Read assessment only."
+}

@@ -1,0 +1,113 @@
+{
+  "source": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+  "sourceStatus": "",
+  "base": "https://6b0b82cfd11d54972bd77246--citizen-connect-test.netlify.app/",
+  "engine": "webkit",
+  "results": [
+    {
+      "width": 320,
+      "route": "groups",
+      "responses": "passed",
+      "persistence": "passed",
+      "focus": "passed",
+      "enlarged": "passed",
+      "legacyKeysUnchanged": true
+    },
+    {
+      "width": 320,
+      "route": "team",
+      "responses": "passed",
+      "persistence": "passed",
+      "focus": "passed",
+      "enlarged": "passed",
+      "legacyKeysUnchanged": true
+    },
+    {
+      "width": 375,
+      "route": "groups",
+      "responses": "passed",
+      "persistence": "passed",
+      "focus": "passed",
+      "enlarged": "passed",
+      "legacyKeysUnchanged": true
+    },
+    {
+      "width": 375,
+      "route": "team",
+      "responses": "passed",
+      "persistence": "passed",
+      "focus": "passed",
+      "enlarged": "passed",
+      "legacyKeysUnchanged": true
+    },
+    {
+      "width": 390,
+      "route": "groups",
+      "responses": "passed",
+      "persistence": "passed",
+      "focus": "passed",
+      "enlarged": "passed",
+      "legacyKeysUnchanged": true
+    },
+    {
+      "width": 390,
+      "route": "team",
+      "responses": "passed",
+      "persistence": "passed",
+      "focus": "passed",
+      "enlarged": "passed",
+      "legacyKeysUnchanged": true
+    },
+    {
+      "width": 430,
+      "route": "groups",
+      "responses": "passed",
+      "persistence": "passed",
+      "focus": "passed",
+      "enlarged": "passed",
+      "legacyKeysUnchanged": true
+    },
+    {
+      "width": 430,
+      "route": "team",
+      "responses": "passed",
+      "persistence": "passed",
+      "focus": "passed",
+      "enlarged": "passed",
+      "legacyKeysUnchanged": true
+    },
+    {
+      "role": "visitor",
+      "permissionViews": "passed"
+    },
+    {
+      "role": "leader",
+      "permissionViews": "passed"
+    },
+    {
+      "role": "unavailable",
+      "permissionViews": "passed"
+    },
+    {
+      "role": "group-denied",
+      "permissionViews": "passed"
+    },
+    {
+      "role": "serving-outage",
+      "permissionViews": "passed"
+    },
+    {
+      "touch": false,
+      "inputModality": "passed",
+      "persistentContentOutline": false,
+      "keyboardContentAndControlFocus": "passed"
+    },
+    {
+      "touch": true,
+      "inputModality": "passed",
+      "persistentContentOutline": false,
+      "keyboardContentAndControlFocus": "passed"
+    }
+  ],
+  "failure": null
+}

@@ -1,0 +1,32 @@
+{
+  "acceptedRuntime": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+  "originalSnapshotsUnchanged": true,
+  "privateArchive": "rally-one-december2-owner-acceptance.zip",
+  "items": [
+    {
+      "file": "foundation-ci.zip",
+      "source": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+      "bytes": 45733293,
+      "sha256": "e3971854f048d1219a2d4e8e5186c3e261e4654957483b40bff742d4e78294c9",
+      "run": 46212350343,
+      "artifact": 15291080054,
+      "preservation": "Original complete provider ZIP; private owner closeout archive; no rewrite."
+    },
+    {
+      "file": "fullqa-ci.zip",
+      "source": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+      "bytes": 44085128,
+      "sha256": "6c181ef520d175d425af4947dd84f9de2e4dbe3b727b1a8da52f98f2fab7bf4f",
+      "run": 46212350350,
+      "artifact": 15290493599,
+      "preservation": "Original complete provider ZIP; private owner closeout archive; no rewrite."
+    },
+    {
+      "file": "rally-one-groups-team-freeze-and-readiness.zip",
+      "source": "0bebf2573cd8d1526be904781025b37f31eb3b29",
+      "bytes": 12278842,
+      "sha256": "981672842c88a0b146014f08c0f1b277205f08d38a2dd1e8a3138980f5aae69e",
+      "preservation": "Original immutable-source owner review package, including media, provenance and original local failures."
+    }
+  ]
+}
