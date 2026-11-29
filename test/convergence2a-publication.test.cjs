@@ -23,6 +23,14 @@ test('publication is opt-in, deterministic, canonical-only and excluded from pro
   assert.match(serving,/2026-12-06T16:00:00.000Z/);
   assert.match(read(out,'foundation2/index.html'),/Fictional demonstration.*December 2, 2026/);
   assert.match(read(out,'foundation2/index.html'),/index.html\?rallyOne=1/);
+  const manifest=JSON.parse(read(out,'foundation2/manifest.webmanifest'));
+  assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');
+  const icons=manifest.icons.map(icon=>icon.src);
+  assert.deepEqual(icons,['pwa/icon-192.png','pwa/icon-512.png']);
+  for(const size of [180,192,512]){
+   const png=fs.readFileSync(path.join(out,'foundation2/pwa/icon-'+size+'.png'));
+   assert.equal(png.readUInt32BE(16),size);assert.equal(png.readUInt32BE(20),size);
+  }
   out=build({});assert.equal(read(out,'foundation2/group-fixtures.js'),first);assert.equal(read(out,'foundation2/serving-fixtures.js'),serving);
   for(const overrides of [{CONTEXT:'production',BRANCH:'main'},{BRANCH:'other'},{NETLIFY:'false'},{NETLIFY:'',CONTEXT:'deploy-preview'}]){
    out=build(overrides);assert.equal(fs.existsSync(path.join(out,'foundation2')),false);

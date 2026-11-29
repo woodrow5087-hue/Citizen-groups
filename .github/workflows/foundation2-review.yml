@@ -49,6 +49,7 @@ jobs:
           node scripts/signature-s4-browser-check.mjs http://127.0.0.1:8527/
           node scripts/groups-team-browser-check.mjs http://127.0.0.1:8527/
           node scripts/connect-fullscreen-browser-check.mjs http://127.0.0.1:8527/
+          node scripts/pwa-standalone-browser-check.mjs http://127.0.0.1:8527/
       - name: Preserve visual evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -67,5 +68,6 @@ jobs:
             test-results/signature-s4/
             test-results/groups-team/
             test-results/connect-fullscreen/
+            test-results/pwa-standalone/
           retention-days: 30
           if-no-files-found: warn

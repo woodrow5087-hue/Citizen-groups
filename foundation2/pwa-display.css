@@ -1,0 +1,23 @@
+/* Initial brand surface is removed by the existing first application draw.
+   There is no timer, fake progress indicator or duplicate launch route. */
+.foundation-launch{display:none}
+html[data-rally-display=standalone] .foundation-launch{
+ display:grid;justify-items:center;align-content:center;gap:12px;
+ min-height:55dvh;text-align:center;background:#202124;color:#f3e9d8;
+ padding:24px 16px;border-radius:16px;
+}
+.foundation-launch .foundation-launch-brand{font-size:2rem;font-weight:850;letter-spacing:-.06em;margin:0}
+.foundation-launch .foundation-launch-brand b{color:#ff4963}
+.foundation-launch p{margin:0}.foundation-launch small{font-size:.8125rem;color:#d0cbc3}
+/* Existing top/bottom safe-area owners stay intact. Side insets are applied
+   only to installed mode, including the temporary keyboard-fixed shell. */
+html[data-rally-display=standalone] body{
+ padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);
+}
+html[data-rally-display=standalone] .shell.signature-app :is(.primary-nav){
+ width:min(420px,calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+}
+html[data-rally-display=standalone] body.foundation-connect-keyboard>.shell.signature-app.signature-destinations{
+ left:env(safe-area-inset-left);right:env(safe-area-inset-right);
+ width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));
+}

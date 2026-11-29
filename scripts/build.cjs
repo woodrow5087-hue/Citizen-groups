@@ -28,6 +28,7 @@ async function buildPreview(){
  const canonicalPreview=process.env.NETLIFY==='true'&&process.env.CONTEXT==='branch-deploy'&&process.env.BRANCH==='rally-one/develop';
  if(prPreview||canonicalPreview){
   fs.cpSync(path.join(root,'foundation2'),path.join(out,'foundation2'),{recursive:true});
+  require('./build-rally-pwa.cjs').buildIcons(root,out);
   const {makeServingPreviewBundle}=require('./build-serving-preview.cjs');
   const {makeGroupPreviewBundle}=require('./build-group-preview.cjs');
   // Fixed fictional executive demonstration snapshot; historical test clocks remain unchanged.
