@@ -39,6 +39,10 @@ try{
   await page.locator('.header-connect').click();await frame.locator('body.connect-member').waitFor();
   assert.equal(await page.locator('#primary-nav').isVisible(),true,'Inbox preserves tabs');
   const inboxHeight=await page.locator('#premium-connect').evaluate(e=>e.getBoundingClientRect().height);
+  assert.equal(await frame.locator('.inbox-header .topline>.brand').isVisible(),false,'Only the parent app brand remains');
+  assert.ok(await frame.locator('.story-ring').first().evaluate(e=>e.getBoundingClientRect().width>=60),'Readable people portraits');
+  const inboxBox=await page.locator('#premium-connect').boundingBox();assert.ok(inboxBox.width>=width-2,'Inbox is an edge-to-edge destination');
+  await page.screenshot({path:out+'/'+engine.name()+'-'+width+'-inbox.png'});
   await frame.locator('.people-rail [data-person=Jess]').click();await frame.locator('#screen-direct:not([hidden])').waitFor();await settled(page);
   const initial=await geometry(page,'direct');assert.ok(initial.height>inboxHeight+50,'Conversation should gain meaningful height');
   for(let i=0;i<8;i++){await frame.locator('#direct-input').fill('Fictional message '+i+'. A locally saved conversation message.');await frame.locator('#direct-form .send-btn').click();}
@@ -53,8 +57,26 @@ try{
   const shortened=await geometry(page,'direct',true);
   assert.equal(await frame.locator('#direct-input').inputValue(),'An unsent local draft');
   await page.setViewportSize({width,height:844});await settled(page);
+  // Explicitly simulate the iOS split between layout and visual viewport.
+  // This is not native keyboard proof: the actual phone remains the owner gate.
+  await page.evaluate(()=>{
+   Object.defineProperties(visualViewport,{height:{configurable:true,value:390},offsetTop:{configurable:true,value:105}});
+   visualViewport.dispatchEvent(new Event('resize'));visualViewport.dispatchEvent(new Event('scroll'));
+  });await settled(page);
+  assert.equal(await page.locator('body.foundation-connect-keyboard').count(),1);
+  const anchor=await page.evaluate(()=>{
+   const f=document.querySelector('#premium-connect'),c=f.contentDocument.querySelector('#direct-form');
+   return f.getBoundingClientRect().top+c.getBoundingClientRect().bottom-(visualViewport.offsetTop+visualViewport.height);
+  });
+  assert.ok(Math.abs(anchor)<=3,'Composer aligns to panned visual viewport bottom: '+anchor);
+  await page.evaluate(()=>{delete visualViewport.height;delete visualViewport.offsetTop;visualViewport.dispatchEvent(new Event('resize'));});await settled(page);
+  assert.equal(await page.locator('body.foundation-connect-keyboard').count(),0);
+  assert.equal(await frame.locator('#direct-input').inputValue(),'An unsent local draft');
   await page.reload();await frame.locator('#screen-direct:not([hidden])').waitFor();await settled(page);
   await geometry(page,'direct');assert.equal(await frame.locator('#direct-input').inputValue(),'An unsent local draft');
+  await frame.locator('#direct-input').focus();await frame.locator('#direct-form .send-btn').click();
+  assert.equal(await frame.locator('#direct-input').evaluate(e=>e===document.activeElement),true,'Pointer Send retains composer focus');
+  assert.match(await frame.locator('#direct-new-messages').innerText(),/An unsent local draft/);
   await frame.locator('#screen-direct [data-open=inbox]').click();await frame.locator('#screen-inbox:not([hidden])').waitFor();
   assert.equal(await page.locator('#primary-nav').isVisible(),true,'Inbox restores main navigation');
   await page.locator('.connect-return').click();await page.locator('.greeting').waitFor();

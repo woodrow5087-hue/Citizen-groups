@@ -6,6 +6,18 @@
 const host=window.frameElement?.connectMember,member=window.RallyConnectMember;if(!host||!member)return;
 let screen='inbox',person='',restoring=false;
 const failed=new Set(),$=s=>document.querySelector(s);
+// Track actual input modality inside this presentation, not a persisted flag.
+// Native keyboard focus remains visible; touch-origin heading focus need not
+// draw an enormous ring around the conversation title.
+document.addEventListener('pointerdown',()=>{document.body.dataset.connectInput='pointer';},true);
+document.addEventListener('keydown',e=>{if(e.key==='Tab'||e.key.startsWith('Arrow'))document.body.dataset.connectInput='keyboard';},true);
+for(const event of ['focusin','focusout'])document.addEventListener(event,()=>host.viewportChanged?.());
+for(const form of document.querySelectorAll('.composer')){
+ const input=form.querySelector('textarea'),send=form.querySelector('.send-btn');
+ // A touch/pointer Send while editing should not blur the textarea and
+ // dismiss the software keyboard. Keyboard navigation is untouched.
+ send?.addEventListener('pointerdown',e=>{if(document.activeElement===input&&!send.disabled)e.preventDefault();});
+}
 const draftKey=(s,n)=>s==='direct'?'direct:'+n:s;
 function sync(input){restoring=true;input.dispatchEvent(new Event('input',{bubbles:true}));restoring=false;}
 function context(){
@@ -28,7 +40,7 @@ function context(){
  }
 }
 const setup=member.setup;
-member.setup=()=>{setup();$('.chat-caption').textContent='Fictional group conversation · Saved only on this device.';
+member.setup=()=>{setup();document.body.classList.add('foundation-connect-presentation');$('.chat-caption').textContent='Fictional group conversation · Saved only on this device.';
  const failure=()=>{if($('#thread-input').disabled)host.report($('.chat-caption').textContent);};
  $('#thread-input').addEventListener('input',failure);document.addEventListener('click',failure);};
 const show=member.show;
