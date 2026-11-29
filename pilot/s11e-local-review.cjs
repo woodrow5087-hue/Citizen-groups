@@ -2,6 +2,10 @@
 // Loopback-only fictional review lab. Never deploy this fake sign-in flow.
 // No network client, real accounts, personal inputs, external assets or storage.
 const http=require('node:http');
+const fs=require('node:fs');
+const path=require('node:path');
+const {renderMember}=require('./e6c-member-view.cjs');
+const memberScript=fs.readFileSync(path.join(__dirname,'e6c-member-client.js'),'utf8');
 const {randomBytes,timingSafeEqual}=require('node:crypto');
 const {createSyntheticPrivacyPilot,POLICY}=require('./s11c-synthetic-privacy.cjs');
 const {render}=require('./s11e-pilot-view.cjs');
@@ -108,6 +112,14 @@ function createLocalPilot({now=Date.now,maxLabs=8}={}){
    const cookies=(req.headers.cookie||'').split(';').map(x=>x.trim()).filter(x=>x.startsWith('rally_lab='));
    const key=cookies.length===1?cookies[0].slice(10):null;
    let lab=opaque(key)?labs.get(key):null;
+   // Isolated member presentation is an empty shell until the existing
+   // session-scoped API responds. Do not allocate a lab from these routes.
+   if(req.method==='GET'&&req.url==='/member'){
+    return send(res,200,renderMember(),{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",'Cross-Origin-Resource-Policy':'same-origin'});
+   }
+   if(req.method==='GET'&&req.url==='/member-view.js'){
+    return send(res,200,memberScript,{'Content-Type':'text/javascript; charset=utf-8','Cross-Origin-Resource-Policy':'same-origin'});
+   }
    if(req.url==='/api/v1/member/group'){
     if(req.method!=='GET')return send(res,405,'Method not allowed.',{'Allow':'GET'});
     if((req.headers.origin!==undefined&&req.headers.origin!==origin)||

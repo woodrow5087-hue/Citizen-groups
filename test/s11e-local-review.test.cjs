@@ -148,3 +148,25 @@ test('E6B expired cookie cannot retrieve member data or allocate a new lab',asyn
  const r=await h.readGroup(p.cookie);assert.equal(r.r.status,403);assert.equal(r.body.group,null);assert.equal(r.r.headers.get('set-cookie'),null);
  assert.equal((await h.get()).r.status,200);
 });
+
+test('E6C member presentation is a data-free shell with narrowly scoped CSP, no anonymous allocation',async t=>{
+ const h=await lab(t,{maxLabs:1});
+ const r=await fetch(h.url+'/member'),html=await r.text();
+ assert.equal(r.status,200);assert.equal(r.headers.get('set-cookie'),null);
+ assert.match(r.headers.get('cache-control'),/no-store/);
+ assert.match(r.headers.get('content-security-policy'),/script-src 'self'; connect-src 'self'/);
+ assert.match(r.headers.get('content-security-policy'),/form-action 'none'/);
+ assert.match(html,/id="member-details"[^>]* hidden/);
+ assert.doesNotMatch(html,/Wednesday Group|Sunday Group|sessionToken|person-alpha|group-alpha/);
+ const script=await fetch(h.url+'/member-view.js');
+ assert.match(script.headers.get('content-type'),/^text\/javascript/);
+ const js=await script.text();
+ assert.match(js,/fetch\('\/api\/v1\/member\/group'/);
+ assert.doesNotMatch(js,/localStorage|sessionStorage|indexedDB|innerHTML|document\.cookie/);
+ const a=await h.get();assert.equal(a.r.status,200);await h.post(a,'consent-alpha');
+ const signed=await fetch(h.url+'/member',{headers:{cookie:a.cookie}});
+ assert.equal(await signed.text(),html,'Member shell never contains server member data');
+ assert.equal((await fetch(h.url+'/member?subject=beta')).status,404);
+ assert.equal((await fetch(h.url+'/member-view.js?x=1')).status,404);
+ assert.equal((await fetch(h.url+'/member',{headers:{'sec-fetch-site':'cross-site'}})).status,403);
+});

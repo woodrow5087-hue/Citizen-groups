@@ -30,6 +30,35 @@ try{
   await click('Opt in as Sample A');await page.getByRole('heading',{name:'Wednesday Group'}).waitFor();
   await click('Withdraw sample consent');await page.getByRole('heading',{name:'Choose to participate'}).waitFor();await audit('withdrawn');await api(403,'restricted');
   await click('Stop lab and revoke all sample grants');await page.getByRole('heading',{name:'Review paused'}).waitFor();await click('Reset fictional lab (fresh opt-in required)');await page.getByRole('heading',{name:'Choose to participate'}).waitFor();
+  // The new member screen consumes the actual API, not fixture data in HTML.
+  await page.goto(url+'/member');await page.getByRole('status').getByText('No authorized group information.',{exact:false}).waitFor();
+  assert.equal(await page.locator('#member-details').isVisible(),false);
+  await page.goto(url);await click('Opt in as Sample A');
+  await page.getByRole('link',{name:'Open member API experience'}).click();
+  await page.locator('#member-group').getByText('Wednesday Group',{exact:true}).waitFor();
+  assert.equal(await page.locator('#member-event').innerText(),'Wednesday gathering');
+  await audit('api-member-ready');
+  const cookie=await context.cookies(),csrf=(await context.request.get(url+'/')).text();
+  const formToken=(await csrf).match(/name="csrf" value="([^"]+)"/)[1];
+  const operate=async action=>{const r=await context.request.post(url+'/action',{headers:{origin:url},form:{csrf:formToken,action},maxRedirects:0});assert.equal(r.status(),303);};
+  const refresh=()=>page.getByRole('button',{name:'Refresh group information'}).click();
+  await operate('empty');await refresh();await page.locator('#member-event').getByText('No upcoming gathering in this verified sample.',{exact:true}).waitFor();
+  await operate('stale');await refresh();await page.getByRole('status').getByText('Group information unavailable.',{exact:false}).waitFor();
+  assert.equal(await page.locator('#member-group').textContent(),'');
+  await operate('normal');await refresh();await page.locator('#member-group').getByText('Wednesday Group',{exact:true}).waitFor();
+  // Synthetic malformed API response: must not render any fields.
+  await page.route('**/api/v1/member/group',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({state:'ready',group:{name:'Wrong group'}})}));
+  await refresh();await page.getByRole('status').getByText('Group information unavailable.',{exact:false}).waitFor();
+  assert.equal(await page.locator('#member-group').textContent(),'');await page.unroute('**/api/v1/member/group');
+  await operate('consent-beta');await refresh();await page.locator('#member-group').getByText('Sunday Group',{exact:true}).waitFor();
+  assert.equal(await page.getByText('Wednesday Group',{exact:true}).count(),0);
+  await page.evaluate(()=>window.dispatchEvent(new Event('pagehide')));
+  assert.equal(await page.locator('#member-group').textContent(),'');
+  await refresh();await page.locator('#member-group').getByText('Sunday Group',{exact:true}).waitFor();
+  await operate('revoke-access');await refresh();await page.getByRole('status').getByText('No authorized group information.',{exact:false}).waitFor();
+  assert.equal(await page.locator('#member-group').textContent(),'');await audit('api-member-restricted');
+  assert.deepEqual(await page.evaluate(()=>[localStorage.length,sessionStorage.length]),[0,0]);
+  assert.equal((await context.cookies()).map(c=>c.name).join(','),cookie.map(c=>c.name).join(','));
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);results.push({width,status:'passed',synthetic:true});
   await context.close();console.log('11E local synthetic browser passed '+width);
  }
