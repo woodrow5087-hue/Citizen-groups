@@ -103,7 +103,14 @@ test('Foundation 2 visual reconciliation keeps compact actions meaningful and pr
  assert.match(adaptiveCss,/url\('signature-assets\/adaptive\/hero.jpg'\)/);
  const fs=require('node:fs'),path=require('node:path');
  const markup=new JSDOM(fs.readFileSync(path.join(__dirname,'../foundation2/index.html'),'utf8')).window.document;
- assert.equal(markup.querySelector('.preview-avatar')?.textContent,'D');
+ assert.ok(markup.querySelector('.preview-avatar .preview-profile-icon svg'));
+ assert.equal(markup.querySelector('.preview-initial').hidden,true);
+ const spotify=markup.querySelector('.header-spotify');
+ const legacy=new JSDOM(fs.readFileSync(path.join(__dirname,'../index.html'),'utf8')).window.document;
+ assert.equal(spotify.href,legacy.querySelector('.spotify-link').href);
+ assert.equal(spotify.target,'_blank');
+ assert.ok(spotify.relList.contains('noopener'));
+ assert.equal(spotify.hidden,true);
  assert.equal(markup.querySelector('#preview-tools summary').getAttribute('aria-label'),'Open demo profile and scenario controls');
  const css=fs.readFileSync(path.join(__dirname,'../foundation2/design.css'),'utf8');
  for(const token of ['.priority-meta .kicker::before','.responsibility .action-compact','.welcome-photo img','.preview-avatar','.settled-photo']){

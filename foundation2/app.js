@@ -120,7 +120,13 @@ function draw(focus=false){
  document.body.classList.toggle('signature-destination-mode',route!=='today');
  const now=new Date(),chat=conversation(),session=FoundationMemberSession.derive({owner:localScenario(select.value),state,ui,conversation:chat,now}),snapshot=session.snapshot;
  renderedEvents=session.events;
- const avatar=document.querySelector('.preview-avatar');if(avatar)avatar.textContent=ui.name==='Friend'?'D':ui.name.slice(0,1).toUpperCase();
+ const initial=ui.name==='Friend'?'':ui.name.trim().charAt(0).toUpperCase();
+ const avatar=document.querySelector('.preview-avatar');
+ avatar.querySelector('.preview-profile-icon').hidden=!!initial;
+ const initialLabel=avatar.querySelector('.preview-initial');
+ initialLabel.textContent=initial;
+ initialLabel.hidden=!initial;
+ document.querySelector('.header-spotify').hidden=route!=='today';
  memberPanel?.scopeCheck();
  const serving=FoundationServing.project(select.value,snapshot.context,window.FoundationServingFixtures);
  const servingPreview=FoundationServing.render(serving);
