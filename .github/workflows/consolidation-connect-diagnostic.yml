@@ -4,6 +4,8 @@ on:
     branches: [rally-one/develop]
     types: [opened, synchronize, reopened]
     paths:
+      - connect-design-lab.html
+      - test/helpers/ux03-icon-transition.cjs
       - scripts/consolidation-connect-diagnostic.mjs
       - .github/workflows/consolidation-connect-diagnostic.yml
   workflow_dispatch:
@@ -32,7 +34,7 @@ jobs:
           git archive bb8f2446a71221148587f09bdf8192d5bde57d83 | tar -x -C "$reference_dir"
           CONTEXT=deploy-preview node "$reference_dir/scripts/build.cjs"
           CONTEXT=deploy-preview npm run build
-          CANDIDATE_COMMIT="$(git rev-parse HEAD)" CONNECT_ICON_EXPERIMENT=1 node scripts/consolidation-connect-diagnostic.mjs "$reference_dir/dist" dist
+          CANDIDATE_COMMIT="$(git rev-parse HEAD)" CONNECT_CORRECTED_REFERENCE=1 node scripts/consolidation-connect-diagnostic.mjs "$reference_dir/dist" dist
       - name: Preserve diagnostic evidence regardless of outcome
         if: always()
         uses: actions/upload-artifact@v4

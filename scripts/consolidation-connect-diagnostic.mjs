@@ -8,10 +8,15 @@ import {createHash} from 'node:crypto';
 import {webkit} from 'playwright';
 import {PNG} from 'pngjs';
 import visual from '../test/helpers/ux03-visual.cjs';
+import transition from '../test/helpers/ux03-icon-transition.cjs';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
 const [approved,candidate]=process.argv.slice(2);
 assert.ok(approved&&candidate,'Usage: node scripts/consolidation-connect-diagnostic.mjs <approved-dist> <candidate-dist>');
 const experiment=process.env.CONNECT_ICON_EXPERIMENT==='1';
-const out=resolve('test-results/consolidation-connect-diagnostic'+(experiment?'/inline-icon-experiment':''));
+const corrected=process.env.CONNECT_CORRECTED_REFERENCE==='1';
+assert.ok(!(experiment&&corrected),'Historical intervention and corrected-source verification are separate');
+const out=resolve('test-results/consolidation-connect-diagnostic'+(experiment?'/inline-icon-experiment':corrected?'/corrected-source':''));
 await mkdir(out,{recursive:true});
 const report={purpose:'diagnostic only; strict Connect gate remains mandatory',reference:visual.reference.source,candidateCommit:process.env.CANDIDATE_COMMIT||null,protectedFiles:[],captures:[],pairs:[],experiments:[],errors:[]};
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.png':'image/png','.jpg':'image/jpeg'};
@@ -24,6 +29,7 @@ async function serve(directory){
 }
 const poses=[{key:'standalone-375-667',width:375,height:667},{key:'standalone-390-500',width:390,height:500},{key:'standalone-390-844',width:390,height:844},{key:'embedded-320-568',width:320,height:568,embedded:true}];
 const servers=[],images=new Map();
+let scratch,referenceDir=approved;
 async function capture(kind,round,pose,url){
  const browser=await webkit.launch();
  try{
@@ -99,11 +105,13 @@ function compare(a,b){
  return {a,b,rawDifferentPixels:raw,bounds:raw?[x0,y0,x1,y1]:null};
 }
 try{
+ if(corrected){scratch=await mkdtemp(resolve(tmpdir(),'rally-corrected-icons-'));referenceDir=resolve(scratch,'dist');report.transition=transition.prepareReference(approved,candidate,referenceDir);}
  for(const file of Object.keys(visual.reference.files)){
-  const a=await readFile(resolve(approved,file)),b=await readFile(resolve(candidate,file));
-  visual.protectSource(file,a,b);report.protectedFiles.push({file,sha256:hash(a)});
+  const a=await readFile(resolve(referenceDir,file)),b=await readFile(resolve(candidate,file));
+  if(corrected)transition.protectCorrected(file,a,b);else visual.protectSource(file,a,b);
+  report.protectedFiles.push({file,sha256:hash(a)});
  }
- const a=await serve(approved),b=await serve(candidate);servers.push(a.server,b.server);
+ const a=await serve(referenceDir),b=await serve(candidate);servers.push(a.server,b.server);
  // Reverse source order on second round. Each capture gets a fresh browser
  // and context, so within-source variation can be distinguished from build
  // variation without changing any old capture or comparison.
@@ -130,5 +138,11 @@ try{
   }
  }
  console.log(JSON.stringify({captures:report.captures.length,protectedFiles:report.protectedFiles.length,pairs:report.pairs,experiments:report.experiments.map(e=>({key:e.key,baselineMatchesArchivedGood:e.baselineMatchesArchivedGood,matchesArchivedGood:e.matchesArchivedGood,baselineVsInline:e.baselineVsInline,inlineVsKnownGood:e.inlineVsKnownGood}))}));
+ if(corrected){
+  assert.equal(report.captures.length,16);assert.equal(report.pairs.length,24);
+  for(const pair of report.pairs)assert.equal(pair.rawDifferentPixels,0,'Corrected source not deterministic '+pair.a+' / '+pair.b);
+  const good={'standalone-375-667':'60b62202fe96451bad610917e87020c9ee716bc0ae7d5846c63ff6495cac9600','standalone-390-500':'a95458f21f260ea16da740311630290d8cd83ec21e0a1d300f9a9b2a4059f163','standalone-390-844':'3c4eecf35d6772c89058a03b92a0939550ebaa65010f205dfa163e2eafdd0595','embedded-320-568':'f3c37b8c211a23c4d8a2c03e2a25ce45d01ade7123fffa79de4c2170f8c67c28'};
+  for(const capture of report.captures)assert.equal(capture.sha256,good[capture.pose.key],'Corrected capture must match archived intended rendering '+capture.key);
+ }
 }catch(error){report.errors.push(String(error.stack||error));throw error;}
-finally{await writeFile(resolve(out,'results.json'),JSON.stringify(report,null,2));for(const server of servers)await new Promise(r=>server.close(r));}
+finally{await writeFile(resolve(out,'results.json'),JSON.stringify(report,null,2));for(const server of servers)await new Promise(r=>server.close(r));if(scratch)await rm(scratch,{recursive:true,force:true});}
