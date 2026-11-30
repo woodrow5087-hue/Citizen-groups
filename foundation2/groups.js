@@ -84,11 +84,11 @@ function render(vm,{feedback='',blocked=false,groupPreview=''}={}){
    m.stage==='paused'?'<button type="button" data-group-action="group-care-resume">Revisit this request</button>':
    '<span class="group-care-status">'+(done?'Follow-up recorded in the existing fixture':'Prayer marked on this device')+'</span>')+
    '</div><details class="group-care-detail"><summary>Care details '+arrow+'</summary><p class="group-care-note">'+esc(m.guidance)+'</p><button type="button" data-chat-open="group" data-return-focus="groups-care-conversation"'+(vm.conversationStatus!=='ok'?' disabled':'')+'>Open group conversation</button>'+
-   '<small>Fictional care · no automated outreach</small></details></section>';
+   '<button type="button" data-rel-care-options data-return-focus="groups-care-review">Prayer &amp; care options</button><small>Fictional care · no automated outreach</small></details></section>';
  }
  const leaders=vm.leader&&vm.leaderIds.length?'<section class="group-leader" aria-labelledby="leader-title">'+
-  '<span class="group-overline">HUMAN-LED CARE</span><h2 id="leader-title">Leader follow-ups</h2><p>Only available in the explicitly authorized leader scenario.</p>'+
-  vm.leaderIds.map(id=>'<button type="button" data-group-action="group-leader" data-value="'+esc(id)+'">Mark '+esc(id)+' reviewed</button>').join('')+'</section>':'';
+  '<span class="group-overline">HUMAN-LED CARE</span><h2 id="leader-title">Leader follow-ups</h2><p>Review a person, then choose whether to connect. No automatic outreach.</p>'+
+  vm.leaderIds.map(id=>{const person=RelationalDomain.contacts.find(p=>p.id===id);return person?'<div class="leader-review-row"><img src="../assets/rally-one/'+esc(person.photo)+'.webp" alt="" width="44" height="44"><div><strong>'+esc(person.name)+'</strong><small>Sample follow-up · not an attendance record</small></div><button type="button" data-group-action="group-leader" data-value="'+esc(id)+'" aria-label="Mark '+esc(person.name)+' reviewed">Mark reviewed '+Widgets.icon('check')+'</button></div>':'';}).join('')+'</section>':'';
  return heading+gather+contacts(blocked)+'<div class="group-community-grid">'+conversation+care+'</div>'+leaders+'</section>';
 }
 return Object.freeze({project,commandFor,render});

@@ -2,6 +2,16 @@
 Status: OWNER-ACCEPTED / FROZEN December 2 executive demonstration runtime0bebf2573cd8d1526be904781025b37f31eb3b29. All six consolidated physical Safari/VoiceOver journeys passed by owner confirmation. Development session concluded; historical promotion HOLD retained.
 Canonical: `076a3393eef013304e715c6bc283031af4040df1` (authorized PR155 merge; accepted2C tree unchanged).
 
+## Executive brainstorming product sprint — November30 owner authorization
+
+Parallel product development is authorized from audited canonicalc43 (Foundation46338594204/fullQA46338594247 pass). One product lane/worktree rally-one/executive-brainstorming, separate from paused integration PR176 remotee89/local a7d50e0 and exact operator runtime3a8ab5c. Preserve all checkpoints/custody/security gates; no further authenticated tests, backend or credential changes. Accepted demo0beb remains physically accepted recovery, not acceptance of this successor.
+
+[Bounded audit and implementation contract](executive-brainstorming-product.md): preserve premium member Adaptive Today and authoritative prioritization; improve existing leader people/check-in/care presentation, compact Read shell, and native standalone response bounds. Reuse all engines/permissions/storage/navigation/motion and approved assets. No broad design program, architectural duplication, provider hydration, new feature families, live data, external communications or historical investigation/issue153. Validate normal full candidate gates, immutable static preview and fictional four-role rehearsal; physical Safari/VoiceOver/installed acceptance before promotion. Canonical/main/default/production/recovery untouched.
+
+Connectivity distinction: owner operator test verified token/JWKS/OIDC/org/Person transport, then elevated denial/sessionIssued=false. OAuth identity as Alex/own membership/event/RSVP and Church Center-only eligibility remain unresolved. Member-facing demo is synthetic/local, never represented as authenticated Planning Center integration. Current development uses no code from the private backend lane.
+
+Product candidate: [review evidence](reference-evidence/executive-brainstorming/README.md), [four-role rehearsal / pending physical gates](executive-brainstorming-rehearsal.md).1043 local app tests,172 VersePlay units,72 Foundation scenes,14 new Chromium/WebKit cases pass; full exact-head normal CI/immutable source proof recorded in candidate PR. Member Today/Groups/Team/Connect preservation pairs0rawdiff. No source/reference thresholds or historical promotion blockers cleared.
+
 ## Post-freeze product development — November 28 MDT / November 29 UTC
 
 The owner clarified the December 2 discussion is a casual feedback/brainstorming and timeline meeting, **not a final executive presentation or development deadline**; product building should continue. This supersedes the previous meeting-driven development stop **only on a new isolated successor lane**, not the accepted runtime, its recovery tag or the original PR163 acceptance and promotion hold.

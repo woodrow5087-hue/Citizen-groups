@@ -1,0 +1,42 @@
+[
+  {
+    "route": "today",
+    "dimensions": [
+      390,
+      917,
+      390,
+      917
+    ],
+    "rawChangedPixels": 0
+  },
+  {
+    "route": "groups",
+    "dimensions": [
+      390,
+      1017,
+      390,
+      1017
+    ],
+    "rawChangedPixels": 0
+  },
+  {
+    "route": "team",
+    "dimensions": [
+      390,
+      890,
+      390,
+      890
+    ],
+    "rawChangedPixels": 0
+  },
+  {
+    "route": "connect",
+    "dimensions": [
+      390,
+      916,
+      390,
+      916
+    ],
+    "rawChangedPixels": 0
+  }
+]

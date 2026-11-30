@@ -108,3 +108,18 @@ body.signature-mode{background:#e5ded3}
 @media(max-width:350px){.shell.signature-shell .brand{font-size:21px}.shell.signature-shell .adaptive-today .grid{gap:7px}.shell.signature-shell .adaptive-today .person img,.shell.signature-shell .adaptive-today .round{width:44px;height:44px}}
 @media(prefers-reduced-motion:no-preference){.shell.signature-shell .adaptive-today :is(.action,.secondary,.person,.arrow){transition:transform .18s}.shell.signature-shell .adaptive-today :is(.action,.secondary,.person,.arrow):active{transform:scale(.985)}}
 @media(prefers-reduced-motion:reduce){.shell.signature-shell .adaptive-today *{transition:none!important;animation:none!important}}
+
+/* Leader information uses existing fictional contacts, not an inferred care score. */
+.shell.signature-shell .adaptive-today .leader-faces{display:flex;align-items:center;margin:7px 0 4px;padding-left:5px}
+.shell.signature-shell .adaptive-today .leader-faces img{width:36px;height:36px;object-fit:cover;border:2px solid #fff9ef;border-radius:50%;margin-left:-5px}
+.shell.signature-shell .adaptive-today .responsibility--leader{background:#e6dfd1;border-radius:6px 20px 6px 20px}
+.shell.signature-shell .adaptive-today .responsibility--leader::after{display:none}
+.shell.signature-shell .adaptive-today .priority--leader{min-height:0}
+.shell.signature-shell .adaptive-today .priority--leader .leader-faces{position:absolute;right:12px;top:8px}
+.shell.signature-shell .adaptive-today .priority--leader :is(.eyebrow,h2,p){max-width:72%}
+.shell.signature-shell .adaptive-today .leader-actions{margin-top:8px}
+.shell.signature-shell .adaptive-today .leader-actions>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:.8125rem;font-weight:750}
+.shell.signature-shell .adaptive-today .leader-review-action{display:flex;justify-content:flex-start;gap:8px;width:100%;margin-block:6px;text-align:left}
+.shell.signature-shell .adaptive-today .leader-review-action img{border-radius:50%;object-fit:cover;flex:none}
+.shell.signature-shell .adaptive-today .priority--leader .leader-review-action span{max-width:none}
+.shell.signature-shell .adaptive-today .leader-actions .leader-review-note{font-size:.6875rem;max-width:none;margin-top:6px}
