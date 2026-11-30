@@ -1,0 +1,1053 @@
+{
+  "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+  "immutablePreview": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/",
+  "capturedAt": "2026-11-28T23:45:55.299Z",
+  "clock": "2026-12-02T15:00:00Z",
+  "timezone": "America/Denver",
+  "viewport": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1
+  },
+  "fixture": "Existing isolated synthetic profiles only; real UI changes saved only in fresh test contexts",
+  "results": [
+    {
+      "name": "today-connected",
+      "role": "connected",
+      "route": "today",
+      "state": "initial",
+      "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+      "url": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "header": {
+          "top": 8,
+          "bottom": 52,
+          "height": 44,
+          "width": 390
+        },
+        "nav": {
+          "top": 768,
+          "bottom": 836,
+          "height": 68,
+          "width": 358
+        },
+        "mainHeight": 693.546875,
+        "items": {
+          ".group-feature": null,
+          ".group-gathering": null,
+          ".group-contacts": null,
+          ".group-conversation": null,
+          ".group-care": null,
+          ".group-leader": null,
+          ".team-assignment": null,
+          ".team-identity": null,
+          ".team-coverage": null,
+          ".team-room-link": null,
+          ".team-huddle": null
+        },
+        "actions": [
+          {
+            "text": "Edit profile for Friend",
+            "action": null
+          },
+          {
+            "text": "I’m going · Wednesday Group",
+            "action": null
+          },
+          {
+            "text": "Maybe",
+            "action": null
+          },
+          {
+            "text": "Review Welcome Team",
+            "action": null
+          },
+          {
+            "text": "Community033 New group messages",
+            "action": "connect"
+          },
+          {
+            "text": "Jess",
+            "action": "jess"
+          },
+          {
+            "text": "Anna",
+            "action": "anna"
+          },
+          {
+            "text": "Marcus",
+            "action": "marcus"
+          },
+          {
+            "text": "Taylor",
+            "action": "taylor"
+          },
+          {
+            "text": "Group people",
+            "action": "people"
+          },
+          {
+            "text": "Today’s ScriptureA moment with GodJohn 15:12 · Optional",
+            "action": "read"
+          },
+          {
+            "text": "Ask Rally",
+            "action": null
+          },
+          {
+            "text": "Wednesday GroupWed · 6:30 PM · Wed · 6:30 PM · North Commons · RSVP open",
+            "action": "groups"
+          },
+          {
+            "text": "Welcome TeamSun · 9:00 AM · Sun · 9:00 AM · North Campus · Needs reply",
+            "action": "team"
+          },
+          {
+            "text": "Explore groups",
+            "action": "discovery"
+          },
+          {
+            "text": "Prayer & care",
+            "action": "prayer"
+          }
+        ]
+      },
+      "sha256": {
+        "first": "cd3d5914245fd07e21c9b2bb62051c2db4879dd4b3d711ad9300f188f3b24758",
+        "full": "1143cc30fe0c71f39755cc4877c7f543d77fa28f8a2abd89664093f00b79e13a"
+      },
+      "errors": []
+    },
+    {
+      "name": "groups-member",
+      "role": "group",
+      "route": "groups",
+      "state": "initial",
+      "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+      "url": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/?screen=groups",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "header": {
+          "top": 0,
+          "bottom": 60,
+          "height": 60,
+          "width": 390
+        },
+        "nav": {
+          "top": 768,
+          "bottom": 836,
+          "height": 68,
+          "width": 358
+        },
+        "mainHeight": 1164.046875,
+        "items": {
+          ".group-feature": {
+            "top": 164,
+            "bottom": 255.171875,
+            "height": 91.171875,
+            "width": 354
+          },
+          ".group-gathering": {
+            "top": 267.171875,
+            "bottom": 479.765625,
+            "height": 212.59375,
+            "width": 354
+          },
+          ".group-contacts": {
+            "top": 491.765625,
+            "bottom": 632.40625,
+            "height": 140.640625,
+            "width": 354
+          },
+          ".group-conversation": {
+            "top": 644.40625,
+            "bottom": 803.796875,
+            "height": 159.390625,
+            "width": 354
+          },
+          ".group-care": {
+            "top": 815.796875,
+            "bottom": 1115.25,
+            "height": 299.453125,
+            "width": 354
+          },
+          ".group-leader": null,
+          ".team-assignment": null,
+          ".team-identity": null,
+          ".team-coverage": null,
+          ".team-room-link": null,
+          ".team-huddle": null
+        },
+        "actions": [
+          {
+            "text": "I’m going",
+            "action": "group-rsvp"
+          },
+          {
+            "text": "Maybe",
+            "action": "group-rsvp"
+          },
+          {
+            "text": "Open Anna L. profile",
+            "action": "anna"
+          },
+          {
+            "text": "Open Jess W. profile",
+            "action": "jess"
+          },
+          {
+            "text": "Open Marcus C. profile",
+            "action": "marcus"
+          },
+          {
+            "text": "Open Taylor D. profile",
+            "action": "taylor"
+          },
+          {
+            "text": "Open conversation",
+            "action": "group"
+          },
+          {
+            "text": "I prayed",
+            "action": "group-care-prayed"
+          },
+          {
+            "text": "Open group conversation",
+            "action": "group"
+          },
+          {
+            "text": "People",
+            "action": "people"
+          },
+          {
+            "text": "Explore groups",
+            "action": "discovery"
+          },
+          {
+            "text": "Prayer & care",
+            "action": "prayer"
+          }
+        ]
+      },
+      "sha256": {
+        "first": "14b26dcb12998dd6f8e0880b560c901d71a44e34721ef755a8c149f3cbc56915",
+        "full": "a3f571138ac2c994227b95797b9b517047d58fe9ab22836a2f2300fe54547289"
+      },
+      "errors": []
+    },
+    {
+      "name": "groups-member--going",
+      "role": "group",
+      "route": "groups",
+      "state": "going",
+      "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+      "url": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/?screen=groups",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "header": {
+          "top": 0,
+          "bottom": 60,
+          "height": 60,
+          "width": 390
+        },
+        "nav": {
+          "top": 768,
+          "bottom": 836,
+          "height": 68,
+          "width": 358
+        },
+        "mainHeight": 1266.234375,
+        "items": {
+          ".group-feature": {
+            "top": 214.1875,
+            "bottom": 305.359375,
+            "height": 91.171875,
+            "width": 354
+          },
+          ".group-gathering": {
+            "top": 317.359375,
+            "bottom": 581.953125,
+            "height": 264.59375,
+            "width": 354
+          },
+          ".group-contacts": {
+            "top": 593.953125,
+            "bottom": 734.59375,
+            "height": 140.640625,
+            "width": 354
+          },
+          ".group-conversation": {
+            "top": 746.59375,
+            "bottom": 905.984375,
+            "height": 159.390625,
+            "width": 354
+          },
+          ".group-care": {
+            "top": 917.984375,
+            "bottom": 1217.4375,
+            "height": 299.453125,
+            "width": 354
+          },
+          ".group-leader": null,
+          ".team-assignment": null,
+          ".team-identity": null,
+          ".team-coverage": null,
+          ".team-room-link": null,
+          ".team-huddle": null
+        },
+        "actions": [
+          {
+            "text": "I’m going",
+            "action": "group-rsvp"
+          },
+          {
+            "text": "Maybe",
+            "action": "group-rsvp"
+          },
+          {
+            "text": "Clear response",
+            "action": "group-rsvp"
+          },
+          {
+            "text": "Open Anna L. profile",
+            "action": "anna"
+          },
+          {
+            "text": "Open Jess W. profile",
+            "action": "jess"
+          },
+          {
+            "text": "Open Marcus C. profile",
+            "action": "marcus"
+          },
+          {
+            "text": "Open Taylor D. profile",
+            "action": "taylor"
+          },
+          {
+            "text": "Open conversation",
+            "action": "group"
+          },
+          {
+            "text": "I prayed",
+            "action": "group-care-prayed"
+          },
+          {
+            "text": "Open group conversation",
+            "action": "group"
+          },
+          {
+            "text": "People",
+            "action": "people"
+          },
+          {
+            "text": "Explore groups",
+            "action": "discovery"
+          },
+          {
+            "text": "Prayer & care",
+            "action": "prayer"
+          }
+        ]
+      },
+      "sha256": {
+        "first": "022f959652797a384b4c6aaa4ec1a816eea7c6363fabd78c6ea17bdb783b69bb",
+        "full": "5c0d860ee50a71bfc3daef068f28cb941a30ce620772173f59f60bfb89514479"
+      },
+      "errors": []
+    },
+    {
+      "name": "groups-leader",
+      "role": "leader",
+      "route": "groups",
+      "state": "initial",
+      "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+      "url": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/?screen=groups",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "header": {
+          "top": 0,
+          "bottom": 60,
+          "height": 60,
+          "width": 390
+        },
+        "nav": {
+          "top": 768,
+          "bottom": 836,
+          "height": 68,
+          "width": 358
+        },
+        "mainHeight": 1503.71875,
+        "items": {
+          ".group-feature": {
+            "top": 164,
+            "bottom": 255.171875,
+            "height": 91.171875,
+            "width": 354
+          },
+          ".group-gathering": {
+            "top": 267.171875,
+            "bottom": 479.765625,
+            "height": 212.59375,
+            "width": 354
+          },
+          ".group-contacts": {
+            "top": 491.765625,
+            "bottom": 632.40625,
+            "height": 140.640625,
+            "width": 354
+          },
+          ".group-conversation": {
+            "top": 644.40625,
+            "bottom": 803.796875,
+            "height": 159.390625,
+            "width": 354
+          },
+          ".group-care": {
+            "top": 815.796875,
+            "bottom": 1115.25,
+            "height": 299.453125,
+            "width": 354
+          },
+          ".group-leader": {
+            "top": 1127.25,
+            "bottom": 1342.75,
+            "height": 215.5,
+            "width": 354
+          },
+          ".team-assignment": null,
+          ".team-identity": null,
+          ".team-coverage": null,
+          ".team-room-link": null,
+          ".team-huddle": null
+        },
+        "actions": [
+          {
+            "text": "I’m going",
+            "action": "group-rsvp"
+          },
+          {
+            "text": "Maybe",
+            "action": "group-rsvp"
+          },
+          {
+            "text": "Open Anna L. profile",
+            "action": "anna"
+          },
+          {
+            "text": "Open Jess W. profile",
+            "action": "jess"
+          },
+          {
+            "text": "Open Marcus C. profile",
+            "action": "marcus"
+          },
+          {
+            "text": "Open Taylor D. profile",
+            "action": "taylor"
+          },
+          {
+            "text": "Open conversation",
+            "action": "group"
+          },
+          {
+            "text": "I prayed",
+            "action": "group-care-prayed"
+          },
+          {
+            "text": "Open group conversation",
+            "action": "group"
+          },
+          {
+            "text": "Mark marcus reviewed",
+            "action": "group-leader"
+          },
+          {
+            "text": "Mark taylor reviewed",
+            "action": "group-leader"
+          },
+          {
+            "text": "People",
+            "action": "people"
+          },
+          {
+            "text": "Explore groups",
+            "action": "discovery"
+          },
+          {
+            "text": "Prayer & care",
+            "action": "prayer"
+          },
+          {
+            "text": "Attendance",
+            "action": "leader"
+          },
+          {
+            "text": "Open team coordination",
+            "action": "room"
+          }
+        ]
+      },
+      "sha256": {
+        "first": "14b26dcb12998dd6f8e0880b560c901d71a44e34721ef755a8c149f3cbc56915",
+        "full": "ab3f75cc61fd020914d7dd2710ecad0c3232bb939f2ae5fa09fcc7c98309ace9"
+      },
+      "errors": []
+    },
+    {
+      "name": "team-volunteer",
+      "role": "team",
+      "route": "team",
+      "state": "initial",
+      "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+      "url": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/?screen=team",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "header": {
+          "top": 0,
+          "bottom": 60,
+          "height": 60,
+          "width": 390
+        },
+        "nav": {
+          "top": 768,
+          "bottom": 836,
+          "height": 68,
+          "width": 358
+        },
+        "mainHeight": 1079.875,
+        "items": {
+          ".group-feature": null,
+          ".group-gathering": null,
+          ".group-contacts": null,
+          ".group-conversation": null,
+          ".group-care": null,
+          ".group-leader": null,
+          ".team-assignment": {
+            "top": 164,
+            "bottom": 439.96875,
+            "height": 275.96875,
+            "width": 354
+          },
+          ".team-identity": {
+            "top": 451.96875,
+            "bottom": 589.828125,
+            "height": 137.859375,
+            "width": 354
+          },
+          ".team-coverage": {
+            "top": 601.828125,
+            "bottom": 879.28125,
+            "height": 277.453125,
+            "width": 354
+          },
+          ".team-room-link": {
+            "top": 757.796875,
+            "bottom": 818.28125,
+            "height": 60.484375,
+            "width": 320
+          },
+          ".team-huddle": {
+            "top": 978.078125,
+            "bottom": 1123.875,
+            "height": 145.796875,
+            "width": 354
+          }
+        },
+        "actions": [
+          {
+            "text": "Confirm serving",
+            "action": "serving-response"
+          },
+          {
+            "text": "Can’t make it",
+            "action": "serving-response"
+          },
+          {
+            "text": "Open team conversationYour team’s Room · Chat, Plans and People",
+            "action": "connect"
+          },
+          {
+            "text": "Open serving tools in the existing full demo ↗",
+            "action": null
+          },
+          {
+            "text": "People",
+            "action": "people"
+          },
+          {
+            "text": "Explore groups",
+            "action": "discovery"
+          },
+          {
+            "text": "Coordinate with your team",
+            "action": null
+          }
+        ]
+      },
+      "sha256": {
+        "first": "ec878cfacf65d08dffa6d8743a53a84c57c7791ab86d2f549b373cab6706e1a7",
+        "full": "c5ed20deec2e61e2668d8da104d773cb27deef81ad4669249b17ce0292255f8b"
+      },
+      "errors": []
+    },
+    {
+      "name": "team-volunteer--declined",
+      "role": "team",
+      "route": "team",
+      "state": "declined",
+      "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+      "url": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/?screen=team",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "header": {
+          "top": 0,
+          "bottom": 60,
+          "height": 60,
+          "width": 390
+        },
+        "nav": {
+          "top": 768,
+          "bottom": 836,
+          "height": 68,
+          "width": 358
+        },
+        "mainHeight": 1201.25,
+        "items": {
+          ".group-feature": null,
+          ".group-gathering": null,
+          ".group-contacts": null,
+          ".group-conversation": null,
+          ".group-care": null,
+          ".group-leader": null,
+          ".team-assignment": {
+            "top": 232.375,
+            "bottom": 508.34375,
+            "height": 275.96875,
+            "width": 354
+          },
+          ".team-identity": {
+            "top": 862.796875,
+            "bottom": 1000.65625,
+            "height": 137.859375,
+            "width": 354
+          },
+          ".team-coverage": {
+            "top": 520.34375,
+            "bottom": 850.796875,
+            "height": 330.453125,
+            "width": 354
+          },
+          ".team-room-link": {
+            "top": 729.3125,
+            "bottom": 789.796875,
+            "height": 60.484375,
+            "width": 320
+          },
+          ".team-huddle": {
+            "top": 1099.453125,
+            "bottom": 1245.25,
+            "height": 145.796875,
+            "width": 354
+          }
+        },
+        "actions": [
+          {
+            "text": "Confirm serving",
+            "action": "serving-response"
+          },
+          {
+            "text": "Can’t make it",
+            "action": "serving-response"
+          },
+          {
+            "text": "Request sample coverage",
+            "action": "serving-coverage"
+          },
+          {
+            "text": "Open team conversationYour team’s Room · Chat, Plans and People",
+            "action": "connect"
+          },
+          {
+            "text": "Open serving tools in the existing full demo ↗",
+            "action": null
+          },
+          {
+            "text": "People",
+            "action": "people"
+          },
+          {
+            "text": "Explore groups",
+            "action": "discovery"
+          },
+          {
+            "text": "Coordinate with your team",
+            "action": null
+          }
+        ]
+      },
+      "sha256": {
+        "first": "c9fe15ec2ddd20b510796f8f377efc26bd49ebcd50382ff815c5df98651294f4",
+        "full": "c1672cf13e7355562a2367049feeabd7721585491e71035311238538686f4748"
+      },
+      "errors": []
+    },
+    {
+      "name": "team-volunteer--coverage-requested",
+      "role": "team",
+      "route": "team",
+      "state": "coverage-requested",
+      "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+      "url": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/?screen=team",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "header": {
+          "top": 0,
+          "bottom": 60,
+          "height": 60,
+          "width": 390
+        },
+        "nav": {
+          "top": 768,
+          "bottom": 836,
+          "height": 68,
+          "width": 358
+        },
+        "mainHeight": 1201.25,
+        "items": {
+          ".group-feature": null,
+          ".group-gathering": null,
+          ".group-contacts": null,
+          ".group-conversation": null,
+          ".group-care": null,
+          ".group-leader": null,
+          ".team-assignment": {
+            "top": 232.375,
+            "bottom": 508.34375,
+            "height": 275.96875,
+            "width": 354
+          },
+          ".team-identity": {
+            "top": 862.796875,
+            "bottom": 1000.65625,
+            "height": 137.859375,
+            "width": 354
+          },
+          ".team-coverage": {
+            "top": 520.34375,
+            "bottom": 850.796875,
+            "height": 330.453125,
+            "width": 354
+          },
+          ".team-room-link": {
+            "top": 729.3125,
+            "bottom": 789.796875,
+            "height": 60.484375,
+            "width": 320
+          },
+          ".team-huddle": {
+            "top": 1099.453125,
+            "bottom": 1245.25,
+            "height": 145.796875,
+            "width": 354
+          }
+        },
+        "actions": [
+          {
+            "text": "Confirm serving",
+            "action": "serving-response"
+          },
+          {
+            "text": "Can’t make it",
+            "action": "serving-response"
+          },
+          {
+            "text": "Withdraw sample coverage request",
+            "action": "serving-coverage"
+          },
+          {
+            "text": "Open team conversationYour team’s Room · Chat, Plans and People",
+            "action": "connect"
+          },
+          {
+            "text": "Open serving tools in the existing full demo ↗",
+            "action": null
+          },
+          {
+            "text": "People",
+            "action": "people"
+          },
+          {
+            "text": "Explore groups",
+            "action": "discovery"
+          },
+          {
+            "text": "Coordinate with your team",
+            "action": null
+          }
+        ]
+      },
+      "sha256": {
+        "first": "82ca4414a481f5293dc376527c03983166a9eb2cbcd4f35e414a53627247b7a8",
+        "full": "61e300c7a3f32270139fc58c572387bc6bf99a2ad8a94978a57ded307ed01821"
+      },
+      "errors": []
+    },
+    {
+      "name": "team-leader",
+      "role": "leader",
+      "route": "team",
+      "state": "initial",
+      "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+      "url": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/?screen=team",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "header": {
+          "top": 0,
+          "bottom": 60,
+          "height": 60,
+          "width": 390
+        },
+        "nav": {
+          "top": 768,
+          "bottom": 836,
+          "height": 68,
+          "width": 358
+        },
+        "mainHeight": 1289.9375,
+        "items": {
+          ".group-feature": null,
+          ".group-gathering": null,
+          ".group-contacts": null,
+          ".group-conversation": null,
+          ".group-care": null,
+          ".group-leader": null,
+          ".team-assignment": {
+            "top": 164,
+            "bottom": 439.96875,
+            "height": 275.96875,
+            "width": 354
+          },
+          ".team-identity": {
+            "top": 451.96875,
+            "bottom": 589.828125,
+            "height": 137.859375,
+            "width": 354
+          },
+          ".team-coverage": {
+            "top": 601.828125,
+            "bottom": 879.28125,
+            "height": 277.453125,
+            "width": 354
+          },
+          ".team-room-link": {
+            "top": 757.796875,
+            "bottom": 818.28125,
+            "height": 60.484375,
+            "width": 320
+          },
+          ".team-huddle": {
+            "top": 1125.96875,
+            "bottom": 1271.765625,
+            "height": 145.796875,
+            "width": 354
+          }
+        },
+        "actions": [
+          {
+            "text": "Confirm serving",
+            "action": "serving-response"
+          },
+          {
+            "text": "Can’t make it",
+            "action": "serving-response"
+          },
+          {
+            "text": "Open team conversationYour team’s Room · Chat, Plans and People",
+            "action": "connect"
+          },
+          {
+            "text": "Open serving tools in the existing full demo ↗",
+            "action": null
+          },
+          {
+            "text": "People",
+            "action": "people"
+          },
+          {
+            "text": "Explore groups",
+            "action": "discovery"
+          },
+          {
+            "text": "Prayer & care",
+            "action": "prayer"
+          },
+          {
+            "text": "Attendance",
+            "action": "leader"
+          },
+          {
+            "text": "Open team coordination",
+            "action": "room"
+          },
+          {
+            "text": "Coordinate with your team",
+            "action": null
+          }
+        ]
+      },
+      "sha256": {
+        "first": "ec878cfacf65d08dffa6d8743a53a84c57c7791ab86d2f549b373cab6706e1a7",
+        "full": "e1196515973c01ceb39532eb0ab753620ca4dbdc77ca310093f1c905562e9b98"
+      },
+      "errors": []
+    },
+    {
+      "name": "groups-visitor",
+      "role": "visitor",
+      "route": "groups",
+      "state": "initial",
+      "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+      "url": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/?screen=groups",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "header": {
+          "top": 0,
+          "bottom": 60,
+          "height": 60,
+          "width": 390
+        },
+        "nav": {
+          "top": 768,
+          "bottom": 836,
+          "height": 68,
+          "width": 358
+        },
+        "mainHeight": 509.796875,
+        "items": {
+          ".group-feature": null,
+          ".group-gathering": null,
+          ".group-contacts": null,
+          ".group-conversation": null,
+          ".group-care": null,
+          ".group-leader": null,
+          ".team-assignment": null,
+          ".team-identity": null,
+          ".team-coverage": null,
+          ".team-room-link": null,
+          ".team-huddle": null
+        },
+        "actions": [
+          {
+            "text": "Explore sample groups",
+            "action": "discovery"
+          },
+          {
+            "text": "Explore the existing demo ↗",
+            "action": null
+          },
+          {
+            "text": "People",
+            "action": "people"
+          },
+          {
+            "text": "Explore groups",
+            "action": "discovery"
+          }
+        ]
+      },
+      "sha256": {
+        "first": "6876b3e5f934307de9bd138644f48ce43daaa70a32aa1fb44ba496b9e0cdebd9",
+        "full": "6876b3e5f934307de9bd138644f48ce43daaa70a32aa1fb44ba496b9e0cdebd9"
+      },
+      "errors": []
+    },
+    {
+      "name": "team-visitor",
+      "role": "visitor",
+      "route": "team",
+      "state": "initial",
+      "source": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+      "url": "https://6b0b4b40d084eddf86b44bd6--citizen-connect-test.netlify.app/foundation2/?screen=team",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "header": {
+          "top": 0,
+          "bottom": 60,
+          "height": 60,
+          "width": 390
+        },
+        "nav": {
+          "top": 768,
+          "bottom": 836,
+          "height": 68,
+          "width": 358
+        },
+        "mainHeight": 519.390625,
+        "items": {
+          ".group-feature": null,
+          ".group-gathering": null,
+          ".group-contacts": null,
+          ".group-conversation": null,
+          ".group-care": null,
+          ".group-leader": null,
+          ".team-assignment": null,
+          ".team-identity": null,
+          ".team-coverage": null,
+          ".team-room-link": null,
+          ".team-huddle": null
+        },
+        "actions": [
+          {
+            "text": "Explore the existing demo ↗",
+            "action": null
+          },
+          {
+            "text": "People",
+            "action": "people"
+          },
+          {
+            "text": "Explore groups",
+            "action": "discovery"
+          }
+        ]
+      },
+      "sha256": {
+        "first": "135c76e9a278f3bc27f82b47aceb21c7ab24485a2bcf57cfeb2d988eb769e0ad",
+        "full": "135c76e9a278f3bc27f82b47aceb21c7ab24485a2bcf57cfeb2d988eb769e0ad"
+      },
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+/* Foundation-only conversation mode. Loaded by the parent and the trusted
+   embedded frame; no selectors affect the inbox or standalone Connect. */
+body.foundation-conversation:not(.connect-member){background:#17181a;color:#f3e9d8}
+body.foundation-conversation>.shell.signature-app.signature-destinations{
+ max-width:640px;min-height:0;margin:0 auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+ background:#17181a;color:#f3e9d8;color-scheme:dark;
+}
+body.foundation-conversation>.shell>:is(.header,.primary-nav,.preview-footer){display:none!important}
+body.foundation-conversation>.shell #today{min-width:0;min-height:0}
+body.foundation-conversation>.shell .premium-connect-page{margin:0;padding:0;min-width:0}
+body.foundation-conversation>.shell.signature-app.signature-destinations .connect-toolbar{
+ display:flex;align-items:center;flex-wrap:nowrap;gap:8px;margin:0;padding:4px 10px;
+ background:#202124;border-bottom:1px solid #494a4e;min-width:0;
+}
+body.foundation-conversation>.shell.signature-app.signature-destinations .connect-return{
+ min-height:44px;max-width:55%;flex:0 1 auto;min-width:0;white-space:normal;
+ overflow-wrap:anywhere;padding:4px 8px;border:0;border-radius:8px;
+ background:transparent;color:#f3e9d8;font-size:.8125rem;line-height:1.25;text-align:left;
+}
+body.foundation-conversation>.shell.signature-app.signature-destinations .connect-toolbar p{
+ flex:1;min-width:0;overflow-wrap:anywhere;font-size:.625rem;line-height:1.35;color:#d0cbc3;margin:0;
+}
+body.foundation-conversation>.shell.signature-app.signature-destinations .connect-host-notice:not(:empty){
+ padding:6px 12px;margin:0;color:#f3e9d8;background:#292a2d;overflow-wrap:anywhere;
+}
+body.foundation-conversation>.shell.signature-app.signature-destinations #premium-connect{
+ min-height:0;border-radius:0;display:block;width:100%;border:0;overflow-anchor:none;
+}
+/* No second navigation controller or inner scroll owner. Retain the original
+   fixed chat header/composer and use the existing flexing message scroller. */
+body.connect-member.foundation-conversation .room-hero{
+ display:flex;flex-direction:row;align-items:center;justify-content:flex-start;
+ gap:6px;min-height:0;padding:6px 12px;border-bottom:1px solid #494a4e;
+}
+body.connect-member.foundation-conversation .room-hero-toolbar{flex:none;min-height:44px}
+body.connect-member.foundation-conversation .room-hero-toolbar :is(.room-label,.hero-flag){display:none}
+body.connect-member.foundation-conversation .room-identity{min-width:0;flex:1;padding:0;align-items:center}
+body.connect-member.foundation-conversation .room-identity>div:last-child{min-width:0}
+body.connect-member.foundation-conversation .room-identity h2{font-size:1.125rem;overflow-wrap:anywhere}
+body.connect-member.foundation-conversation .room-identity p{overflow-wrap:anywhere}
+body.connect-member.foundation-conversation .room-tabs{padding-block:6px}
+body.connect-member.foundation-conversation :is(.chat-header h2,.room-identity h2):focus:not(:focus-visible){outline:0;box-shadow:none}
+
+/* Connect 2.0 — one charcoal app surface, not an inset app inside a card.
+   Foundation-only parent/embedded selectors preserve every legacy capture. */
+body.foundation-connect-active:not(.connect-member){background:#17181a;color:#f3e9d8}
+body.foundation-connect-active:not(.foundation-conversation)>.shell.signature-app.signature-destinations{
+ --sig-shell-inset:0px;max-width:640px;padding-inline:0;background:#17181a;color:#f3e9d8;color-scheme:dark;
+}
+body.foundation-connect-active:not(.foundation-conversation)>.shell.signature-app.signature-destinations .header{
+ min-height:calc(58px + env(safe-area-inset-top));padding-inline:16px;margin:0;background:#202124;color:#f3e9d8;
+ border-bottom:1px solid #393a3c;
+}
+body.foundation-connect-active:not(.foundation-conversation)>.shell.signature-app.signature-destinations .connect-toolbar{
+ display:flex;flex-wrap:nowrap;align-items:center;gap:10px;margin:0;padding:4px 16px;background:#202124;
+ border-bottom:1px solid #393a3c;
+}
+body.foundation-connect-active:not(.foundation-conversation)>.shell.signature-app.signature-destinations .connect-return{
+ flex:0 1 auto;max-width:55%;min-width:0;border:0;background:transparent;color:#f3e9d8;
+ padding:4px 0;font-size:.875rem;text-align:left;overflow-wrap:anywhere;line-height:1.25;
+}
+body.foundation-connect-active:not(.foundation-conversation)>.shell.signature-app.signature-destinations .connect-toolbar p{
+ flex:1;min-width:0;font-size:.6875rem;line-height:1.35;color:#d0cbc3;overflow-wrap:anywhere;
+}
+body.foundation-connect-active:not(.foundation-conversation)>.shell.signature-app.signature-destinations .connect-host-notice:not(:empty){
+ color:#f3e9d8;padding:6px 16px;overflow-wrap:anywhere;
+}
+body.foundation-connect-active:not(.foundation-conversation)>.shell.signature-app.signature-destinations #premium-connect{border-radius:0}
+body.foundation-connect-active:not(.foundation-conversation)>.shell.signature-app.signature-destinations .preview-footer{
+ color:#c8c6c1;padding:8px 16px 14px;gap:2px;
+}
+/* The keyboard rectangle is the parent visual viewport, not the iframe's
+   layout viewport. Fixed positioning is temporary and only for focused
+   normal-size conversations; no transform/resize feedback from scrollY. */
+body.foundation-connect-keyboard>.shell.signature-app.signature-destinations{
+ position:fixed;top:var(--connect-viewport-top);left:0;right:0;
+ height:var(--connect-viewport-height);min-height:0;padding-top:0;padding-bottom:0;
+}
+body.foundation-connect-keyboard>.shell .connect-toolbar{padding-block:0}
+body.foundation-connect-keyboard>.shell .connect-return{min-height:44px}
+body.foundation-connect-keyboard>.shell #today{min-height:0}
+body.connect-member.foundation-connect-presentation .inbox-header{
+ display:flex;align-items:center;flex-wrap:wrap;column-gap:12px;padding:12px 18px 4px;
+}
+body.connect-member.foundation-connect-presentation .inbox-header .topline{flex:0 0 auto;margin-left:auto}
+body.connect-member.foundation-connect-presentation .inbox-header .topline>.brand{display:none}
+body.connect-member.foundation-connect-presentation .inbox-headline{
+ order:-1;flex:1 1 9rem;min-width:0;margin:0 0 8px;
+}
+body.connect-member.foundation-connect-presentation .inbox-headline .connect-alive-eyebrow{font-size:.65rem;line-height:1.3}
+body.connect-member.foundation-connect-presentation .inbox-headline h2{font-size:clamp(2rem,10vw,2.7rem);line-height:1.1;overflow-wrap:anywhere}
+body.connect-member.foundation-connect-presentation .inbox-headline p{font-size:.95rem;line-height:1.4;margin:5px 0 0}
+body.connect-member.foundation-connect-presentation .search-wrap{flex:0 0 100%}
+body.connect-member.foundation-connect-presentation .inbox-body{padding:6px 18px 24px}
+body.connect-member.foundation-connect-presentation .section-top h3{font-size:1.2rem}
+body.connect-member.foundation-connect-presentation .section-note{font-size:.65rem}
+body.connect-member.foundation-connect-presentation .people-rail{gap:13px;margin:4px 0 20px;padding:4px 1px 8px}
+body.connect-member.foundation-connect-presentation .people-rail .person{
+ flex:0 0 67px;width:67px;background:transparent;border:0;box-shadow:none;gap:7px;
+}
+body.connect-member.foundation-connect-presentation .story-ring{width:65px;height:65px;padding:2px}
+body.connect-member.foundation-connect-presentation .person>span:last-child{font-size:.875rem;max-width:67px;line-height:1.35;overflow-wrap:anywhere}
+body.connect-member.foundation-connect-presentation .conversation-row,
+body.connect-member.foundation-connect-presentation .conversation-row:first-child{
+ min-height:82px;gap:13px;padding:12px 0;background:transparent;border-radius:0;
+ border-inline:0;box-shadow:none;
+}
+body.connect-member.foundation-connect-presentation .conversation-copy strong{font-size:1.125rem}
+body.connect-member.foundation-connect-presentation .conversation-copy>span{font-size:.9375rem}
+body.connect-member.foundation-connect-presentation .conversation-side time{font-size:.75rem}
+body.connect-member.foundation-connect-presentation .moment-card{min-height:0;padding:14px;margin-top:16px;gap:6px}
+body.connect-member.foundation-connect-presentation .moment-card>strong{font-size:1.125rem}
+body.connect-member.foundation-connect-presentation .moment-card .moment-action{min-height:44px;margin-top:3px}
+body.connect-member.foundation-connect-presentation.foundation-conversation .chat-header{
+ padding:8px 14px;min-height:64px;gap:10px;
+}
+body.connect-member.foundation-connect-presentation.foundation-conversation .chat-header-face{width:44px;height:44px}
+body.connect-member.foundation-connect-presentation.foundation-conversation .chat-header-title h2{font-size:1.25rem;line-height:1.2}
+body.connect-member.foundation-connect-presentation.foundation-conversation :is(.chat-scroll,.room-scroll){padding-inline:16px}
+body.connect-member.foundation-connect-presentation.foundation-conversation :is(#direct-scroll,#thread-scroll,#room-scroll) .message-stack{max-width:min(86%,420px);gap:2px}
+body.connect-member.foundation-connect-presentation.foundation-conversation :is(#direct-scroll,#thread-scroll,#room-scroll) .bubble{
+ font-size:1.0625rem;line-height:1.45;padding:10px 13px;
+}
+body.connect-member.foundation-connect-presentation.foundation-conversation :is(#direct-scroll,#thread-scroll,#room-scroll) .message{margin-bottom:12px}
+body.connect-member.foundation-connect-presentation.foundation-conversation #thread-scroll .message-actions{gap:3px;margin:0;align-items:center}
+body.connect-member.foundation-connect-presentation.foundation-conversation #thread-scroll :is(.message-stack .reaction,.message-reply-action){
+ background:transparent;border:1px solid transparent;color:#d0cbc3;box-shadow:none;
+ min-height:44px;min-width:44px;padding:5px 9px;font-size:.75rem;
+}
+body.connect-member.foundation-connect-presentation.foundation-conversation #thread-scroll .reaction[aria-pressed=true]{
+ background:#82283b;color:white;border-color:#f55e78;
+}
+body.connect-member.foundation-connect-presentation.foundation-conversation #thread-scroll .prayer-card{
+ border-radius:14px;padding:12px 14px;margin:8px 0 14px;box-shadow:none;
+}
+body.connect-member.foundation-connect-presentation.foundation-conversation #thread-scroll .prayer-card h3{font-size:1.125rem;margin:6px 0 5px}
+body.connect-member.foundation-connect-presentation.foundation-conversation #thread-scroll .prayer-card p{font-size:.875rem;margin-bottom:6px}
+body.connect-member.foundation-connect-presentation.foundation-conversation #thread-scroll .prayer-bottom{
+ flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;
+}
+body.connect-member.foundation-connect-presentation.foundation-conversation #thread-scroll .prayer-bottom button{max-width:100%;white-space:normal}
+body.connect-member.foundation-connect-presentation.foundation-conversation .care-cues{margin:8px 0 12px;padding-top:9px}
+body.connect-member.foundation-connect-presentation.foundation-conversation .care-cues p{font-size:.875rem;margin:4px 0 5px}
+body.connect-member.foundation-connect-presentation.foundation-conversation .care-cues small{margin-top:3px}
+body.connect-member.foundation-connect-presentation.foundation-conversation .composer{
+ padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:8px;
+}
+body.connect-member.foundation-connect-presentation.foundation-conversation .composer textarea{font-size:1rem}
+body.connect-member.foundation-connect-presentation[data-connect-input=pointer] :is(.chat-header h2,.room-identity h2,.inbox-headline h2):focus{outline:none;box-shadow:none}
+@media(max-width:359px){
+ body.connect-member.foundation-connect-presentation .inbox-header,body.connect-member.foundation-connect-presentation .inbox-body{padding-inline:12px}
+ body.connect-member.foundation-connect-presentation .people-rail{gap:9px}
+ body.connect-member.foundation-connect-presentation .people-rail .person{flex-basis:64px;width:64px}
+ body.connect-member.foundation-connect-presentation .story-ring{width:60px;height:60px}
+}
+@media(max-height:440px){
+ body.connect-member.foundation-connect-presentation.foundation-conversation .chat-header{padding-block:3px;min-height:50px}
+ body.connect-member.foundation-connect-presentation.foundation-conversation .chat-scroll{padding-block:7px}
+ body.connect-member.foundation-connect-presentation.foundation-conversation .room-hero{padding-block:3px}
+ body.connect-member.foundation-connect-presentation.foundation-conversation .room-tabs{padding-block:3px}
+}
+
+/* Group chat opens at the latest actual message. The existing optional
+   prayer and drafting tools occupy a small, explicitly named disclosure,
+   not the end of the conversation timeline. */
+body.connect-member.foundation-connect-presentation .foundation-group-care{
+ flex:0 0 auto;min-width:0;background:#202124;border-bottom:1px solid #393a3c;color:#f3e9d8;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care>summary{
+ min-height:44px;padding:10px 16px;cursor:pointer;font-size:.8125rem;font-weight:700;line-height:1.5;overflow-wrap:anywhere;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care>summary:focus-visible{
+ outline:2px solid #ffb5c2;outline-offset:-3px;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content{
+ max-height:min(32vh,240px);overflow-y:auto;overscroll-behavior:contain;
+ padding:0 14px 10px;scrollbar-width:thin;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .prayer-card{
+ background:#f3dfba;color:#252629;border:1px solid #e5cea9;border-radius:12px;
+ padding:12px 14px;margin:0 0 8px;box-shadow:none;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .prayer-card h3{
+ font-size:1.0625rem;line-height:1.3;margin:6px 0 4px;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .prayer-card p{
+ font-size:.875rem;line-height:1.45;margin-bottom:6px;overflow-wrap:anywhere;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .prayer-bottom{
+ flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content #prayer-action{
+ min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .care-cues{
+ margin:8px 0 0;padding:8px 0 0;
+}
+body.connect-member.foundation-connect-presentation .foundation-group-care-content .chat-caption{
+ margin:0;padding:4px 0;color:#d0cbc3;
+}
+body.connect-member.foundation-connect-presentation #thread-scroll .date-break{margin:4px 0 16px}

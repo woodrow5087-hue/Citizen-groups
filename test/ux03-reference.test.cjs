@@ -1,6 +1,7 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const {PNG}=require('pngjs'),visual=require('./helpers/ux03-visual.cjs');
+const transition=require('./helpers/ux03-icon-transition.cjs');
 test('owner-approved Connect source identity and complete capture inventory stay fixed',()=>{
  assert.equal(visual.reference.source,'bb8f2446a71221148587f09bdf8192d5bde57d83');
  assert.equal(Object.keys(visual.reference.files).length,10);
@@ -13,9 +14,15 @@ test('owner-approved Connect source identity and complete capture inventory stay
 test('each approved Connect runtime owner rejects byte mutations and substituted reference bytes',()=>{
  for(const file of Object.keys(visual.reference.files)){
   const source=fs.readFileSync(file),changed=Buffer.from(source);changed[0]^=1;
-  visual.protectSource(file,source,source);
-  assert.throws(()=>visual.protectSource(file,source,changed),file);
-  assert.throws(()=>visual.protectSource(file,changed,changed),file+' substituted approved source');
+  const original=file==='connect-design-lab.html'?transition.restore(source):source;
+  visual.protectSource(file,original,original);
+  transition.protectCorrected(file,source,source);
+  assert.throws(()=>transition.protectCorrected(file,source,changed),file);
+  assert.throws(()=>transition.protectCorrected(file,changed,changed),file+' substituted approved source');
+  if(file==='connect-design-lab.html'){
+   assert.throws(()=>visual.protectSource(file,original,source),file+' original guard still rejects changed HTML');
+   assert.ok(transition.derive(original).equals(source));
+  }
  }
 });
 test('strict Connect comparison rejects a real single-pixel change and dimension drift',async()=>{
@@ -61,6 +68,7 @@ test('previous approved Connect manifest and source remain reconstructable witho
  assert.equal(previous.source,'26153bab8660144e4bf8e50bbef6482b6e112d12');
  for(const [file,expected] of Object.entries(previous.files)){
   let source=fs.readFileSync(file);
+  if(file==='connect-design-lab.html')source=transition.restore(source);
   if(file==='connect-usability.css'){
    for(const [from,to] of changes[file]){
     if(hash(source)===expected)break;
@@ -76,4 +84,24 @@ test('inbox SVG stroke correction reconstructs the approved 042ab82 stylesheet e
  const [from,to]=changes['connect-usability.css'][0],source=fs.readFileSync('connect-usability.css','utf8');
  assert.equal(source.split(from).length,2);
  assert.equal(crypto.createHash('sha256').update(source.replace(from,to)).digest('hex'),'37a1812254ad080dd414d113bc2047be50e507a65e3d8bfc8931f05c22d20da9');
+});
+
+test('authorized icon transition is reversible, exactly seven fragments and rejects unrelated changes',()=>{
+ const source=fs.readFileSync('connect-design-lab.html'),old=transition.restore(source);
+ assert.equal(transition.changes.length,7);
+ assert.ok(transition.derive(old).equals(source));
+ for(const [before,after] of transition.changes){
+  assert.equal(old.toString().split(before).length,2);
+  assert.equal(source.toString().split(after).length,2);
+  assert.throws(()=>transition.restore(Buffer.from(source.toString().replace(after,before))));
+ }
+ assert.throws(()=>transition.restore(Buffer.from(source.toString().replace('Search conversations','Changed label'))));
+ assert.throws(()=>transition.derive(Buffer.from(old.toString().replace('Search conversations','Changed label'))));
+ const {JSDOM}=require('jsdom'),a=new JSDOM(old.toString()).window.document,b=new JSDOM(source.toString()).window.document;
+ for(const selector of ['#search-toggle','#compose-toggle','.bottom-nav']){
+  const x=a.querySelector(selector),y=b.querySelector(selector);
+  assert.equal(x.textContent,y.textContent);assert.equal(x.getAttribute('aria-label'),y.getAttribute('aria-label'));
+ }
+ assert.equal(b.querySelectorAll('#search-toggle svg use,#compose-toggle svg use,.bottom-nav svg use').length,0);
+ assert.equal(b.querySelectorAll('#search-toggle svg[viewBox],#compose-toggle svg[viewBox],.bottom-nav svg[viewBox]').length,7);
 });

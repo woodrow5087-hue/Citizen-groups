@@ -73,6 +73,10 @@ test('Gate 5 Team fail-closed on unknown response and source text escaping',()=>
  const escaped=dom(Team.render(mutated));
  assert.equal(escaped.querySelector('[onerror]'),null);
  assert.match(escaped.querySelector('.team-assignment').textContent,/img src/);
+ const safePhoto=dom(Team.render({...v,campus:'../unsafe\" onerror=bad'}));
+ assert.equal(safePhoto.querySelector('.team-assignment-photo').getAttribute('src'),'../assets/campuses/north.jpg');
+ assert.equal(safePhoto.querySelector('[onerror]'),null);
+ assert.equal(dom(Team.render({...v,campus:'maui'})).querySelector('.team-assignment-photo').getAttribute('src'),'../assets/campuses/maui.jpg');
 });
 test('Gate 5 Team leader context is explicit and never inferred from schedule or response',()=>{
  const leader=Store.create({storage:memory(),scenario:'leader',Guard,AppState}).read();

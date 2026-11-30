@@ -1,0 +1,74 @@
+{
+  "runtime": "85e8fd0e2b99d950d240c43dce3c35c60b4a2b77",
+  "currentFullQA": {
+    "run": 46193122849,
+    "artifact": 15282618681,
+    "conclusion": "failure",
+    "failedFile": "standalone/375-667-inbox.png",
+    "raw": 1321,
+    "nonAA": 390,
+    "AA": 931,
+    "assertion": "assert.equal(result.rawDifferentPixels,0)",
+    "helper": "test/helpers/ux03-visual.cjs:32",
+    "callsite": "scripts/ux03-visual-regression.mjs:34",
+    "engine": "WebKit27.2",
+    "protectedFilesPassed": 10,
+    "zeroPixelPairsBeforeFailure": 9,
+    "candidateStandaloneBehaviorFocusAxe": "all six viewport/text configurations passed",
+    "candidateEmbeddedComparisons": "not reached in this step after standalone failure"
+  },
+  "historicalSamePose": {
+    "commit": "44530cc2d8345a54e1b3d9995621e19e1271c8e5",
+    "run": 45921674326,
+    "artifact": 15165396705,
+    "zipSHA256": "e4d7ef2d9dc6dea50f90180a845ddf9bdebd407881058137f2c7d5c9826591eb",
+    "zipIntegrity": "passed",
+    "failedFile": "standalone/375-667-inbox.png",
+    "raw": 1321,
+    "nonAA": 390,
+    "AA": 931,
+    "providerDigestVerified": true
+  },
+  "otherRecordedFailures": [
+    {
+      "commit": "0784afd86f70f93a9fc636229a4d17ce0dcbd24d",
+      "run": 46165631184,
+      "file": "standalone/390-500-inbox.png",
+      "raw": 1321,
+      "nonAA": 390,
+      "AA": 931
+    },
+    {
+      "runs": [
+        45915612056,
+        45923112144
+      ],
+      "file": "embedded320 inbox",
+      "raw": 395,
+      "nonAA": 114,
+      "AA": 281,
+      "sharedRootCause": "not established"
+    }
+  ],
+  "previousIntegrationFailures": {
+    "sixUnitCases": [
+      230,
+      231,
+      234,
+      962,
+      963,
+      965
+    ],
+    "sixUnitStatus": "all passed in run46193122849; total1004/1004",
+    "foundationInboxExpectation": "passed in runtime85 Foundation46193122780; direct actual group thread+four messages+named Back origin; separate inbox/history/draft coverage retained",
+    "legacyReturnSmoke": "passed in runtime85 Foundation46193122780; existing body.rally-one readiness signal+URL/layout/no-errors assertions",
+    "foundationScenes": 72,
+    "pageErrors": 0,
+    "axeViolations": 0
+  },
+  "verdict": "Exact recurrence of historical discrepancy; no Adaptive Today regression in this failing check",
+  "rootCause": "Not diagnosed by this bounded evidence comparison",
+  "promotion": "HOLD; retain failure with unchanged zero-raw-pixel gate",
+  "newRenderingOrTestRuns": 0,
+  "issue153": "not reopened"
+}

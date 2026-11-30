@@ -2,6 +2,10 @@
 // Loopback-only fictional review lab. Never deploy this fake sign-in flow.
 // No network client, real accounts, personal inputs, external assets or storage.
 const http=require('node:http');
+const fs=require('node:fs');
+const path=require('node:path');
+const {renderMember}=require('./e6c-member-view.cjs');
+const memberScript=fs.readFileSync(path.join(__dirname,'e6c-member-client.js'),'utf8');
 const {randomBytes,timingSafeEqual}=require('node:crypto');
 const {createSyntheticPrivacyPilot,POLICY}=require('./s11c-synthetic-privacy.cjs');
 const {render}=require('./s11e-pilot-view.cjs');
@@ -29,7 +33,7 @@ function createLab(now){
    else if(req.path===root)body={data:{type:'Group',id:groupId,attributes:{name:profile.group}}};
    else if(req.path===root+'/events?filter=not_canceled&per_page=25&offset=0')body={data:lab.mode==='empty'?[]:[{type:'Event',id:'event-'+subject,attributes:{name:profile.event,starts_at:new Date(now()+86400000).toISOString(),canceled:false,canceled_at:null},relationships:{group:rel('Group',groupId)}}],links:{next:null}};
    else return {status:403};
-   return {status:200,organizationId,subject:req.subject,observedAt:new Date(now()).toISOString(),body};
+   return {status:200,organizationId,subject:req.subject,observedAt:new Date(now()-(lab.mode==='stale'?61_000:0)).toISOString(),body};
   },resilienceOptions:{baseDelayMs:5}});
  return lab;
 }
@@ -46,8 +50,8 @@ async function act(lab,action){
   if(action==='shutdown'){stop(lab);return true;}
   if(action==='restart'){stop(lab);lab.pilot.administration.setPilotEnabled(true);lab.stopped=false;lab.mode='normal';return true;}
   if(lab.stopped)return false;
-  if(action==='logout'||action==='withdraw'){revoke(lab);return true;}
-  if(['outage','empty','normal'].includes(action)){lab.mode=action;return true;}
+  if(action==='logout'||action==='withdraw'||action==='revoke-access'){revoke(lab);return true;}
+  if(['outage','empty','stale','normal'].includes(action)){lab.mode=action;return true;}
   if(!['consent-alpha','consent-beta'].includes(action))return false;
   revoke(lab);lab.mode='normal';
   const subject=action.slice(8);
@@ -73,6 +77,24 @@ async function readForm(req){
 // Origin needed by the exact-origin CSRF check below. no-referrer makes it null.
 const headers={'Cache-Control':'no-store, private, max-age=0','Pragma':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; connect-src 'none'",'Permissions-Policy':'camera=(), microphone=(), geolocation=()'};
 function send(res,status,body='',extra={}){if(res.destroyed||res.writableEnded)return;res.writeHead(status,{...headers,'Content-Type':'text/html; charset=utf-8',...extra});res.end(body);}
+// A single guarded read path for the HTML rehearsal and machine-readable
+// boundary. No client-selected IDs, claims, or tokens enter the provider.
+async function readCurrentView(lab){
+ if(!lab?.session||lab.stopped||lab.busy)return empty('restricted');
+ const version=lab.version,session=lab.session;
+ const view=await lab.pilot.member.readMember({browserBinding:lab.binding,sessionToken:session.sessionToken});
+ if(version!==lab.version||session!==lab.session||lab.stopped||lab.busy)return empty('restricted');
+ return view;
+}
+function sendMemberView(res,view){
+ const ready=view.state==='ready';
+ // Explicit wire allowlist, even if the underlying server contract grows.
+ const body=ready?{state:'ready',source:view.source,checkedAt:view.checkedAt,
+  group:{name:view.group.name},nextGathering:view.nextGathering?{title:view.nextGathering.title,startsAt:view.nextGathering.startsAt}:null}:
+  empty(view.state==='unavailable'?'unavailable':'restricted');
+ return send(res,ready?200:body.state==='unavailable'?503:403,JSON.stringify(body),
+  {'Content-Type':'application/json; charset=utf-8','Cross-Origin-Resource-Policy':'same-origin'});
+}
 function createLocalPilot({now=Date.now,maxLabs=8}={}){
  if(typeof now!=='function'||!Number.isSafeInteger(maxLabs)||maxLabs<1||maxLabs>8)throw TypeError('Invalid local lab settings');
  const labs=new Map();
@@ -90,6 +112,26 @@ function createLocalPilot({now=Date.now,maxLabs=8}={}){
    const cookies=(req.headers.cookie||'').split(';').map(x=>x.trim()).filter(x=>x.startsWith('rally_lab='));
    const key=cookies.length===1?cookies[0].slice(10):null;
    let lab=opaque(key)?labs.get(key):null;
+   // Isolated member presentation is an empty shell until the existing
+   // session-scoped API responds. Do not allocate a lab from these routes.
+   if(req.method==='GET'&&req.url==='/member'){
+    return send(res,200,renderMember(),{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",'Cross-Origin-Resource-Policy':'same-origin'});
+   }
+   if(req.method==='GET'&&req.url==='/member-view.js'){
+    return send(res,200,memberScript,{'Content-Type':'text/javascript; charset=utf-8','Cross-Origin-Resource-Policy':'same-origin'});
+   }
+   if(req.url==='/api/v1/member/group'){
+    if(req.method!=='GET')return send(res,405,'Method not allowed.',{'Allow':'GET'});
+    if((req.headers.origin!==undefined&&req.headers.origin!==origin)||
+      req.headers.authorization!==undefined||req.headers['transfer-encoding']!==undefined||
+      (req.headers['content-length']!==undefined&&req.headers['content-length']!=='0'))
+     return sendMemberView(res,empty('restricted'));
+    // No session allocation for anonymous API calls. The existing loopback
+    // cookie indexes a server-owned session; no bearer token leaves the server.
+    if(!lab)return sendMemberView(res,empty('restricted'));
+    lab.last=t;
+    return sendMemberView(res,await readCurrentView(lab));
+   }
    if(req.method==='GET'&&req.url==='/'){
     let cookie={};
     if(!lab){
@@ -98,9 +140,7 @@ function createLocalPilot({now=Date.now,maxLabs=8}={}){
      cookie={'Set-Cookie':'rally_lab='+k+'; Path=/; HttpOnly; SameSite=Strict; Max-Age=1800'};
     }
     lab.last=t;
-    const v=lab.version;
-    let view=lab.session&&!lab.stopped&&!lab.busy?await lab.pilot.member.readMember({browserBinding:lab.binding,sessionToken:lab.session.sessionToken}):empty('restricted');
-    if(v!==lab.version||lab.stopped||lab.busy)view=empty('restricted');
+    const view=await readCurrentView(lab);
     return send(res,200,render({view,csrf:lab.csrf,subject:view.state==='ready'?profiles[lab.subject]?.name:null,mode:lab.mode,stopped:lab.stopped,signedIn:!!lab.session}),cookie);
    }
    if(req.method==='POST'&&req.url==='/action'){
