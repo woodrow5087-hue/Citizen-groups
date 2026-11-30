@@ -1,6 +1,14 @@
 # Rally One Foundation 2.0 — Gated Development Program
-Status: OWNER-ACCEPTED / FROZEN December 2 executive demonstration runtime0bebf2573cd8d1526be904781025b37f31eb3b29. All six consolidated physical Safari/VoiceOver journeys passed by owner confirmation. Development session concluded; historical promotion HOLD retained.
-Canonical: `076a3393eef013304e715c6bc283031af4040df1` (authorized PR155 merge; accepted2C tree unchanged).
+Status: Owner-authorized staging backend / mocked OAuth infrastructure sprint. Accepted application and recovery checkpoints preserved; no live data/production authorization.
+Canonical: `c43ad897b0eb7b1273661ea31c69fcc88c5687ae` (consolidated PR175, independently verified remote HEAD; production main32bed048 unchanged).
+
+## Staging backend and authentication infrastructure — November 30
+
+Owner reports dedicated `https://rally-one-staging.netlify.app`, private project/logs, canonical branch `rally-one/develop`, deployed commitc43ad897, automatic publishing, verified build and no project-level variables. Shared variable inheritance remains **unverified**. Remote canonical/merged PR175 and both exact-canonical workflows46338594204/46338594247 independently verify; private Netlify API returns401 without credentials, so project settings/environment inheritance are owner-reported, not independently attested. Private project visibility is not an authorization boundary for an HTTP API.
+
+One isolated branch `rally-one/staging-backend-auth` starts directly fromc43. Audit before implementation: [backend/auth audit and design](staging-backend-auth.md). Reuse E7A identity defense-in-depth and existing minimized member projection; E7B synchronous store is a rehearsal and cannot pretend to wrap asynchronous PostgreSQL. Implement concrete maintained OIDC-library adapter, real asynchronous SQL transactions with tenant/RLS/foreign-key boundaries, opaque server sessions, one-use state/nonce/PKCE/browser binding, exact callbacks/CSRF/cookies, explicit approved mappings and separately encrypted organization credentials. Mock HTTPS issuer and real local PostgreSQL validate this without live credentials/data or a second client state owner. Root application package/lock, frontend/publication, owners, permissions, games and all visual references remain untouched; backend dependencies/tests are private and separately locked.
+
+Stop at activation: no hosted DB/secret-store procurement, public backend enabling, canonical merge or change to the automatically publishing staging branch until storage/key custody and effective environment inheritance are reviewed and deployment explicitly authorized. Independent human security review and branch protection remain mandatory before live member data or production. Automated success is not that review. No live PCO credentials/member records, provider writes, production/default changes, protected-gate weakening, new visual work or historical investigation/issue153. Preserve all prior accepted sources, frozen0beb/PR163 and recovery refs. Later history below remains source-specific evidence.
 
 ## Post-freeze product development — November 28 MDT / November 29 UTC
 
