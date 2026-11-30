@@ -2,7 +2,7 @@
   "baseCanonical": "c43ad897b0eb7b1273661ea31c69fcc88c5687ae",
   "lane": "rally-one/staging-backend-auth",
   "validationBoundary": "Precommit local source; final exact-head workflow and immutable static preview evidence belong in PR/closeout. No backend deployment implied.",
-  "backendTests": 27,
+  "backendTests": 28,
   "browser": "genuine Chromium HTTPS cross-site OAuth/cookie/reload/logout PASS",
   "rootApplicationUnits": 1041,
   "backendDependencyAudit": {
@@ -22,7 +22,8 @@
     "identityLibrary": "openid-client 6.9.1, explicit RS256/JWKS application signature checks",
     "sessionAuthority": "asynchronous transactional PostgreSQL17, private schema/non-owner role/forced org RLS",
     "credentials": "external org/purpose key resolver; AES256GCM plus org/purpose/record and issuer/client binding",
-    "appOrStateOwnerChanges": false
+    "appOrStateOwnerChanges": false,
+    "grantAdministration": "Application SQL role reads approved mappings and may update consent only; identity, role, group, version, insert and delete denied independently by database privileges."
   },
   "deployment": {
     "stagingOrigin": "https://rally-one-staging.netlify.app",

@@ -102,6 +102,44 @@ run(
   },
 );
 run(
+  "application database role cannot administer approved identities or permissions",
+  async (f) => {
+    const b = await f.browser();
+    assert.equal((await b.login()).status, 303);
+    for (const sql of [
+      "UPDATE rally_auth.grants SET role='leader' WHERE org_id='org-a'",
+      "UPDATE rally_auth.grants SET subject='other-person' WHERE org_id='org-a'",
+      "UPDATE rally_auth.grants SET group_id='other-group' WHERE org_id='org-a'",
+      "UPDATE rally_auth.grants SET active=false WHERE org_id='org-a'",
+      "UPDATE rally_auth.grants SET version='forged-version' WHERE org_id='org-a'",
+      "INSERT INTO rally_auth.grants SELECT org_id,'forged-grant',issuer,'forged-subject',provider_org,person_id,group_id,version,role,scope,active,adult,consent FROM rally_auth.grants WHERE org_id='org-a'",
+      "DELETE FROM rally_auth.grants WHERE org_id='org-a'",
+    ]) {
+      await assert.rejects(
+        f.store.transaction("org-a", (c) => c.query(sql)),
+        {
+          code: "42501",
+        },
+      );
+    }
+    assert.equal((await (await b.request("session")).json()).role, "member");
+    const before = (
+      await f.admin.query(
+        "SELECT version FROM rally_auth.grants WHERE org_id='org-a'",
+      )
+    ).rows[0].version;
+    assert.equal((await b.post("withdraw")).status, 200);
+    const after = (
+      await f.admin.query(
+        "SELECT consent,version FROM rally_auth.grants WHERE org_id='org-a'",
+      )
+    ).rows[0];
+    assert.equal(after.consent, false);
+    assert.notEqual(after.version, before);
+    assert.equal((await b.request("session")).status, 401);
+  },
+);
+run(
   "state browser-binding, exact issuer callback, replay and concurrent consumption",
   async (f) => {
     const a = await f.browser(),

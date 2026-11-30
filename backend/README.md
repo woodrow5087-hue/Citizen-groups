@@ -5,7 +5,7 @@ Server-only authentication infrastructure, separate from the accepted fictional 
 ## What works in the synthetic validation
 
 - `openid-client` authorization code flow, S256 PKCE, state, nonce, exact issuer/client/callback, RS256 and **explicit application-level JWKS signature checks** (`enableNonRepudiationChecks`). TLS alone is not substituted for signature validation.
-- Private PostgreSQL schema, non-owner/non-superuser app role, forced organization RLS, composite foreign keys and serializable async transactions. Grants require explicit active adult consent mapping. Registry changes automatically advance the authorization version.
+- Private PostgreSQL schema, non-owner/non-superuser app role, forced organization RLS, composite foreign keys and serializable async transactions. Grants require explicit active adult consent mapping. Registry changes automatically advance the authorization version. The app role can only read approved mappings and update consent; it cannot insert/delete identities or change roles, groups, subjects, active status or versions.
 - One-use, short-lived encrypted pending transactions bound to the browser and organization; newer login/logout cancels prior pending/in-flight issuance. Session issuance is committed before a cookie is returned.
 - Organization-specific opaque `__Host-` Secure/HttpOnly/SameSite=Lax session and binding cookies; CSRF and exact origin for mutations. Cookies/fixtures never become permissions in the existing client app.
 - Digest-only sessions, bounded idle/absolute/credential lifetime, atomic rotation, logout/withdrawal and final authorization checks after protected reads. No refresh grants or live provider writes; expiration requires sign-in again.

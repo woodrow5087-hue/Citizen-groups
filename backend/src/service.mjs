@@ -515,7 +515,7 @@ export function createService({
           };
         }
         await c.query(
-          "UPDATE rally_auth.grants SET consent=false,version=version||'-revoked' WHERE org_id=$1 AND grant_id=$2",
+          "UPDATE rally_auth.grants SET consent=false WHERE org_id=$1 AND grant_id=$2",
           [o.id, r.grant_id],
         );
         await c.query(

@@ -39,7 +39,13 @@ DO $$ DECLARE t text; BEGIN
   EXECUTE format('ALTER TABLE rally_auth.%I ENABLE ROW LEVEL SECURITY',t);
   EXECUTE format('ALTER TABLE rally_auth.%I FORCE ROW LEVEL SECURITY',t);
   EXECUTE format('CREATE POLICY organization_boundary ON rally_auth.%I TO rally_backend USING (org_id = current_setting(''rally.organization_id'',true)) WITH CHECK (org_id = current_setting(''rally.organization_id'',true))',t);
-  EXECUTE format('GRANT SELECT,INSERT,UPDATE,DELETE ON rally_auth.%I TO rally_backend',t);
+  IF t='grants' THEN
+   -- Approved identities/roles are administered outside the application role.
+   -- The handler may only read them and withdraw existing consent.
+   EXECUTE format('GRANT SELECT,UPDATE(consent) ON rally_auth.%I TO rally_backend',t);
+  ELSE
+   EXECUTE format('GRANT SELECT,INSERT,UPDATE,DELETE ON rally_auth.%I TO rally_backend',t);
+  END IF;
  END LOOP;
 END $$;
 GRANT SELECT ON rally_auth.organizations TO rally_backend;
