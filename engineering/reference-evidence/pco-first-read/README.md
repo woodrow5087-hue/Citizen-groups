@@ -1,0 +1,5 @@
+# First Planning Center read preparation evidence
+
+No authenticated call or credentials. Owner fixture facts remain unverified; actual IDs/timezone/login/permissions are unset. `request-plan.json` is a credential-free non-executable seven-GET contract. `verification.json` records source/config preservation, document links and237 published hashes matching accepted60d4. Readinesscaa0c4f all normal CI passed; accepted mock/backend evidence stays exact-source labeled. No new simulations, runtime or UI fields were added.
+
+`public-discovery.log` preserves the unavailable existing Node checker observation. `public-discovery-observation.json` records independent public GET200 with identifying User-Agent and advertised OIDC metadata. This does not establish cause of the Node failure or authenticated interoperability. Official sources and exact owner actions are in `engineering/planning-center-first-read.md`. No response bodies from member endpoints, roster exports, secrets, paid resources, canonical changes or activation.

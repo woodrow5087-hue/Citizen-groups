@@ -1,0 +1,86 @@
+{
+  "status": "PREPARED_NOT_CONNECTED",
+  "networkEnabled": false,
+  "acceptedMockCandidate": "60d4c1814789847843f6b6bd441aa1533d160dda",
+  "origin": "https://api.planningcenteronline.com",
+  "groupsApiVersion": "2026-11-10",
+  "oauthScopes": [
+    "openid",
+    "groups"
+  ],
+  "providerWriteMethodsAllowed": [],
+  "credentialIntroductionApproved": false,
+  "paidProvisioningApproved": false,
+  "fixtures": {
+    "source": "owner-reported, unverified",
+    "personName": "Alex Morgan",
+    "groupName": "Wednesday Crew",
+    "eventName": "Wednesday Crew Gathering",
+    "localDate": "2026-12-02",
+    "localStartsAt": "18:30",
+    "localEndsAt": "20:00",
+    "reportedRsvpResponse": "not_sent",
+    "organizationId": null,
+    "personId": null,
+    "groupId": null,
+    "membershipId": null,
+    "eventId": null,
+    "organizationTimeZone": null
+  },
+  "headers": {
+    "Accept": "application/json",
+    "X-PCO-API-Version": "2026-11-10",
+    "User-Agent": "RallyOneStaging (https://rally-one-staging.netlify.app)"
+  },
+  "steps": [
+    {
+      "method": "GET",
+      "path": "/groups/v2",
+      "purpose": "verify provider organization and timezone"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/v2/me",
+      "purpose": "verify actual Groups person for approved OAuth actor"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/v2/groups/{G}/my_membership",
+      "purpose": "verify membership person/group/role and obtain M"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/v2/groups/{G}",
+      "purpose": "verify exact active group"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/v2/events/{E}",
+      "purpose": "verify group, event times/cancellation/RSVP flag"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/v2/events/{E}/rsvps?per_page=25&offset=0",
+      "purpose": "minimize to Alex record; bounded pagination if needed"
+    },
+    {
+      "method": "GET",
+      "path": "/groups/v2/groups/{G}/my_membership",
+      "purpose": "revalidate membership before final grant/session recheck"
+    }
+  ],
+  "bounds": {
+    "maxRsvpPages": 5,
+    "perPage": 25,
+    "operationDeadlineMs": 5000,
+    "followRedirects": false,
+    "followArbitraryProviderLinks": false,
+    "refreshGrantEnabled": false,
+    "requireCompleteRsvpCollection": true
+  },
+  "transportPort": "existing backend readMember, after separate bounded implementation/credential approval",
+  "browserContractChanged": false,
+  "unmappedIdentityPolicy": "deny; approved operator bootstrap only",
+  "unsupportedRsvpPolicy": "explicit unavailable/forbidden/not-found state; no inference/admin fallback",
+  "execution": "No executable transport or credentials included"
+}
