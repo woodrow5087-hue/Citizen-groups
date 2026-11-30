@@ -38,6 +38,7 @@ try{
     assert.equal(await page.locator('[data-group-action=group-rsvp][data-value=going]').getAttribute('aria-pressed'),'true');
     if(role==='leader'){
      assert.equal(await page.locator('.leader-review-row').count(),2);
+     const labels=await new AxeBuilder({page}).withRules(['label-content-name-mismatch']).analyze();assert.deepEqual(labels.violations.map(v=>v.id),[]);
      await page.locator('[data-group-action=group-care-prayed]').click();
      await page.locator('.group-care-detail summary').click();await page.locator('[data-rel-care-options]').click();
      assert.equal(await page.locator('.relational-dialog').getAttribute('data-panel'),'prayer');

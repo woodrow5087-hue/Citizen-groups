@@ -8,3 +8,6 @@ Physical acceptance pending. Historical protected failures and governance/securi
 
 
 Initial exactd7a74c8 Foundation46526229339/fullQA46526229299 failed at the unchanged publication assertion: the new disclosure copy removed the exact source marker used by build.cjs to inject the dated fictional-demo notice. Precommit unit validation archived canonical's old entry HTML, so it did not exercise that committed copy. Correction restores the source marker alongside the added simulation clarification; tests/build/thresholds unchanged. Corrected-source normal CI is mandatory; initial failures remain evidence, not historical rendering investigation. Runtime changes since d7 are only that entry-copy restoration.
+
+
+Correctedf7846ea Foundation46526460629 passed publication/72-scene and early browser journeys, then existing E2B/E3A full axe found a new label-content-name-mismatch on named leader reviews: visible Mark reviewed was split by the person's name in the aria-label. Correction keeps visible phrase contiguous at start of accessible name (Mark reviewed · person). Added explicit rule coverage; no axe rule, test assertion, threshold or reference weakened. FullQA46526460458 remains source-labeled atf784. Immutablef784 preview/file proof and smoke are superseded by the corrected candidate and retained as prior evidence.

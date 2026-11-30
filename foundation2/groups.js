@@ -88,7 +88,7 @@ function render(vm,{feedback='',blocked=false,groupPreview=''}={}){
  }
  const leaders=vm.leader&&vm.leaderIds.length?'<section class="group-leader" aria-labelledby="leader-title">'+
   '<span class="group-overline">HUMAN-LED CARE</span><h2 id="leader-title">Leader follow-ups</h2><p>Review a person, then choose whether to connect. No automatic outreach.</p>'+
-  vm.leaderIds.map(id=>{const person=RelationalDomain.contacts.find(p=>p.id===id);return person?'<div class="leader-review-row"><img src="../assets/rally-one/'+esc(person.photo)+'.webp" alt="" width="44" height="44"><div><strong>'+esc(person.name)+'</strong><small>Sample follow-up · not an attendance record</small></div><button type="button" data-group-action="group-leader" data-value="'+esc(id)+'" aria-label="Mark '+esc(person.name)+' reviewed">Mark reviewed '+Widgets.icon('check')+'</button></div>':'';}).join('')+'</section>':'';
+  vm.leaderIds.map(id=>{const person=RelationalDomain.contacts.find(p=>p.id===id);return person?'<div class="leader-review-row"><img src="../assets/rally-one/'+esc(person.photo)+'.webp" alt="" width="44" height="44"><div><strong>'+esc(person.name)+'</strong><small>Sample follow-up · not an attendance record</small></div><button type="button" data-group-action="group-leader" data-value="'+esc(id)+'" aria-label="Mark reviewed · '+esc(person.name)+'">Mark reviewed '+Widgets.icon('check')+'</button></div>':'';}).join('')+'</section>':'';
  return heading+gather+contacts(blocked)+'<div class="group-community-grid">'+conversation+care+'</div>'+leaders+'</section>';
 }
 return Object.freeze({project,commandFor,render});

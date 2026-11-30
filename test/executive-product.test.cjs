@@ -25,7 +25,7 @@ test('leader rows retain exact review command IDs, deny nonleader projection and
  const state={...App.initialize(()=>null,true),role:'leader'};
  const vm=Groups.project(snapshot(state).snapshot,conversation),before=JSON.stringify(vm),page=doc(Groups.render(vm));
  assert.equal(page.querySelectorAll('.leader-review-row').length,2);
- for(const id of vm.leaderIds){const button=page.querySelector('[data-group-action=group-leader][data-value='+id+']');assert.match(button.textContent,/Mark reviewed/);assert.deepEqual(Groups.commandFor('group-leader',id),{type:'leader-review',person:id});}
+ for(const id of vm.leaderIds){const button=page.querySelector('[data-group-action=group-leader][data-value='+id+']');assert.match(button.textContent,/Mark reviewed/);assert.ok(button.getAttribute('aria-label').startsWith('Mark reviewed · '));assert.deepEqual(Groups.commandFor('group-leader',id),{type:'leader-review',person:id});}
  assert.equal(JSON.stringify(vm),before);
  const changed=Session.transition({state,ui,conversation,now,owner:'leader',command:{type:'leader-review',person:'marcus'}});
  assert.equal(changed.ok,true);
