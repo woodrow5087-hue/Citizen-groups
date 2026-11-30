@@ -12,7 +12,7 @@
   "credentialIntroductionApproved": false,
   "paidProvisioningApproved": false,
   "fixtures": {
-    "source": "owner-reported, unverified",
+    "source": "owner-verified Church Center login and development records; API identity/permission unverified",
     "personName": "Alex Morgan",
     "groupName": "Wednesday Crew",
     "eventName": "Wednesday Crew Gathering",
@@ -20,12 +20,13 @@
     "localStartsAt": "18:30",
     "localEndsAt": "20:00",
     "reportedRsvpResponse": "not_sent",
-    "organizationId": null,
+    "organizationId": "550330",
     "personId": null,
-    "groupId": null,
+    "groupId": "3297653",
     "membershipId": null,
-    "eventId": null,
-    "organizationTimeZone": null
+    "eventId": "58587646",
+    "organizationTimeZone": "America/Denver",
+    "profileIdentifier": "AC206307507"
   },
   "headers": {
     "Accept": "application/json",
@@ -70,17 +71,20 @@
     }
   ],
   "bounds": {
-    "maxRsvpPages": 5,
+    "maxRsvpPages": 1,
     "perPage": 25,
     "operationDeadlineMs": 5000,
     "followRedirects": false,
     "followArbitraryProviderLinks": false,
     "refreshGrantEnabled": false,
-    "requireCompleteRsvpCollection": true
+    "requireCompleteRsvpCollection": true,
+    "maxRosterRecords": 1
   },
   "transportPort": "existing backend readMember, after separate bounded implementation/credential approval",
   "browserContractChanged": false,
   "unmappedIdentityPolicy": "deny; approved operator bootstrap only",
   "unsupportedRsvpPolicy": "explicit unavailable/forbidden/not-found state; no inference/admin fallback",
-  "execution": "No executable transport or credentials included"
+  "execution": "No executable transport or credentials included",
+  "operatorImplementation": "backend/operator/preflight.mjs",
+  "exactCallback": "https://127.0.0.1:8743/oauth/callback"
 }

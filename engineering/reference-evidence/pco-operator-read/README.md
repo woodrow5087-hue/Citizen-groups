@@ -1,0 +1,7 @@
+# Operator retrieval implementation evidence
+
+Owner-authorized private implementation uses the existing OIDC adapter; accepted60d4 and all later readiness evidence remain source-labeled. Known fixture org/group/event/timezone and owner-completed Church Center checks are recorded in the tracker. No actual provider identity/token/RSVP record was read.
+
+45 complete backend tests and existing HTTPS browser journey pass locally. After adding explicit OAuth account selection,17 focused operator cases pass again; final ordinary CI runs at committed source. Signed fake provider responses are injected; local callback uses actual TLS with an ephemeral test certificate/CA, never live credentials or globally disabled verification. Synthetic Person ID71234001 is deliberately unrelated to AC206307507 and is not a claimed real canonical ID. Final publication boundary check and237 source hashes match accepted60d4. No protected references/thresholds changed.
+
+`backend/operator/README.md` contains only remaining owner actions and exact configuration/callback/custody guidance. Disabled template introduces no credentials. Raw local test logs are retained in the private closeout; normal CI artifacts preserve complete test results. Actual OAuth registration, secret custody approval, a trusted operator-local HTTPS certificate and explicit credential-bearing test approval remain open. No paid service, public route, app session, resource write, notification, merge or production action.
