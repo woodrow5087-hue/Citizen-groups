@@ -1,0 +1,15 @@
+{
+  "acceptedMockCandidate": "60d4c1814789847843f6b6bd441aa1533d160dda",
+  "preparationBase": "caa0c4f012c4fffb12565772b290d13490564564",
+  "runtimeConfigurationMockModeUnchanged": true,
+  "requestPlanSchemaChecks": "7 GET steps, fixed origin/version, unknown IDs null, no credentials or network enabled",
+  "localDocumentLinks": "PASS",
+  "publishedFiles": 237,
+  "allPublishedHashesMatchAccepted60d4": true,
+  "authenticatedRequestsMade": false,
+  "publicDiscovery": "Node opt-in checker unavailable; independent identifying-User-Agent public metadata GET200; cause not inferred",
+  "providerCapabilities": "official public2026-11-10 resource docs, not authenticated permission proof",
+  "ownerFixtureFacts": "not independently read",
+  "credentialsProvisioningMergeActivation": false,
+  "verifiedAtUTC": "2026-11-30T16:34:57.118327+00:00"
+}

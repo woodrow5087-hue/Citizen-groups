@@ -1,0 +1,19 @@
+{
+  "name": "rally-one-staging-backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs"
+  },
+  "dependencies": {
+    "openid-client": "6.9.1",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "jose": "6.2.18",
+    "undici": "7.30.2"
+  }
+}

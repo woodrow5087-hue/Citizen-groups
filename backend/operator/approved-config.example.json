@@ -1,0 +1,12 @@
+{
+  "credentialUseApproved": false,
+  "authenticatedReadApproved": false,
+  "authorizationReference": "REPLACE_WITH_SEPARATE_OWNER_APPROVAL",
+  "organizationId": "550330",
+  "callback": "https://127.0.0.1:8743/oauth/callback",
+  "clientId": "SET_AFTER_APPROVAL",
+  "personId": null,
+  "clientSecretFile": "/absolute/private/operator/pco-client-secret.txt",
+  "tlsCertificateFile": "/absolute/private/operator/127.0.0.1.pem",
+  "tlsPrivateKeyFile": "/absolute/private/operator/127.0.0.1-key.pem"
+}

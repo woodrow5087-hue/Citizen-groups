@@ -1,0 +1,5 @@
+# Readiness evidence — November 30
+
+Owner accepts PR176 exact60d4 as mock-validated only. Documentation-only preparation continues the same lane. `access-observations.json` records fresh unauthenticated401, not an account environment audit. `publication-equivalence.json` independently verifies237 byte-identical published files against accepted60d4. `precommit-verification.json` records runtime/configuration preservation and official research links. No new runtime/physical testing was needed; accepted exact-source CI remains separately attributed in the tracker.
+
+Readiness recommendation and staged runbook are `engineering/staging-infrastructure-readiness.md` and `engineering/staging-synthetic-activation-runbook.md`. All provider prices/capabilities are dated official-source research; no hosted or credential-bearing rehearsal was performed. Environment inheritance, trusted deploy identity and runtime key bootstrap remain owner-access gates. Normal handoff-head CI may run automatically; do not suppress or relabel it as the accepted runtime. Earlier failure evidence/references/thresholds remain untouched.

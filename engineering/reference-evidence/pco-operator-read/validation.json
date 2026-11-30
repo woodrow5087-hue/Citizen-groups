@@ -1,0 +1,18 @@
+{
+  "validationSource": "precommit operator implementation; final CI labels in PR176",
+  "acceptedMockCandidate": "60d4c1814789847843f6b6bd441aa1533d160dda",
+  "base": "078f6f8e6710b98dc2551e4ee00a68f66b7ef262",
+  "completeBackendSuite": 45,
+  "operatorFocusedTestsAfterAccountSelectorChange": 17,
+  "browser": "existing genuine HTTPS Chromium callback/cookie/reload/logout PASS",
+  "additionalOperatorValidation": "signed OIDC/JWKS through real local TLS callback, browser binding, replay denial and query-free completion; in-memory provider mock only",
+  "publishedFilesUnchanged": 237,
+  "resourceMethods": "GET only; OIDC token exchange POST only in future approved run",
+  "actualCredentialIntroduction": false,
+  "authenticatedProviderRequests": false,
+  "canonicalPersonId": "unverified until approved Groups me read; no derivation fromAC profile",
+  "callback": "https://127.0.0.1:8743/oauth/callback",
+  "callbackProviderRegistrationAcceptance": "owner confirmation required",
+  "hostedBackendActivated": false,
+  "dependenciesConfigurationFrontendChanged": false
+}
