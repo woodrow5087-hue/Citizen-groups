@@ -348,6 +348,11 @@ test("activation rejects unverified inheritance, production, live data or wrong 
   const good = {
     origin: "https://rally-one-staging.netlify.app",
     context: "branch-deploy",
+    businessEnvironment: "staging",
+    siteId: "11111111-1111-4111-8111-111111111111",
+    approvedStagingSiteId: "11111111-1111-4111-8111-111111111111",
+    branch: "rally-one/develop",
+    actualCommit: "a".repeat(40),
     syntheticOnly: true,
     sharedInheritanceVerified: true,
     durableStoreApproved: true,
@@ -356,12 +361,16 @@ test("activation rejects unverified inheritance, production, live data or wrong 
     approvedCommit: "a".repeat(40),
   };
   assert.ok(assertStagingActivation(good));
+  assert.ok(assertStagingActivation({ ...good, context: "production" }));
   for (const patch of [
     { sharedInheritanceVerified: false },
     { production: true },
     { liveData: true },
     { origin: "https://production.invalid" },
-    { context: "production" },
+    { context: "deploy-preview" },
+    { actualCommit: "b".repeat(40) },
+    { siteId: "22222222-2222-4222-8222-222222222222" },
+    { branch: "main" },
   ])
     assert.throws(() => assertStagingActivation({ ...good, ...patch }));
 });
@@ -569,3 +578,74 @@ run(
     }
   },
 );
+test("Netlify seam rechecks trusted site/branch/commit and actual request origin per request", async () => {
+  const { createNetlifyHandler } = await import("../src/deployment.mjs");
+  let calls = 0;
+  const id = "11111111-1111-4111-8111-111111111111",
+    commit = "a".repeat(40),
+    manifest = {
+      origin: "https://rally-one-staging.netlify.app",
+      businessEnvironment: "staging",
+      siteId: id,
+      approvedStagingSiteId: id,
+      context: "production",
+      branch: "rally-one/develop",
+      actualCommit: commit,
+      approvedCommit: commit,
+      syntheticOnly: true,
+      sharedInheritanceVerified: true,
+      durableStoreApproved: true,
+      keyCustodyApproved: true,
+      deploymentAuthorization: "reviewed-synthetic-deployment",
+    };
+  const handler = createNetlifyHandler({
+    app: {
+      handle: () => {
+        calls++;
+        return new Response("synthetic");
+      },
+    },
+    manifest,
+    clientKeyForContext: () => token(),
+    deploymentForContext: (c) => c,
+  });
+  const good = {
+    siteId: id,
+    branch: "rally-one/develop",
+    context: "production",
+    commit,
+  };
+  assert.equal(
+    (
+      await handler(
+        new Request(manifest.origin + "/api/organizations/a/session"),
+        good,
+      )
+    ).status,
+    200,
+  );
+  for (const patch of [
+    { siteId: "other" },
+    { branch: "main" },
+    { commit: "b".repeat(40) },
+  ])
+    assert.equal(
+      (
+        await handler(
+          new Request(manifest.origin + "/api/organizations/a/session"),
+          { ...good, ...patch },
+        )
+      ).status,
+      503,
+    );
+  assert.equal(
+    (
+      await handler(
+        new Request("https://production.invalid/api/organizations/a/session"),
+        good,
+      )
+    ).status,
+    503,
+  );
+  assert.equal(calls, 1);
+});

@@ -2,7 +2,7 @@
   "baseCanonical": "c43ad897b0eb7b1273661ea31c69fcc88c5687ae",
   "lane": "rally-one/staging-backend-auth",
   "validationBoundary": "Precommit local source; final exact-head workflow and immutable static preview evidence belong in PR/closeout. No backend deployment implied.",
-  "backendTests": 26,
+  "backendTests": 27,
   "browser": "genuine Chromium HTTPS cross-site OAuth/cookie/reload/logout PASS",
   "rootApplicationUnits": 1041,
   "backendDependencyAudit": {
