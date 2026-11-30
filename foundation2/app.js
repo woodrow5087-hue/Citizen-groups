@@ -115,6 +115,7 @@ function draw(focus=false){
  document.querySelector('.shell').classList.add('signature-app');
  document.querySelector('.shell').classList.toggle('signature-destinations',route!=='today');
  document.querySelector('.shell').classList.toggle('signature-community',route==='groups'||route==='team');
+ document.querySelector('.shell').classList.toggle('signature-reading',route==='read'&&!standaloneKind()&&!inClassic());
  document.body.classList.toggle('signature-mode',route==='today');
  document.body.classList.toggle('signature-destination-mode',route!=='today');
  const now=new Date(),chat=conversation(),session=FoundationMemberSession.derive({owner:localScenario(select.value),state,ui,conversation:chat,now}),snapshot=session.snapshot;
