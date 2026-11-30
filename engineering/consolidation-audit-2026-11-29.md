@@ -37,3 +37,6 @@ Added independent diagnostic workflow using exact approved and candidate builds,
 - Verify current candidate full CI, strict comparisons, artifact and preview provenance. If runtime correction necessary, scope it to proven cause and repeat relevant physical checks. No runtime correction performed today.
 - Present a single cumulative review candidate and explicit canonical promotion request with rollback and branch protections. No mass merge of stacked PRs, no history rewrite, no default or main deployment.
 - After promotion verify canonical exact tree, all CI and served build; only then resume actual staging infrastructure and approved artificial accounts. No real data or costs authorized.
+
+## Follow-up: diagnostic artifact review
+See `engineering/connect-svg-diagnostic-findings.md` for verified artifact digest, exact same-build mismatch localization, and non-runtime direct SVG path experiment. Initial normal CI and diagnostic passed at 4262964; diagnostic established within-source nondeterminism. Do not infer resolution. New experiment preserves baseline and altered images separately; original 86-pair regression and source guard remain untouched.

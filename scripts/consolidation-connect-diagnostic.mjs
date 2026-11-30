@@ -10,9 +10,10 @@ import {PNG} from 'pngjs';
 import visual from '../test/helpers/ux03-visual.cjs';
 const [approved,candidate]=process.argv.slice(2);
 assert.ok(approved&&candidate,'Usage: node scripts/consolidation-connect-diagnostic.mjs <approved-dist> <candidate-dist>');
-const out=resolve('test-results/consolidation-connect-diagnostic');
+const experiment=process.env.CONNECT_ICON_EXPERIMENT==='1';
+const out=resolve('test-results/consolidation-connect-diagnostic'+(experiment?'/inline-icon-experiment':''));
 await mkdir(out,{recursive:true});
-const report={purpose:'diagnostic only; strict Connect gate remains mandatory',reference:visual.reference.source,candidateCommit:process.env.CANDIDATE_COMMIT||null,protectedFiles:[],captures:[],pairs:[],errors:[]};
+const report={purpose:'diagnostic only; strict Connect gate remains mandatory',reference:visual.reference.source,candidateCommit:process.env.CANDIDATE_COMMIT||null,protectedFiles:[],captures:[],pairs:[],experiments:[],errors:[]};
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf','.png':'image/png','.jpg':'image/jpeg'};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function serve(directory){
@@ -56,6 +57,34 @@ async function capture(kind,round,pose,url){
   });
   report.captures.push({key,pose,kind,round,engine:await browser.version(),sha256:hash(bytes),dom,errors,failedRequests});
   assert.deepEqual(errors,[]);
+  if(experiment){
+   // Intervention only AFTER the unmodified capture. Never used by strict
+   // ux03-visual-regression and never shipped to the application.
+   const change=await target.locator('body').evaluate(()=>{
+    return [...document.querySelectorAll('#search-toggle svg,#compose-toggle svg,.bottom-nav svg')].map(svg=>{
+     const use=svg.querySelector('use'),href=use?.getAttribute('href'),symbol=href?.startsWith('#')?document.getElementById(href.slice(1)):null;
+     if(!symbol||symbol.localName!=='symbol'||!symbol.hasAttribute('viewBox')||svg.children.length!==1||
+        ![...symbol.children].every(n=>['circle','path','rect','line','polyline','polygon','ellipse'].includes(n.localName)))
+      throw Error('Unexpected SVG experiment fixture: '+href);
+     const before=svg.getBoundingClientRect().toJSON(),original=svg.outerHTML;
+     const style=getComputedStyle(svg);
+     const expected={color:style.color,stroke:style.stroke,strokeWidth:style.strokeWidth,fill:style.fill,strokeLinecap:style.strokeLinecap,strokeLinejoin:style.strokeLinejoin};
+     svg.setAttribute('viewBox',symbol.getAttribute('viewBox'));
+     const aspect=symbol.getAttribute('preserveAspectRatio');
+     if(aspect)svg.setAttribute('preserveAspectRatio',aspect);
+     use.replaceWith(...[...symbol.children].map(n=>n.cloneNode(true)));
+     const after=svg.getBoundingClientRect().toJSON();
+     return {href,before,after,expected,original,intervention:svg.outerHTML};
+    });
+   });
+   assert.ok(change.length>=2);
+   for(const x of change)assert.deepEqual(x.after,x.before,'Icon layout moved '+x.href);
+   await visual.settlePaint(page);
+   const direct=await visual.captureStable(page),inlineKey=key+'-inline';
+   images.set(inlineKey,direct);await writeFile(resolve(out,inlineKey+'.png'),direct);
+   report.experiments.push({key,inlineKey,change,inlineSHA256:hash(direct),baselineSHA256:hash(bytes),baselineVsInline:compare(key,inlineKey)});
+   assert.deepEqual(errors,[]);
+  }
   await context.close();
  }finally{await browser.close();}
 }
@@ -82,7 +111,24 @@ try{
   for(const [kind,round,url] of [['reference',1,a.url],['candidate',1,b.url],['candidate',2,b.url],['reference',2,a.url]])await capture(kind,round,pose,url);
   const keys=['reference-1','candidate-1','candidate-2','reference-2'].map(x=>pose.key+'-'+x);
   for(const [i,j] of [[0,3],[1,2],[0,1],[3,2],[0,2],[3,1]])report.pairs.push(compare(keys[i],keys[j]));
+  if(experiment){
+   // Archived correct-paint evidence from artifact 15336702744.
+   // Not a replacement reference or an acceptance criterion.
+   const knownGood={
+    'standalone-375-667':'60b62202fe96451bad610917e87020c9ee716bc0ae7d5846c63ff6495cac9600',
+    'standalone-390-500':'a95458f21f260ea16da740311630290d8cd83ec21e0a1d300f9a9b2a4059f163',
+    'standalone-390-844':'3c4eecf35d6772c89058a03b92a0939550ebaa65010f205dfa163e2eafdd0595',
+    'embedded-320-568':'f3c37b8c211a23c4d8a2c03e2a25ce45d01ade7123fffa79de4c2170f8c67c28'
+   }[pose.key];
+   for(const e of report.experiments.filter(e=>e.key.startsWith(pose.key+'-'))){
+    e.matchesArchivedGood=e.inlineSHA256===knownGood;
+    e.baselineMatchesArchivedGood=e.baselineSHA256===knownGood;
+    const known=keys.find(k=>hash(images.get(k))===knownGood);
+    e.inlineVsKnownGood=known?compare(known,e.inlineKey):null;
+   }
+   for(const [i,j] of [[0,3],[1,2],[0,1],[3,2],[0,2],[3,1]])report.pairs.push(compare(keys[i]+'-inline',keys[j]+'-inline'));
+  }
  }
- console.log(JSON.stringify({captures:report.captures.length,protectedFiles:report.protectedFiles.length,pairs:report.pairs}));
+ console.log(JSON.stringify({captures:report.captures.length,protectedFiles:report.protectedFiles.length,pairs:report.pairs,experiments:report.experiments.map(e=>({key:e.key,baselineMatchesArchivedGood:e.baselineMatchesArchivedGood,matchesArchivedGood:e.matchesArchivedGood,baselineVsInline:e.baselineVsInline,inlineVsKnownGood:e.inlineVsKnownGood}))}));
 }catch(error){report.errors.push(String(error.stack||error));throw error;}
 finally{await writeFile(resolve(out,'results.json'),JSON.stringify(report,null,2));for(const server of servers)await new Promise(r=>server.close(r));}
