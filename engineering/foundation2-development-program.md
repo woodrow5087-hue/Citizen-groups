@@ -1,6 +1,14 @@
 # Rally One Foundation 2.0 — Gated Development Program
-Status: Staging backend / mocked OAuth implementation complete; final candidate review and synthetic activation HOLD. Accepted application/recovery checkpoints preserved; no live data/production authorization.
+Status: PR176 exact60d4 accepted as mock-validated candidate; coordinated infrastructure readiness documented. Procurement, credentials, merge and activation HOLD; no live data/production authorization.
 Canonical: `c43ad897b0eb7b1273661ea31c69fcc88c5687ae` (consolidated PR175, independently verified remote HEAD; production main32bed048 unchanged).
+
+## Staging Infrastructure Readiness — owner authorization November30
+
+Owner formally accepts draft PR176 exact `60d4c1814789847843f6b6bd441aa1533d160dda` as **mock-validated backend candidate only**, not permission to merge or activate. Preserve runtime5697 and documentation-equivalence ancestry. Accepted exact-head CI: backend46359426349 (28 genuine PostgreSQL/mock-OIDC tests, HTTPS browser, zero backend audit findings), Foundation46359426406 (72 clean scenes), fullQA46359426508 (1041 units,64 protected/86 Connect pairs with zero raw pixel differences), all normal attempt1. No historical failure evidence or promotion requirement is cleared.
+
+Continue the same `rally-one/staging-backend-auth` lane for non-destructive research, deployment review and runbook only. [Consolidated recommendation](staging-infrastructure-readiness.md) recommends dedicated Neon PostgreSQL staging plus separately governed AWS key custody, subject to owner provider/region/budget/bootstrap approval. [Synthetic activation runbook](staging-synthetic-activation-runbook.md) separates procurement, credentials/adapter work, exact merge, activation and live-release gates. No runtime code, frontend, configuration, dependencies, references or thresholds changed in this readiness handoff.
+
+Fresh unauthenticated staging site/API requests return401; actual shared-variable scopes/inheritance, site UUID, runtime identity and region still require a Team Owner's metadata-only receipt. Documented scope precedence is resolved, actual account configuration is not. Review identifies pending real deployment adapter/secret bootstrap, hosted pooled-transaction compatibility, migration ledger, independently committed distributed admission and bounded cleanup. These are future activation prerequisites, not capabilities inferred from mock acceptance. Exact owner actions are listed in the recommendation. No purchase, credentials, hosted resource, migration, canonical merge, backend activation or production action authorized/performed. Independent human security review and effective branch protection remain mandatory before live data/production. Canonicalc43, production/main, frozen0beb and recovery refs remain preserved. Historical sections below remain source-specific evidence.
 
 ## Staging backend and authentication infrastructure — November 30
 

@@ -1,0 +1,27 @@
+{
+  "acceptedCandidate": "60d4c1814789847843f6b6bd441aa1533d160dda",
+  "runtimeAndConfigurationUnchanged": true,
+  "localDocumentLinksResolve": true,
+  "officialResearchURLs": [
+    "https://aws.amazon.com/kms/pricing/",
+    "https://aws.amazon.com/rds/postgresql/pricing/",
+    "https://aws.amazon.com/secrets-manager/pricing/",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html",
+    "https://docs.crunchybridge.com/concepts/backups",
+    "https://docs.crunchybridge.com/concepts/plans-pricing",
+    "https://docs.netlify.com/build/environment-variables/get-started/",
+    "https://docs.netlify.com/build/environment-variables/overview/",
+    "https://docs.netlify.com/build/functions/api/",
+    "https://docs.netlify.com/build/functions/configuration/",
+    "https://docs.netlify.com/build/functions/environment-variables/",
+    "https://neon.com/docs/connect/connection-pooling",
+    "https://neon.com/pricing"
+  ],
+  "runtimeTestsReused": "28 backend/HTTPS browser,1041 application units, Foundation and Preview QA at accepted60d4; no redundant manual runtime reruns",
+  "effectiveNetlifyEnvironment": "owner-only, unverified",
+  "provisioning": false,
+  "credentialsIntroduced": false,
+  "merge": false,
+  "activation": false
+}
