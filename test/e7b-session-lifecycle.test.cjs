@@ -109,3 +109,15 @@ test('E7B session architecture is not wired into synthetic lab or public build',
  for(const file of ['../scripts/build.cjs','../foundation2/index.html','../pilot/s11e-local-review.cjs','../pilot/s11a-synthetic-auth.cjs'])
   assert.doesNotMatch(fs.readFileSync(require.resolve(file),'utf8'),/e7b-session-lifecycle/);
 });
+
+test('E7C session contract accepts exact Planning Center issuer without normalizing identity',async()=>{
+ const pco='https://api.planningcenteronline.com',org='123456';
+ const i={...identity,issuer:pco,organizationId:org};
+ const h=setup({issuer:pco,organizationId:org,lookupApprovedMapping:()=>({...approved,...i})});
+ const input=h.input();input.eligibility.identity=i;
+ const result=await h.api.issueAfterVerifiedLogin(input);assert.equal(result.state,'issued');
+ const inspected=await h.api.inspect(result.sessionToken);assert.equal(inspected.identity.issuer,pco);
+ assert.deepEqual(await h.api.revokeIdentity({...i,issuer:pco+'/'}),{state:'restricted'});
+ assert.equal((await h.api.inspect(result.sessionToken)).state,'authorized');
+ assert.throws(()=>setup({issuer:pco+'/'}),/Invalid session lifecycle/);
+});

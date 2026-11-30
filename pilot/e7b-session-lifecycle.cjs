@@ -4,6 +4,7 @@
 // rollback on failure. No production adapter, cookies, HTTP or login routes.
 // Trusted caller alone supplies the result of E7A + consumed login ID.
 const {randomBytes,createHash}=require('node:crypto');
+const {validIssuer}=require('./e7c-provider-profile.cjs');
 const freeze=Object.freeze;
 const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const exact=(v,keys)=>obj(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
@@ -19,8 +20,7 @@ const grantShape=g=>exact(g,['personId','groupId','version','scopes'])&&id(g.per
 const copyGrant=g=>freeze({personId:g.personId,groupId:g.groupId,version:g.version,scopes:freeze(['groups:read'])});
 const copyIdentity=i=>freeze({issuer:i.issuer,subject:i.subject,organizationId:i.organizationId});
 function createSessionLifecycle({store,issuer,organizationId,lookupApprovedMapping,now=Date.now,idleMs=1800000,absoluteMs=28800000}={}){
- let url;try{url=new URL(issuer);}catch{throw TypeError('Invalid session issuer');}
- if(url.protocol!=='https:'||url.href!==issuer||url.username||url.password||url.search||url.hash||!id(organizationId)||
+ if(!validIssuer(issuer)||!id(organizationId)||
  !store||typeof store.transact!=='function'||typeof lookupApprovedMapping!=='function'||typeof now!=='function'||
  !Number.isSafeInteger(idleMs)||idleMs<1||!Number.isSafeInteger(absoluteMs)||absoluteMs<idleMs||absoluteMs>28800000)
  throw TypeError('Invalid session lifecycle configuration');

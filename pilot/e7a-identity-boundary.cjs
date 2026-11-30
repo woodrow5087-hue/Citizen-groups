@@ -6,6 +6,7 @@
 // This boundary accepts only the trusted library's validated ID-token claims,
 // never browser JSON, decoded unverified JWTs, access tokens or userinfo.
 const {timingSafeEqual}=require('node:crypto');
+const {validIssuer,organizationMatches}=require('./e7c-provider-profile.cjs');
 const freeze=Object.freeze;
 const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const exact=(v,keys)=>obj(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
@@ -17,7 +18,7 @@ const https=v=>{try{const u=new URL(v);return typeof v==='string'&&u.protocol===
 const deny=()=>freeze({state:'restricted'});
 const unavailable=()=>freeze({state:'unavailable'});
 function createIdentityBoundary({issuer,clientId,redirectUri,organizationId,verifyCodeWithOidcLibrary,lookupApprovedMapping,now=Date.now,deadlineMs=5000,maxConcurrent=2}={}){
- if(!https(issuer)||!https(redirectUri)||!text(clientId)||!internalId(organizationId)||
+ if(!validIssuer(issuer)||!https(redirectUri)||!text(clientId)||!internalId(organizationId)||
   typeof verifyCodeWithOidcLibrary!=='function'||typeof lookupApprovedMapping!=='function'||typeof now!=='function'||
   !Number.isSafeInteger(deadlineMs)||deadlineMs<1||deadlineMs>10000||!Number.isSafeInteger(maxConcurrent)||maxConcurrent<1||maxConcurrent>8)
   throw TypeError('Invalid identity boundary configuration');
@@ -53,6 +54,7 @@ function createIdentityBoundary({issuer,clientId,redirectUri,organizationId,veri
     c.exp<=second||c.iat<0||c.iat>second+30||c.iat<Math.floor(tx.startedAt/1000)-30||c.exp<=c.iat||
     (Object.hasOwn(c,'nbf')&&(!Number.isSafeInteger(c.nbf)||c.nbf>second))||
     c.exp>Math.floor(Number.MAX_SAFE_INTEGER/1000))return deny();
+   if(!organizationMatches(issuer,organizationId,c))return deny();
    const identity=freeze({issuer,subject:c.sub,organizationId});
    // Exact issuer/subject/organization mapping from an existing approved
    // registry. No email/name auto-linking, self-enrollment or token roles.

@@ -66,3 +66,17 @@ test('E7A production adapter required; never wired into synthetic runtime or sta
   assert.doesNotMatch(fs.readFileSync(require.resolve(file),'utf8'),/e7a-identity-boundary/);
  }
 });
+
+test('E7C documented Planning Center issuer is exact and organization claim is mandatory',async()=>{
+ const pco='https://api.planningcenteronline.com',org='123456';
+ const g={...mapping,issuer:pco,organizationId:org};
+ let mapped=0;
+ const pcoSetup=c=>setup({issuer:pco,organizationId:org,verifyCodeWithOidcLibrary:async()=>receipt(c),lookupApprovedMapping:i=>{mapped++;assert.equal(i.organizationId,org);return g;}});
+ const valid={...claims,iss:pco,organization_id:123456};
+ assert.equal((await pcoSetup(valid).verifyTransaction(tx)).state,'eligible');assert.equal(mapped,1);
+ for(const c of [{...valid,iss:pco+'/'},{...valid,organization_id:789},{...valid,organization_id:undefined},{...valid,organization_id:'123456'},{...valid,organization_id:123456.1}]){
+  assert.deepEqual(await pcoSetup(c).verifyTransaction(tx),{state:'restricted'});
+ }
+ assert.equal(mapped,1);
+ assert.throws(()=>setup({issuer:pco+'/'}),/Invalid identity/);
+});
