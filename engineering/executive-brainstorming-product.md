@@ -21,3 +21,6 @@ All member/leader-facing data, confirmations, care and messages in this product 
 ## Candidate checkpoint
 
 Presentation package implemented with additive regression coverage. Local1043 app tests/172 VersePlay units,72 Foundation scenes and Chromium/WebKit four-role/large-text rehearsals pass; named undated reviews use existing state, existing prayer entry has contextual focus restoration, Read shares compact header, installed popovers constrained. Ordinary matched member Today/Groups/Team/Connect captures have0raw changed pixels. Review media and exact-source final CI/immutable proof are indexed in reference-evidence/executive-brainstorming and the candidate PR. Exact-head automated acceptance/physical promotion are separate; physical acceptance remains pending. No backend/auth/state/game/protected reference changes.
+
+
+Exactd7a74c8 CI identified a genuine disclosure-build marker regression before browser gates. Restore original Sample scenarios source marker with added simulation explanation so unchanged build injects dated fictional-demo notice. Existing publication test and all protections preserved; corrected commit validated normally, not a same-source rerun. Initial failed runs46526229339/46526229299 remain linked in evidence/PR.
