@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -30,8 +32,7 @@ jobs:
           git archive bb8f2446a71221148587f09bdf8192d5bde57d83 | tar -x -C "$reference_dir"
           CONTEXT=deploy-preview node "$reference_dir/scripts/build.cjs"
           CONTEXT=deploy-preview npm run build
-          echo "CANDIDATE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-          node scripts/consolidation-connect-diagnostic.mjs "$reference_dir/dist" dist
+          CANDIDATE_COMMIT="$(git rev-parse HEAD)" node scripts/consolidation-connect-diagnostic.mjs "$reference_dir/dist" dist
       - name: Preserve diagnostic evidence regardless of outcome
         if: always()
         uses: actions/upload-artifact@v4
