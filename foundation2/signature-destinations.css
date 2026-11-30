@@ -201,7 +201,7 @@ body.signature-destination-mode{background:#f5eee3;color:#1d1e1e;color-scheme:li
 .shell.signature-community .relational-actions h2{font-size:.8125rem;margin:0 0 4px}
 .shell.signature-community .relational-actions>button{font-size:.75rem;min-height:44px;border:1px solid #d7c9b9;border-radius:14px;background:#fff9ef;color:#242424;padding:8px 10px}
 .shell.signature-community .rel-leader-coverage{font-size:.6875rem;line-height:1.4;color:#6e6359}
-.shell.signature-community :focus-visible{outline:3px solid #1374ba!important;outline-offset:3px;box-shadow:none!important}
+.shell.signature-community :focus-visible:not(#today){outline:3px solid #1374ba!important;outline-offset:3px;box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){.signature-community *{animation:none!important;transition:none!important}}
 
 .shell.signature-community .team-assignment-copy :is(h2,p){background:#fff9ef;width:fit-content;padding-right:4px}

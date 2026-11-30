@@ -56,7 +56,10 @@ a{color:inherit}
 .preview-tools-panel label{font-weight:750;font-size:.8125rem}
 .preview-tools-panel select{width:100%;border:1px solid #6b6d70;border-radius:10px;background:#202325;color:var(--ink);padding:8px}
 .preview-tools-panel small{font-size:.6875rem;line-height:1.4;color:var(--muted)}
-#today{min-width:0;outline-offset:-1px}
+#today{min-width:0}
+/* Route changes focus the main landmark for assistive technology. Keep the
+   visible focus indicators on controls rather than framing the whole page. */
+#today:focus{outline:none;box-shadow:none}
 .greeting{margin:var(--space-2) 0 var(--space-4)}
 .eyebrow{text-transform:uppercase;font-size:.6875rem;font-weight:800;letter-spacing:.09em;line-height:1.45;color:var(--muted)}
 .greeting h1{font-size:var(--type-display);line-height:1.06;letter-spacing:-.053em;margin:6px 0 8px;font-weight:800;overflow-wrap:anywhere}
