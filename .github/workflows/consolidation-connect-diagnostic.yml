@@ -1,0 +1,42 @@
+name: Consolidation — Connect rendering evidence
+on:
+  pull_request:
+    branches: [rally-one/develop]
+    types: [opened, synchronize, reopened]
+    paths:
+      - scripts/consolidation-connect-diagnostic.mjs
+      - .github/workflows/consolidation-connect-diagnostic.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
+      - name: Build exact historical reference and current candidate without opt-in Foundation publication
+        run: |
+          set -euo pipefail
+          reference_dir="$RUNNER_TEMP/rally-one-approved-ux03"
+          mkdir -p "$reference_dir"
+          git fetch --depth=1 origin bb8f2446a71221148587f09bdf8192d5bde57d83
+          git archive bb8f2446a71221148587f09bdf8192d5bde57d83 | tar -x -C "$reference_dir"
+          CONTEXT=deploy-preview node "$reference_dir/scripts/build.cjs"
+          CONTEXT=deploy-preview npm run build
+          echo "CANDIDATE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          node scripts/consolidation-connect-diagnostic.mjs "$reference_dir/dist" dist
+      - name: Preserve diagnostic evidence regardless of outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: consolidation-connect-diagnostic
+          path: test-results/consolidation-connect-diagnostic/
+          retention-days: 30
+          if-no-files-found: error
