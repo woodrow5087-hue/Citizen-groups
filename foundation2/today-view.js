@@ -51,7 +51,7 @@ function render(v,receipt='',schedulePreview=''){
  const tools='<div class="wide adaptive-tools"><button class="ask" aria-label="Ask Rally" data-ask-entry data-return-focus="today-ask">✧ &nbsp; Ask Rally <span aria-hidden="true">→</span></button>'+schedule+'<div class="adaptive-connection-menu"></div></div>';
  const named=v.name&&v.name!=='Friend';
  const personalGreeting=named&&/^Good (morning|afternoon|evening)\.$/.test(v.greeting);
- const profile='<button class="profile-entry" data-profile-entry data-return-focus="today-profile" aria-label="'+(named?'Edit profile for '+esc(v.name):'Personalize this demo')+'">'+(named?esc(v.name):'Personalize')+'</button>';
+ const profile='<button class="profile-entry" data-profile-entry data-return-focus="today-profile" aria-label="'+(named?'Edit profile for '+esc(v.name):'Personalize your greeting')+'">'+(named?esc(v.name):'Personalize')+'</button>';
  const greeting=personalGreeting?esc(v.greeting.slice(0,-1))+', '+profile:'';
  const title=greeting?'<h1 aria-label="'+esc(v.greeting.slice(0,-1)+', '+v.name+'.')+'">'+greeting+'<span class="red">.</span></h1>':'<h1>'+esc(v.greeting).replace(/\.$/,'<span class="red">.</span>')+'</h1>';
  const campusLabel={central:'Central campus',north:'North campus',maui:'Maui campus',online:'Online'}[v.campus]||v.campus;
