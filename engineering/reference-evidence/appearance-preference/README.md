@@ -2,7 +2,7 @@
 
 Base: PR177 `014ace3375e0a260e6cebe95403fc7b376bbaae4`. Evidence in this commit is local pre-publication validation of this appearance implementation; exact-head normal workflow evidence and immutable provenance are recorded in the candidate draft PR. Subsequent shared Groups conversation button color consumes the already validated semantic surface pair and is covered by normal candidate CI.
 
-- 1047/1047 app units pass (four new appearance boundary tests); unchanged existing assertions.
+- 1048/1048 app units pass (five new appearance boundary tests); unchanged existing assertions.
 - Chromium and WebKit each audit 63 route/mode/role surfaces at WCAG 2A/AA/2.1AA with zero axe violations. Also test preference reload, live device changes, frame synchronization, primary-record nonmutation, active draft/focus/reload preservation, native radio keyboard behavior, emulated standalone 320×600 and 200% text menu reachability.
 - No-choice/default route comparisons: all five destinations zero raw changed pixels against PR177, fixed December 2 date at 390×844 with reduced motion. Initial un-settled portrait paint variance is preserved separately; settled captures use no masks or tolerance.
 - Initial extended contrast failures are preserved. Corrected Room/tab/RSVP/dialog paint uses the same shared tokens; original sources, thresholds and references remain unchanged.

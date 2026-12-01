@@ -38,8 +38,10 @@
   function syncControls() {
     for (const input of document.querySelectorAll('[name=appearance]')) input.checked = input.value === preference;
     const note = document.getElementById('appearance-status');
-    if (note && preference) {
-      const text = 'Appearance: ' + preference + '. Saved on this device.';
+    if (note) {
+      const text = preference
+        ? 'Appearance: ' + preference + '. Saved on this device.'
+        : 'Current demo appearance · choose a preference to change it.';
       if (note.textContent !== text) note.textContent = text;
     }
   }
@@ -57,7 +59,7 @@
   applyDocument(document);
   media?.addEventListener?.('change', () => { if (preference === 'system') apply(); });
   window.addEventListener('storage', event => {
-    if (event.key === key) {
+    if (event.key === key || event.key === null) {
       preference = valid(event.newValue) ? event.newValue : null;
       apply();
     }
