@@ -1,6 +1,9 @@
 # Rally One Foundation 2.0 — Gated Development Program
-Status: OWNER-ACCEPTED / FROZEN December 2 executive demonstration runtime0bebf2573cd8d1526be904781025b37f31eb3b29. All six consolidated physical Safari/VoiceOver journeys passed by owner confirmation. Development session concluded; historical promotion HOLD retained.
-Canonical: `076a3393eef013304e715c6bc283031af4040df1` (authorized PR155 merge; accepted2C tree unchanged).
+Status: isolated appearance refinement from preserved PR177014ace3. Native physical acceptance and promotion HOLD remain; accepted0beb and all recovery references preserved.
+Canonical: `c43ad897b0eb7b1273661ea31c69fcc88c5687ae`; production main32bed048 unchanged.
+
+## Appearance preference — authorized isolated refinement
+From preserved PR #177 `014ace3`, one isolated `rally-one/appearance-preference` lane. See [appearance audit and review contract](appearance-preference.md). Three explicit device-local options System/Light/Dark, legacy appearance untouched without choice; shared opt-in semantic palette and same-origin Connect presentation bridge only. No engine/permission/state/schema/auth changes. Preserve PR176/local integrationa7d50e0, canonical/main/recovery and all historical gates. Native physical acceptance before promotion; no authenticated API tests. [Local implementation evidence](reference-evidence/appearance-preference/README.md): 1047 unit tests; 63 surface checks per Chromium/WebKit at zero axe violations; unset/default five-route captures at zero raw pixels. Exact-head normal CI and immutable preview provenance are recorded in the isolated candidate draft PR; physical Safari/VoiceOver/Home Screen acceptance remains pending.
 
 ## Executive brainstorming product sprint — November30 owner authorization
 

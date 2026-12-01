@@ -1,5 +1,8 @@
 # Rally One — repository guidance
 
+## Appearance preference — authorized isolated refinement
+From preserved PR #177 `014ace3`, one isolated `rally-one/appearance-preference` lane. See [appearance audit and review contract](engineering/appearance-preference.md). Three explicit device-local options System/Light/Dark, legacy appearance untouched without choice; shared opt-in semantic palette and same-origin Connect presentation bridge only. No engine/permission/state/schema/auth changes. Preserve PR176/local integrationa7d50e0, canonical/main/recovery and all historical gates. Native physical acceptance before promotion; no authenticated API tests.
+
 ## Start here
 Read `engineering/foundation2-development-program.md` first. It is the single authoritative tracker for current exact sources, acceptance, roadmap, state owners, evidence and restrictions. Historical sprint notes and audits are evidence, not current authorization.
 

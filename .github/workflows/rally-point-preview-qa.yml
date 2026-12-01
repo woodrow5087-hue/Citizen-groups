@@ -104,6 +104,7 @@ jobs:
           CONVERGENCE_BROWSER=webkit node scripts/connect-fullscreen-browser-check.mjs http://127.0.0.1:8528/
           CONVERGENCE_BROWSER=webkit node scripts/pwa-standalone-browser-check.mjs http://127.0.0.1:8528/
           CONVERGENCE_BROWSER=webkit node scripts/executive-product-browser-check.mjs http://127.0.0.1:8528/
+          CONVERGENCE_BROWSER=webkit node scripts/appearance-browser-check.mjs http://127.0.0.1:8528/
       - name: Save visual QA screenshots and results
         if: always()
         uses: actions/upload-artifact@v4
