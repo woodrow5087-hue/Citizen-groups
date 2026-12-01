@@ -99,9 +99,9 @@ function mount({container,host,storage,key,search,onScreen,onReturn}){
   if(html.split(marker).length!==2||html.split('<head>').length!==2)throw Error('Unsupported Connect entry');
   // Isolate the accepted controller's storage dependency before deferred scripts
   // execute. This is a narrow port, not access to the original app's records.
-  const port='<base href="'+esc(base)+'"><script>Object.defineProperty(window,"localStorage",{value:window.frameElement.connectMember.storage});<\/script>';
+  const port='<base href="'+esc(base)+'"><script>Object.defineProperty(window,"localStorage",{value:window.frameElement.connectMember.storage});parent.RallyAppearance?.applyDocument(document);<\/script>';
   frame.srcdoc=html.replace('<head>','<head>'+port)
-   .replace('</head>','<link rel="stylesheet" href="foundation2/connect-fullscreen.css"></head>')
+   .replace('</head>','<link rel="stylesheet" href="foundation2/connect-fullscreen.css"><link rel="stylesheet" href="foundation2/appearance.css"></head>')
    .replace(marker,'<script src="foundation2/connect-frame.js" defer></script>'+marker);
  }).catch(error=>{if(!disposed){opening.remove();frame.remove();report('Connect could not open. Saved conversations are preserved. Return and try again.');}});
  fit();

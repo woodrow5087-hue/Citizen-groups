@@ -11,7 +11,7 @@ function create(api){
  const dialog=document.createElement('dialog');dialog.className='relational-dialog';dialog.setAttribute('aria-label','People and care');document.body.append(dialog);
  let opener=null,owner=null,mode='',person=null;
  const current=()=>owner===api.owner(),local=()=>api.local()&&!api.blocked();
- const close=()=>{dialog.close();const target=opener?.isConnected?opener:api.root.querySelector('[data-return-focus="'+(opener?.dataset.returnFocus||'none')+'"]');target?.closest('.adaptive-connection-menu details')?.setAttribute('open','');target?.focus();};dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+ const close=()=>{dialog.close();const target=opener?.isConnected?opener:api.root.querySelector('[data-return-focus="'+(opener?.dataset.returnFocus||'none')+'"]');target?.closest('details')?.setAttribute('open','');target?.focus();};dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
  function shell(title,html){dialog.dataset.panel=mode;dialog.innerHTML='<button type="button" data-rel="close">Back</button><h2 tabindex="-1">'+esc(title)+'</h2>'+html+'<p role="status" class="rel-status"></p>';if(!dialog.open)dialog.showModal();dialog.querySelector('h2').focus();}
  function status(text){const node=dialog.querySelector('.rel-status');if(node)node.textContent=text;}
  function start(button){opener=button;owner=api.owner();}
@@ -72,7 +72,7 @@ function create(api){
    if(ok){direct(false);if(dialog.open)status('Saved only on this device.');}else status('Not saved. Earlier conversation and saved draft preserved.');
   }
  });
- api.root.addEventListener('click',e=>{const contactButton=e.target.closest('[data-rel-contact]');if(contactButton){start(contactButton);contact(contactButton.dataset.relContact);return;}const b=e.target.closest('[data-rel-entry]');if(!b)return;start(b);({people,discovery,'serving-discovery':servingDiscovery,prayer,leader,room:()=>api.navigate('connect','?screen=connect&channel=room',b)})[b.dataset.relEntry]?.();});
+ api.root.addEventListener('click',e=>{const careButton=e.target.closest('[data-rel-care-options]');if(careButton){start(careButton);prayer();return;}const contactButton=e.target.closest('[data-rel-contact]');if(contactButton){start(contactButton);contact(contactButton.dataset.relContact);return;}const b=e.target.closest('[data-rel-entry]');if(!b)return;start(b);({people,discovery,'serving-discovery':servingDiscovery,prayer,leader,room:()=>api.navigate('connect','?screen=connect&channel=room',b)})[b.dataset.relEntry]?.();});
  return {enhance(){if(dialog.open&&!current())close();if(api.root.querySelector('.relational-actions'))return;
  if(local()&&api.session().snapshot.context.permissions.group){const rail=api.root.querySelector('.faces');if(rail){rail.removeAttribute('aria-hidden');rail.setAttribute('role','group');rail.setAttribute('aria-label','Your fictional group contacts');rail.querySelectorAll('img').forEach((img,i)=>{const p=FoundationRelationalDomain.contacts[i],b=document.createElement('button');b.type='button';b.className='rel-circle';b.setAttribute('aria-label','Open '+p.name+' profile');b.dataset.returnFocus='circle-'+p.id;img.replaceWith(b);b.append(img);b.onclick=()=>{start(b);contact(p.id);};});}}
 const route=api.route();if(!['today','groups','team'].includes(route))return;const p=api.session().snapshot.context.permissions;

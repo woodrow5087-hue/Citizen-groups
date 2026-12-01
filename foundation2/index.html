@@ -12,6 +12,7 @@
  <link rel="apple-touch-icon" sizes="180x180" href="pwa/icon-180.png">
  <link rel="icon" type="image/png" sizes="192x192" href="pwa/icon-192.png">
  <script src="pwa-display.js"></script>
+ <script src="appearance.js"></script>
  <title>Rally One · Foundation 2 Today</title>
  <link rel="stylesheet" href="design.css">
  <link rel="stylesheet" href="../rallypoint-verseplay.css">
@@ -34,6 +35,11 @@
     </summary>
     <div class="preview-tools-panel">
      <button type="button" id="member-profile-open">Personalize this demo</button>
+     <fieldset class="appearance-options"><legend>Appearance</legend>
+      <label><input type="radio" name="appearance" value="system">System</label>
+      <label><input type="radio" name="appearance" value="light">Light</label>
+      <label><input type="radio" name="appearance" value="dark">Dark</label>
+     </fieldset><span id="appearance-status" role="status">Current demo appearance · choose a preference to change it.</span>
      <label for="scenario">Demo scenario</label>
      <select id="scenario">
       <option value="connected">Group + team</option>
@@ -56,7 +62,7 @@
        <option value="group-stale">Stale group data</option>
       </optgroup>
      </select>
-     <small>Sample scenarios use fictional data.</small>
+     <small>Sample scenarios use fictional data. Profiles are local and provider samples are simulated.</small>
     </div>
     </details>
    </div>

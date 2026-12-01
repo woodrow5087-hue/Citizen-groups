@@ -86,10 +86,10 @@ body.signature-destination-mode{background:#f5eee3;color:#1d1e1e;color-scheme:li
 /* Approved Groups/Team integration: presentation only. The route flag never
    applies to frozen Today, Read or the protected Connect presentation. */
 .shell.signature-app.signature-destinations.signature-community{--sig-shell-inset:15px;--sig-ivory:#f7efe4;--sig-paper:#fff9ef;--sig-charcoal:#242424;--sig-ink:#242424;--sig-muted:#6e6359;--sig-red:#d91f29;padding-top:8px}
-.shell.signature-community .header{min-height:44px;padding-top:env(safe-area-inset-top);background:#f7efe4;color:#242424}
-.shell.signature-community .brand{color:#242424;font:900 23px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-1.5px}
-.shell.signature-community .header-actions :is(button,a),.shell.signature-community .preview-tools>summary{color:#242424;background:#fff9ef;border:1px solid #d7c9b9}
-.shell.signature-community .preview-avatar{background:#fff9ef;color:#242424}
+.shell:is(.signature-community,.signature-reading) .header{min-height:44px;padding-top:env(safe-area-inset-top);background:#f7efe4;color:#242424}
+.shell:is(.signature-community,.signature-reading) .brand{color:#242424;font:900 23px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-1.5px}
+.shell:is(.signature-community,.signature-reading) .header-actions :is(button,a),.shell:is(.signature-community,.signature-reading) .preview-tools>summary{color:#242424;background:#fff9ef;border:1px solid #d7c9b9}
+.shell:is(.signature-community,.signature-reading) .preview-avatar{background:#fff9ef;color:#242424}
 .shell.signature-app.signature-community :is(.group-page,.team-page){margin-top:8px;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;min-width:0}
 .shell.signature-app.signature-community :is(.group-page,.team-page)>h1{font:bold 1.75rem/1.08 Georgia,serif;letter-spacing:-1.1px;margin:4px 0 10px}
 .shell.signature-community :is(.group-page,.team-page)>.eyebrow{font-size:.6875rem;letter-spacing:.8px;line-height:1.4}
@@ -205,6 +205,21 @@ body.signature-destination-mode{background:#f5eee3;color:#1d1e1e;color-scheme:li
 @media(prefers-reduced-motion:reduce){.signature-community *{animation:none!important;transition:none!important}}
 
 .shell.signature-community .team-assignment-copy :is(h2,p){background:#fff9ef;width:fit-content;padding-right:4px}
-@media(max-width:350px){.shell.signature-community .brand{font-size:21px}}
+@media(max-width:350px){.shell:is(.signature-community,.signature-reading) .brand{font-size:21px}}
 
 .shell.signature-community .team-primary.is-answered .team-assignment-main{margin-block:2px}
+
+/* Same compact shell, a quieter reading surface. Games keep their own hosts. */
+.shell.signature-reading{padding-top:8px}
+.shell.signature-app.signature-reading .read-page{margin-top:8px}
+.shell.signature-app.signature-reading .read-page>h1{font:bold 1.75rem/1.08 Georgia,serif;letter-spacing:-1.1px;margin:4px 0 10px}
+.shell.signature-app.signature-reading .read-page>.eyebrow{font-size:.6875rem;letter-spacing:.8px;line-height:1.4}
+.shell.signature-app.signature-reading .read-page>.route-lead{font-size:.8125rem;line-height:1.5;margin:0 0 8px}
+.shell.signature-app.signature-reading .read-games-jump{margin-block:0 10px}
+.shell.signature-community .leader-review-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--sig-line)}
+.shell.signature-community .leader-review-row>img{border-radius:50%;object-fit:cover;border:2px solid var(--sig-paper)}
+.shell.signature-community .leader-review-row strong{display:block;font-size:.875rem;line-height:1.35}
+.shell.signature-community .leader-review-row small{display:block;font-size:.6875rem;line-height:1.4;color:var(--sig-muted)}
+.shell.signature-community .group-leader .leader-review-row button{display:flex;align-items:center;gap:4px;min-width:44px;margin:0;font-size:.75rem}
+.shell.signature-community .leader-review-row button svg{width:16px;height:16px;flex:none}
+@media(max-width:350px){.shell.signature-community .leader-review-row{grid-template-columns:36px minmax(0,1fr)}.shell.signature-community .leader-review-row>img{width:36px;height:36px}.shell.signature-community .group-leader .leader-review-row button{grid-column:2;justify-self:start}}

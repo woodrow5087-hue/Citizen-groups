@@ -50,6 +50,8 @@ jobs:
           node scripts/groups-team-browser-check.mjs http://127.0.0.1:8527/
           node scripts/connect-fullscreen-browser-check.mjs http://127.0.0.1:8527/
           node scripts/pwa-standalone-browser-check.mjs http://127.0.0.1:8527/
+          node scripts/executive-product-browser-check.mjs http://127.0.0.1:8527/
+          node scripts/appearance-browser-check.mjs http://127.0.0.1:8527/
       - name: Preserve visual evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -69,5 +71,7 @@ jobs:
             test-results/groups-team/
             test-results/connect-fullscreen/
             test-results/pwa-standalone/
+            test-results/executive-product/
+            test-results/appearance/
           retention-days: 30
           if-no-files-found: warn

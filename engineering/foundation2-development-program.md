@@ -1,6 +1,19 @@
 # Rally One Foundation 2.0 — Gated Development Program
-Status: OWNER-ACCEPTED / FROZEN December 2 executive demonstration runtime0bebf2573cd8d1526be904781025b37f31eb3b29. All six consolidated physical Safari/VoiceOver journeys passed by owner confirmation. Development session concluded; historical promotion HOLD retained.
-Canonical: `076a3393eef013304e715c6bc283031af4040df1` (authorized PR155 merge; accepted2C tree unchanged).
+Status: isolated appearance refinement from preserved PR177014ace3. Native physical acceptance and promotion HOLD remain; accepted0beb and all recovery references preserved.
+Canonical: `c43ad897b0eb7b1273661ea31c69fcc88c5687ae`; production main32bed048 unchanged.
+
+## Appearance preference — authorized isolated refinement
+From preserved PR #177 `014ace3`, one isolated `rally-one/appearance-preference` lane. See [appearance audit and review contract](appearance-preference.md). Three explicit device-local options System/Light/Dark, legacy appearance untouched without choice; shared opt-in semantic palette and same-origin Connect presentation bridge only. No engine/permission/state/schema/auth changes. Preserve PR176/local integrationa7d50e0, canonical/main/recovery and all historical gates. Native physical acceptance before promotion; no authenticated API tests. [Local implementation evidence](reference-evidence/appearance-preference/README.md): 1049 unit tests; 63 surface checks per Chromium/WebKit at zero axe violations; unset/default five-route captures at zero raw pixels. Exact-head normal CI and immutable preview provenance are recorded in the isolated candidate draft PR; physical Safari/VoiceOver/Home Screen acceptance remains pending.
+
+## Executive brainstorming product sprint — November30 owner authorization
+
+Parallel product development is authorized from audited canonicalc43 (Foundation46338594204/fullQA46338594247 pass). One product lane/worktree rally-one/executive-brainstorming, separate from paused integration PR176 remotee89/local a7d50e0 and exact operator runtime3a8ab5c. Preserve all checkpoints/custody/security gates; no further authenticated tests, backend or credential changes. Accepted demo0beb remains physically accepted recovery, not acceptance of this successor.
+
+[Bounded audit and implementation contract](executive-brainstorming-product.md): preserve premium member Adaptive Today and authoritative prioritization; improve existing leader people/check-in/care presentation, compact Read shell, and native standalone response bounds. Reuse all engines/permissions/storage/navigation/motion and approved assets. No broad design program, architectural duplication, provider hydration, new feature families, live data, external communications or historical investigation/issue153. Validate normal full candidate gates, immutable static preview and fictional four-role rehearsal; physical Safari/VoiceOver/installed acceptance before promotion. Canonical/main/default/production/recovery untouched.
+
+Connectivity distinction: owner operator test verified token/JWKS/OIDC/org/Person transport, then elevated denial/sessionIssued=false. OAuth identity as Alex/own membership/event/RSVP and Church Center-only eligibility remain unresolved. Member-facing demo is synthetic/local, never represented as authenticated Planning Center integration. Current development uses no code from the private backend lane.
+
+Product candidate: [review evidence](reference-evidence/executive-brainstorming/README.md), [four-role rehearsal / pending physical gates](executive-brainstorming-rehearsal.md).1043 local app tests,172 VersePlay units,72 Foundation scenes,14 new Chromium/WebKit cases pass; full exact-head normal CI/immutable source proof recorded in candidate PR. Member Today/Groups/Team/Connect preservation pairs0rawdiff. No source/reference thresholds or historical promotion blockers cleared.
 
 ## Post-freeze product development — November 28 MDT / November 29 UTC
 
