@@ -55,3 +55,5 @@ html[data-rally-appearance] .foundation-connect-presentation :is(.room-tabs butt
 html[data-rally-appearance] .foundation-connect-presentation .room-tabs [aria-selected=true],html[data-rally-appearance] .foundation-connect-presentation .plan-rsvp{background:var(--appearance-red)!important;color:var(--appearance-on-red)!important}
 html[data-rally-appearance] .foundation-connect-presentation .event-eyebrow{color:var(--appearance-link)!important}
 html[data-rally-appearance] .group-conversation button{background:var(--appearance-raised)!important;color:var(--appearance-ink)!important;border-color:var(--appearance-line)!important}
+
+#appearance-status{font-size:.75rem;line-height:1.4}
