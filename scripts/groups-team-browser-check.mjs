@@ -22,11 +22,11 @@ async function check(p,name){
  await p.screenshot({path:out+'/'+name+'.png',fullPage:true,animations:'disabled'});
 }
 async function focusOrigin(p,id){await p.waitForFunction(id=>document.activeElement?.dataset.returnFocus===id,id);}
-async function contentFocus(p,visible,name){
- const state=await p.locator('#today').evaluate(e=>({active:e===document.activeElement,visible:e.matches(':focus-visible'),style:getComputedStyle(e).outlineStyle,width:parseFloat(getComputedStyle(e).outlineWidth)}));
- assert.equal(state.visible,visible,name+' content focus-visible');
- if(visible){assert.equal(state.active,true,name+' route handoff');assert.notEqual(state.style,'none',name+' visible keyboard outline');assert.ok(state.width>=2,name+' keyboard outline size');}
- else assert.equal(state.style,'none',name+' no persistent content outline');
+async function contentFocus(p,keyboard,name){
+ const state=await p.locator('#today').evaluate(e=>({active:e===document.activeElement,visible:e.matches(':focus-visible'),outline:getComputedStyle(e).outlineStyle,shadow:getComputedStyle(e).boxShadow}));
+ if(keyboard){assert.equal(state.active,true,name+' route handoff');assert.equal(state.visible,true,name+' keyboard focus');}
+ assert.equal(state.outline,'none',name+' no outline around the landmark');
+ assert.equal(state.shadow,'none',name+' no shadow around the landmark');
 }
 async function keyboardControl(p,name){
  await p.keyboard.press('Tab');
@@ -80,7 +80,10 @@ try{
   const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:touch,isMobile:touch,reducedMotion:'reduce'}),p=await ctx.newPage();
   await p.clock.setFixedTime(new Date('2026-12-02T15:00:00Z'));await p.goto(new URL('/foundation2/',base).href);await p.locator('.adaptive-today').waitFor();await scenario(p,'connected');
   const activate=async locator=>touch?locator.tap():locator.click();
-  await activate(p.locator('#primary-nav [data-route=groups]'));await contentFocus(p,false,'Pointer/touch route');
+  for(const route of ['read','today','team','groups']){
+   await activate(p.locator('#primary-nav [data-route='+route+']'));
+   await contentFocus(p,false,'Pointer/touch route '+route);
+  }
   await activate(p.locator('[data-group-action=group-rsvp][data-value=going]'));await contentFocus(p,false,'Pointer/touch saved response');
   await keyboardControl(p,'Tab after response');
   for(let i=0;i<80;i++){if(await p.evaluate(()=>document.activeElement?.matches('#primary-nav [data-route=team]')))break;await p.keyboard.press('Tab');}

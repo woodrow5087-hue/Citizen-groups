@@ -16,13 +16,16 @@ let state,ui,store,connect,receipt='',blocked='',chatFeedback='',groupFeedback='
 const groupPreviewActive=()=>FoundationGroupPreview.isActive(select.value);
 const localScenario=selection=>FoundationGroupPreview.isActive(selection)?'group':FoundationServing.localScenario(selection);
 const scenarioSessionKey='rally-one-foundation2-v1:selected-scenario';
+const onboardingScenarioKey='rally-one-foundation2-v1:onboarding-scenario';
 // The selector represents a synthetic test persona, not app membership state.
 // Keep the selected persona across reloads within this tab only, without
 // touching any existing Rally One persistent keys or changing permissions.
 function restoreScenario(){
  try{
   const saved=window.sessionStorage.getItem(scenarioSessionKey);
-  if(saved&&Object.hasOwn(FoundationStateStore.scenarios,localScenario(saved)))select.value=saved;
+  if(saved&&Object.hasOwn(FoundationStateStore.scenarios,localScenario(saved))){select.value=saved;return;}
+  const onboarding=window.localStorage.getItem(onboardingScenarioKey);
+  if(['connected','group','team','visitor'].includes(onboarding))select.value=onboarding;
  }catch(_){/* private-mode fallback: default scenario */ }
 }
 function rememberScenario(value){
@@ -115,11 +118,18 @@ function draw(focus=false){
  document.querySelector('.shell').classList.add('signature-app');
  document.querySelector('.shell').classList.toggle('signature-destinations',route!=='today');
  document.querySelector('.shell').classList.toggle('signature-community',route==='groups'||route==='team');
+ document.querySelector('.shell').classList.toggle('signature-reading',route==='read'&&!standaloneKind()&&!inClassic());
  document.body.classList.toggle('signature-mode',route==='today');
  document.body.classList.toggle('signature-destination-mode',route!=='today');
  const now=new Date(),chat=conversation(),session=FoundationMemberSession.derive({owner:localScenario(select.value),state,ui,conversation:chat,now}),snapshot=session.snapshot;
  renderedEvents=session.events;
- const avatar=document.querySelector('.preview-avatar');if(avatar)avatar.textContent=ui.name==='Friend'?'D':ui.name.slice(0,1).toUpperCase();
+ const initial=ui.name==='Friend'?'':ui.name.trim().charAt(0).toUpperCase();
+ const avatar=document.querySelector('.preview-avatar');
+ avatar.querySelector('.preview-profile-icon').hidden=!!initial;
+ const initialLabel=avatar.querySelector('.preview-initial');
+ initialLabel.textContent=initial;
+ initialLabel.hidden=!initial;
+ document.querySelector('.header-spotify').hidden=route!=='today';
  memberPanel?.scopeCheck();
  const serving=FoundationServing.project(select.value,snapshot.context,window.FoundationServingFixtures);
  const servingPreview=FoundationServing.render(serving);
@@ -416,4 +426,18 @@ relations=FoundationRelational.create({root,state:()=>state,session:currentSessi
  perform:command=>{if(blocked||select.value==='unavailable'||groupPreviewActive()||FoundationServing.isActive(select.value))return {ok:false,reason:'Source is read-only or unavailable'};const r=FoundationRelationalDomain.change({state,session:currentSession(),command});if(!r.ok)return r;const saved=saveConversation(r.state);if(saved.ok)draw();return saved;}});
 relations.enhance();
 restorePosition(history.state);
+FoundationWelcome.mount({
+ saveProfile({scenario,name,campus}){
+  const target=FoundationStateStore.create({storage:window.localStorage,scenario,Guard:RallyStorageGuard,AppState:RallyAppState});
+  const result=target.updateProfile({name,campus});
+  if(result.ok){
+   select.value=scenario;
+   rememberScenario(scenario);
+   try{window.localStorage.setItem(onboardingScenarioKey,scenario);}catch(_){/* This tab still has its selected scenario. */}
+   selectScenario(scenario);
+  }
+  return result;
+ },
+ openToday:()=>go('today')
+});
 })();
