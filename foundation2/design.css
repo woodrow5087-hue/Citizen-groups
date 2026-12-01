@@ -534,3 +534,6 @@ button.member-help{font:inherit;font-weight:800;color:var(--ink);background:tran
 .foundation-welcome::backdrop{background:#1c1c20}
 .foundation-welcome:focus{outline:none;box-shadow:none}
 .foundation-welcome .rp-onboard-back{font-size:1.5rem}
+
+.foundation-setup-form{display:flex;flex:1;flex-direction:column}
+.foundation-setup-form .rp-campus-card:focus-visible{outline-offset:2px}
