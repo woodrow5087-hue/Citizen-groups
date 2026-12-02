@@ -1,6 +1,7 @@
 name: Rally Point Preview QA
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - 'rally-point/v10-pilot-readiness'
