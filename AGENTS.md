@@ -1,5 +1,11 @@
 # Rally One — repository guidance
 
+## December 2 consolidated demo — current owner authorization
+Only integrate exact PR178 `73111ac12d70d0aa675a97dd596ee21cfc5059f4` and PR179 `9bfa158a5f6568070a9196952934930233f4b2f4` on the existing `rally-one/december2-consolidated-demo` branch. Both source branches, canonical/main, PR176/local operator and accepted0beb/recovery remain untouched. See [consolidation contract](engineering/december2-consolidated-demo.md). Reconcile the shared profile/index and CSS imports, retain all functionality/state/permission owners, run all normal exact-head gates and verify immutable served bytes. Only minimal integration corrections; no additional features or historical investigation. Physical combined iPhone/VoiceOver acceptance remains pending; no canonical/default/production promotion. PR180’s reversed head/base remains an audit record; a correctly oriented draft PR on this same branch supplies combined CI without modifying PR179.
+
+## Appearance preference — authorized isolated refinement
+From preserved PR #177 `014ace3`, one isolated `rally-one/appearance-preference` lane. See [appearance audit and review contract](engineering/appearance-preference.md). Three explicit device-local options System/Light/Dark, legacy appearance untouched without choice; shared opt-in semantic palette and same-origin Connect presentation bridge only. No engine/permission/state/schema/auth changes. Preserve PR176/local integrationa7d50e0, canonical/main/recovery and all historical gates. Native physical acceptance before promotion; no authenticated API tests.
+
 ## Start here
 Read `engineering/foundation2-development-program.md` first. It is the single authoritative tracker for current exact sources, acceptance, roadmap, state owners, evidence and restrictions. Historical sprint notes and audits are evidence, not current authorization.
 

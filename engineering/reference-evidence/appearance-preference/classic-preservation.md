@@ -1,0 +1,5 @@
+# Classic VersePlay presentation isolation
+
+Visual inspection of the opt-in Light palette at superseded7f13d75 caught dark game text on independent dark artwork. Axe reported no violation on the layered game background, so a passing axe result alone was insufficient. The shared general text override had crossed the Classic component boundary. Exclude `.verseplay` descendants from that override and the generic selected-border override; leave original artwork, UI source, engine and progress owners unchanged.
+
+The new additive browser guard compares computed foreground/background/border/fill/stroke for the entire original component subtree before/after Light and Dark, and compares actual heading pixels at zero difference. The guard passes locally. Whole bounding-box screenshots are not expected identical because rounded outer corners reveal the intentionally changed host canvas; no existing comparison, reference, tolerance or mask is altered. New guard captures are actual screenshots without pixel masks. Normal final-head Chromium/WebKit workflows include the guard.

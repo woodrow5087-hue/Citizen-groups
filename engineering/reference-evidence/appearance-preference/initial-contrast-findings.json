@@ -1,0 +1,505 @@
+[
+  {
+    "mode": "dark",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "connect",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "care-modal",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "thread",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "direct",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "room",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "#premium-connect",
+              "#rsvp-action"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "dark",
+    "route": "plans",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "people",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "new-dialog",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "#premium-connect",
+              ".dialog-heading > div > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#dialog-title"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 24.0pt (32px), font weight: bold). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".dialog-person[data-person=\"Jess\"][type=\"button\"] > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".dialog-person[data-person=\"Alex Morgan\"][type=\"button\"] > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".dialog-person[data-person=\"Anna\"][type=\"button\"] > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#new-dialog > p"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "dark",
+    "route": "ask",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "connect",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "care-modal",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "thread",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "direct",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "room",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "#premium-connect",
+              "#tab-room-plans"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #242424, background color: #292a2d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#tab-room-people"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #242424, background color: #292a2d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#room-panel-chat > .incoming.message:nth-child(1) > .message-stack > .message-author"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#room-panel-chat > .incoming.message:nth-child(1) > .message-stack > time"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".event-eyebrow"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.61 (foreground color: #ffb3bf, background color: #fff9ef, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#room-panel-chat > .incoming.message:nth-child(3) > .message-stack > .message-author"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#room-panel-chat > .incoming.message:nth-child(3) > .message-stack > time"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "light",
+    "route": "plans",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "#premium-connect",
+              "#tab-room-chat"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.11 (foreground color: #242424, background color: #36292d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#tab-room-people"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #242424, background color: #292a2d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#room-panel-plans > .panel-kicker"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#room-panel-plans > .panel-title"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 22.5pt (30px), font weight: bold). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".plan-rsvp"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.81 (foreground color: #242424, background color: #cf1728, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#room-panel-plans > .panel-note"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "light",
+    "route": "people",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "#premium-connect",
+              "#tab-room-chat"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #242424, background color: #292a2d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#tab-room-plans"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.11 (foreground color: #242424, background color: #35292d, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#room-panel-people > .panel-kicker"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#room-panel-people > .panel-title"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 21.0pt (28px), font weight: bold). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".member:nth-child(3) > div > strong"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 13.5pt (18px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".member:nth-child(3) > div > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".member:nth-child(4) > div > strong"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 13.5pt (18px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".member:nth-child(4) > div > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".member:nth-child(5) > div > strong"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 13.5pt (18px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".member:nth-child(5) > div > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#room-panel-people > .panel-note"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.14 (foreground color: #242424, background color: #17181a, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "light",
+    "route": "new-dialog",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "ask",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "connect",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "care-modal",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "thread",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "direct",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "room",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "#premium-connect",
+              "#rsvp-action"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "system",
+    "route": "plans",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "people",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "new-dialog",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "#premium-connect",
+              ".dialog-heading > div > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#dialog-title"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 24.0pt (32px), font weight: bold). Expected contrast ratio of 3:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".dialog-person[data-person=\"Jess\"][type=\"button\"] > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".dialog-person[data-person=\"Alex Morgan\"][type=\"button\"] > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              ".dialog-person[data-person=\"Anna\"][type=\"button\"] > span"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "#premium-connect",
+              "#new-dialog > p"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.08 (foreground color: #faf2e7, background color: #f3e9d8, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "system",
+    "route": "ask",
+    "violations": []
+  }
+]
