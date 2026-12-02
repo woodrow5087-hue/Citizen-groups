@@ -14,7 +14,7 @@ try{
   await context.addInitScript(()=>{const original=window.matchMedia.bind(window);window.matchMedia=q=>q==='(display-mode: standalone)'?{matches:true,addEventListener(){}}:original(q);});
   const page=await context.newPage(),errors=[],external=[];page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin===new URL(base).origin||['data:','blob:'].includes(url.protocol))return route.continue();external.push(url.origin);return route.abort();});
-  await page.clock.setFixedTime(new Date(clock));await page.goto(new URL('/foundation2/',base).href);
+  await page.clock.setFixedTime(new Date(clock));await page.goto(new URL('/foundation2/',base).href);if(await page.locator('#foundation-welcome').isVisible())await page.locator('#foundation-welcome').press('Escape');
   await page.locator('.greeting').waitFor();
   await page.locator('#preview-tools>summary').click();await page.locator('#scenario').selectOption(role);
   if(role==='connected')await page.locator('#preview-tools>summary').click(); // same option may retain disclosure
@@ -34,7 +34,7 @@ try{
   }else{
    if(role!=='team'){
     await page.locator('#primary-nav [data-route=groups]').click();await save('groups');
-    await page.locator('[data-group-action=group-rsvp][data-value=going]').click();await page.reload();
+    await page.locator('[data-group-action=group-rsvp][data-value=going]').click();await page.reload();if(await page.locator('#foundation-welcome').isVisible())await page.locator('#foundation-welcome').press('Escape');
     assert.equal(await page.locator('[data-group-action=group-rsvp][data-value=going]').getAttribute('aria-pressed'),'true');
     if(role==='leader'){
      assert.equal(await page.locator('.leader-review-row').count(),2);
@@ -73,7 +73,7 @@ try{
     await page.locator('[data-command=leader][data-person=taylor]').click();
    }
    assert.equal(await page.locator('.greeting h1').innerText(),'You’re all set.');
-   await page.reload();assert.equal(await page.locator('.greeting h1').innerText(),'You’re all set.');await save('all-set');
+   await page.reload();if(await page.locator('#foundation-welcome').isVisible())await page.locator('#foundation-welcome').press('Escape');assert.equal(await page.locator('.greeting h1').innerText(),'You’re all set.');await save('all-set');
   }
   await page.locator('#primary-nav [data-route=read]').click();
   assert.ok(await page.locator('.shell.signature-reading').count());
@@ -90,9 +90,9 @@ try{
  // Short-screen response sheet: original native popover, safe bounds and Escape.
  const ctx=await browser.newContext({viewport:{width:390,height:600},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
  await ctx.addInitScript(()=>{const original=window.matchMedia.bind(window);window.matchMedia=q=>q==='(display-mode: standalone)'?{matches:true,addEventListener(){}}:original(q);});
- const p=await ctx.newPage();await p.goto(new URL('/foundation2/',base).href);
+ const p=await ctx.newPage();await p.goto(new URL('/foundation2/',base).href);if(await p.locator('#foundation-welcome').isVisible())await p.locator('#foundation-welcome').press('Escape');
  await p.locator('button[popovertarget=adaptive-serve-response]').click();
  const bounds=await p.locator('.adaptive-response:popover-open').boundingBox();assert.ok(bounds.y>=0&&bounds.y+bounds.height<=600);
- await p.keyboard.press('Escape');assert.equal(await p.locator('.adaptive-response:popover-open').count(),0);
+ await p.locator('#foundation-welcome').press('Escape');assert.equal(await p.locator('.adaptive-response:popover-open').count(),0);
  await ctx.close();
 }finally{await browser.close();await writeFile(out+'/results.json',JSON.stringify(results,null,2));}

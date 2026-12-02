@@ -162,6 +162,7 @@ function draw(focus=false){
   root.querySelectorAll('button[data-command],button[data-group-action],button[data-team-action],button[data-read-action],button[data-action^=memory-],button[data-chat-open],.chat-send,#chat-draft,#read-reflection-input,#read-leader-question-text').forEach(el=>{el.disabled=true;el.setAttribute('aria-disabled','true');});
  }
  relations?.enhance();
+ FoundationCitizenProfiles.enhance(root,route);
  presentationMotion.update({route,owner:select.value,primaryId:todayView.primary?.id||null,
   taskIds:[todayView.primary,...todayView.secondary].filter(Boolean).map(item=>item.id),calm:todayView.calm,
   available:!blocked&&session.valid&&!todayView.guest&&!todayView.paused.length&&!todayView.unavailable&&!todayView.unknownTeam&&!serving&&!group,
@@ -427,6 +428,7 @@ relations=FoundationRelational.create({root,state:()=>state,session:currentSessi
 relations.enhance();
 restorePosition(history.state);
 FoundationWelcome.mount({
+ profileComplete:()=>ui.name!=='Friend'&&!!ui.name.trim()&&['central','north','maui','online'].includes(ui.campus),
  saveProfile({scenario,name,campus}){
   const target=FoundationStateStore.create({storage:window.localStorage,scenario,Guard:RallyStorageGuard,AppState:RallyAppState});
   const result=target.updateProfile({name,campus});

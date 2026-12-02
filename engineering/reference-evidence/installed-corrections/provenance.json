@@ -1,0 +1,14 @@
+{
+  "authorizedCatalog": "rally-one-groups-v2.js",
+  "catalogSHA256": "e0dd4bd875b055e382d3d044a433b7d6c67eed6f3a7c1639ecb4e1112bab5dc1",
+  "portraitSprite": "assets/rally-one/groups-v2-people.webp",
+  "spriteSHA256": "9b8e97a4d8b0e8c87e2a2d4067acae33cb2c2ab27d8aec7b0ed15391c1bb8ed1",
+  "profiles": {
+    "dustin": 0,
+    "mandy": 20,
+    "nick": 60
+  },
+  "sensitiveActivityMapping": false,
+  "liveProviderRead": false,
+  "originalCatalogAndPhotoUnchanged": true
+}

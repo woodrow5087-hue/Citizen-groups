@@ -21,7 +21,7 @@
  };
  const icon=name=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+glyphs[name]+'</svg>';
  const steps=['campus','role','involvement'];
- function mount({saveProfile,openToday}){
+ function mount({saveProfile,openToday,profileComplete=()=>false}){
   const dialog=document.getElementById('foundation-welcome');
   const welcome=dialog.querySelector('.rp-entry');
   const actions=welcome.querySelector('.rp-entry-actions');
@@ -169,7 +169,11 @@
   });
   document.getElementById('foundation-welcome-replay').addEventListener('click',open);
   const url=new URL(location.href);
-  if(url.searchParams.get('welcome')==='1'){
+  let completed=false;
+  try{completed=['connected','group','team','visitor'].includes(localStorage.getItem('rally-one-foundation2-v1:onboarding-scenario'));}catch{}
+  completed=completed||profileComplete();
+  const firstInstalled=document.documentElement.dataset.rallyDisplay==='standalone'&&!completed;
+  if(url.searchParams.get('welcome')==='1'||firstInstalled){
    url.searchParams.delete('welcome');
    history.replaceState(history.state,'',url);
    open();

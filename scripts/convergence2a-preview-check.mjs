@@ -24,6 +24,7 @@ try{
   await page.getByLabel('Open demo profile and scenario controls').click();
  }
  await page.getByLabel('Open demo profile and scenario controls').click();
+ await page.locator('.demo-details>summary').click();
  const fallback=page.getByRole('link',{name:/Open the existing Rally One application/});
  const destination=new URL(await fallback.getAttribute('href'),page.url());
  assert.equal(destination.origin,new URL(base).origin);

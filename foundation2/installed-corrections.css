@@ -1,0 +1,44 @@
+/* Corrective presentation layer; original renderers and protected artwork remain. */
+:root{--rally-safe-top:env(safe-area-inset-top,0px);--rally-safe-bottom:env(safe-area-inset-bottom,0px);--demo-surface:#fff9ef;--demo-ink:#242424;--demo-muted:#665b51;--demo-photo:#242424;--demo-photo-ink:#fff9ef}
+html[data-rally-appearance]{--demo-surface:var(--appearance-surface);--demo-ink:var(--appearance-ink);--demo-muted:var(--appearance-muted)}
+:root .shell.signature-app .header{box-sizing:border-box;min-height:calc(48px + var(--rally-safe-top))!important;padding-top:var(--rally-safe-top)!important}
+html[data-rally-display=standalone] body:not(.foundation-conversation) .shell.signature-app{padding-top:0!important}
+/* Reserve the fixed bar plus its actual bottom offset once, after all content. */
+:root body:not(.foundation-conversation) .shell.signature-app{padding-bottom:calc(var(--nav-clearance) + var(--rally-safe-bottom) + 20px)!important}
+:root .shell.signature-app .primary-nav{bottom:calc(8px + var(--rally-safe-bottom))!important}
+html[data-rally-display=standalone] body::before{content:'';position:fixed;inset:0 0 auto;height:var(--rally-safe-top);background:#202124;z-index:25;pointer-events:none}
+:root .shell.signature-app .group-primary-copy :is(h2,p,.group-identity-label){background:transparent!important}
+:root .shell.signature-app .group-primary-copy::before{background:var(--demo-photo)!important}
+:root .shell.signature-app .group-primary,.shell.signature-app .group-response{background:var(--demo-photo)!important}
+:root .shell.signature-app .group-primary :is(h2,p,.group-identity-label,.group-response-status,.group-response-status strong){color:var(--demo-photo-ink)!important}
+/* Remove inherited text-line backings; keep one continuous photographic plane. */
+:root .shell.signature-app .group-primary-copy{isolation:isolate}
+:root .shell.signature-app .group-conversation{background:var(--demo-photo)!important;color:var(--demo-photo-ink)!important}
+:root .shell.signature-app .group-conversation :is(strong,p,small){color:var(--demo-photo-ink)!important}
+:root .shell.signature-app .group-conversation button{background:var(--demo-surface)!important;color:var(--demo-ink)!important}
+:root .shell.signature-app .group-conversation button span{color:var(--demo-ink)!important}
+:root .shell.signature-app :is(.utility-icon,.group-widget-icon){background:#cf1728!important;color:#fff9ef!important;display:grid;place-items:center;flex-shrink:0}
+:root .shell.signature-app :is(.utility-icon,.group-widget-icon) svg{display:block;width:22px;height:22px;stroke:currentColor;color:inherit!important}
+:root .shell.signature-app .team-room-context{background:var(--demo-surface)!important;color:var(--demo-ink)!important}
+:root .shell.signature-app .team-room-context :is(h2,p,strong,small){color:var(--demo-ink)!important}
+:root .shell.signature-app .group-community-grid,.shell.signature-app .adaptive-today .grid{align-items:stretch}
+:root .shell.signature-app .group-community-grid>:is(.group-care,.group-conversation){align-self:stretch}
+.demo-details{font-size:.6875rem;line-height:1.5}.demo-details summary{min-height:44px;cursor:pointer;padding:12px}.demo-details[open]{display:grid;gap:8px}
+.citizen-community{margin:10px 0;color:var(--demo-ink)}.citizen-community h2{font-size:1rem;margin:0 0 8px}
+.citizen-people,.with-citizen-portraits{display:flex!important;gap:12px!important;overflow-x:auto;max-width:100%;padding-block:4px;align-items:start}
+.citizen-person,.with-citizen-portraits>.person,.with-citizen-portraits>.group-contact{flex:0 0 58px!important;min-width:58px!important;background:transparent;border:0;padding:0;color:var(--demo-ink);font:750 .75rem/1.4 inherit;display:grid;justify-items:center;gap:4px}
+.citizen-person{font-family:inherit;font-size:.75rem;font-weight:750;cursor:pointer;min-height:72px}
+.citizen-portrait{display:block;width:52px;height:52px;border-radius:50%;border:2px solid #cf1728;background-image:url('../assets/rally-one/groups-v2-people.webp');background-size:600% 100%;background-repeat:no-repeat;flex:none}
+.citizen-note,.citizen-community>small{display:block;font-size:.625rem;line-height:1.5;color:var(--demo-muted);margin-top:5px}
+.citizen-profile-dialog>.citizen-portrait{width:120px;height:120px;margin:16px auto}
+body.foundation-conversation .citizen-community{display:none}
+:root .shell.signature-app .team-room-context{background:var(--demo-photo)!important;color:var(--demo-photo-ink)!important}
+:root .shell.signature-app .team-room-context .team-room-link,.shell.signature-app .team-room-context .team-huddle{background:transparent!important;color:var(--demo-photo-ink)!important}
+:root .shell.signature-app .team-room-context :is(h2,p,strong,small){color:var(--demo-photo-ink)!important}
+html:not([data-rally-appearance]) #today[aria-label=Connect] .citizen-community{--demo-ink:#fff9ef;--demo-muted:#d0c2b3;color:var(--demo-ink)}
+.citizen-profile-dialog{width:min(410px,94vw);max-height:85dvh;overflow:auto;padding:22px;border:1px solid #82786f;border-radius:24px;background:var(--demo-surface);color:var(--demo-ink);font-family:inherit}
+.citizen-profile-dialog::backdrop{background:#101112b3}.citizen-profile-dialog button{min-height:44px;padding:8px 16px;background:var(--demo-surface);color:var(--demo-ink);border:1px solid #82786f;border-radius:12px}
+html[data-rally-display=standalone] .citizen-profile-dialog{max-height:calc(100dvh - var(--rally-safe-top) - var(--rally-safe-bottom) - 16px)}
+
+html[data-rally-display=standalone] body.foundation-conversation:not(.foundation-connect-keyboard)>.shell.signature-app{padding-top:var(--rally-safe-top);padding-bottom:var(--rally-safe-bottom)}
+html[data-rally-display=standalone] body.foundation-connect-keyboard::before{display:none}

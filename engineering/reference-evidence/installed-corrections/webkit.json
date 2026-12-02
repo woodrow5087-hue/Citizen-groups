@@ -1,0 +1,102 @@
+[
+  {
+    "mode": "legacy",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "legacy",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "legacy",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "legacy",
+    "route": "connect",
+    "violations": []
+  },
+  {
+    "mode": "legacy",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "connect",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "connect",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "connect",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "read",
+    "violations": []
+  }
+]
