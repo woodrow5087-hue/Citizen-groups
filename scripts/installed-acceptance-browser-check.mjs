@@ -24,7 +24,13 @@ try{
    await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));});
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal page overflow');
    const header=await p.locator('.header').boundingBox();assert.ok(header.height<=109,'One safe top inset plus compact header');
-   if(route!=='read'){for(const name of ['Dustin','Mandy','Nick'])assert.equal(await p.getByRole('button',{name:'Open '+name+' demo portrait profile'}).count(),1);}
+   assert.equal(await p.locator('.header .brand em').evaluate(e=>getComputedStyle(e).color),'rgb(227, 0, 43)','Wordmark must match Citizen flag red in every appearance');
+   if(route!=='read'){
+    const names=['Dustin','Mandy','Aiden','Nick','Dom','Garrett'];
+    for(const name of names)assert.equal(await p.getByRole('button',{name:'Open '+name+' demo portrait profile'}).count(),1);
+    assert.deepEqual(await p.locator('[data-citizen-profile]').evaluateAll(es=>es.map(e=>e.dataset.citizenProfile)),names.map(n=>n.toLowerCase()),'Owner-specified portrait order');
+    assert.equal(await p.locator('[data-citizen-profile] .citizen-portrait').evaluateAll(es=>es.every(e=>e instanceof HTMLImageElement&&e.complete&&e.naturalWidth===144&&e.naturalHeight===144&&e.getAttribute('src')==='../assets/rally-one/demo-portraits/'+e.closest('[data-citizen-profile]').dataset.citizenProfile+'.webp')),true,'Each original photograph crop loads');
+   }
    if(route==='groups'){
     assert.equal(await p.locator('.group-primary-copy h2').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
     const sizes=await p.locator('.group-community-grid').evaluate(e=>[...e.children].map(x=>x.getBoundingClientRect().height));assert.ok(Math.abs(sizes[0]-sizes[1])<=2,'Paired group widgets stretch together');
@@ -52,7 +58,7 @@ try{
   }
  }
  await p.locator('#preview-tools>summary').click();await p.locator('#scenario').selectOption('leader');if(await p.locator('#preview-tools[open]').count())await p.locator('#preview-tools>summary').click();await p.locator('#primary-nav [data-route=groups]').click();
- for(const name of ['Dustin','Mandy','Nick']){assert.equal(await p.getByRole('button',{name:'Open '+name+' demo portrait profile'}).count(),1);assert.ok(!(await p.locator('.group-care,.group-leader').allInnerTexts()).join(' ').includes(name),'Authorized portraits must not be care personas');}
+ for(const name of ['Dustin','Mandy','Aiden','Nick','Dom','Garrett']){assert.equal(await p.getByRole('button',{name:'Open '+name+' demo portrait profile'}).count(),1);assert.ok(!(await p.locator('.group-care,.group-leader').allInnerTexts()).join(' ').includes(name),'Authorized portraits must not be care personas');}
  await p.locator('#preview-tools>summary').click();await p.getByRole('button',{name:'Replay opening',exact:true}).click();assert.equal(await welcome.isVisible(),true);await p.keyboard.press('Escape');assert.equal(await welcome.isVisible(),false);
  await ctx.close();
 }finally{await b.close();await writeFile(out+'/results.json',JSON.stringify(results,null,2));}

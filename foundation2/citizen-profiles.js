@@ -2,10 +2,10 @@
    membership, message, attendance or pastoral-care identity mapping. */
 (function(){
  'use strict';
- const ids=['dustin','mandy','nick'];
- const people=RallyGroupsV2.profiles.filter(p=>ids.includes(p.id));
- const offsets={dustin:0,mandy:20,nick:60};
- const face=p=>'<span class="citizen-portrait" style="background-position:'+offsets[p.id]+'% 50%" aria-hidden="true"></span>';
+ const ids=['dustin','mandy','aiden','nick','dom','garrett'];
+ const people=ids.map(id=>RallyGroupsV2.profiles.find(p=>p.id===id));
+ // Direct crops of the six owner-supplied photographs; no generated or retouched faces.
+ const face=p=>'<img class="citizen-portrait" src="../assets/rally-one/demo-portraits/'+p.id+'.webp" width="144" height="144" alt="" aria-hidden="true">';
  const buttons=()=>people.map(p=>'<button type="button" class="citizen-person" data-citizen-profile="'+p.id+'" aria-label="Open '+p.name+' demo portrait profile">'+face(p)+'<span>'+p.name+'</span></button>').join('');
  const dialog=document.createElement('dialog');dialog.className='citizen-profile-dialog';dialog.setAttribute('aria-label','Citizen demonstration portrait');document.body.append(dialog);
  let origin;

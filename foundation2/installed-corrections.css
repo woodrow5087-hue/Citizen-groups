@@ -28,7 +28,7 @@ html[data-rally-display=standalone] body::before{content:'';position:fixed;inset
 .citizen-people,.with-citizen-portraits{display:flex!important;gap:12px!important;overflow-x:auto;max-width:100%;padding-block:4px;align-items:start}
 .citizen-person,.with-citizen-portraits>.person,.with-citizen-portraits>.group-contact{flex:0 0 58px!important;min-width:58px!important;background:transparent;border:0;padding:0;color:var(--demo-ink);font:750 .75rem/1.4 inherit;display:grid;justify-items:center;gap:4px}
 .citizen-person{font-family:inherit;font-size:.75rem;font-weight:750;cursor:pointer;min-height:72px}
-.citizen-portrait{display:block;width:52px;height:52px;border-radius:50%;border:2px solid #cf1728;background-image:url('../assets/rally-one/groups-v2-people.webp');background-size:600% 100%;background-repeat:no-repeat;flex:none}
+.citizen-portrait{display:block;box-sizing:border-box;width:52px;height:52px;border-radius:50%;border:2px solid #e3002b;object-fit:cover;flex:none}
 .citizen-note,.citizen-community>small{display:block;font-size:.625rem;line-height:1.5;color:var(--demo-muted);margin-top:5px}
 .citizen-profile-dialog>.citizen-portrait{width:120px;height:120px;margin:16px auto}
 body.foundation-conversation .citizen-community{display:none}
@@ -42,3 +42,6 @@ html[data-rally-display=standalone] .citizen-profile-dialog{max-height:calc(100d
 
 html[data-rally-display=standalone] body.foundation-conversation:not(.foundation-connect-keyboard)>.shell.signature-app{padding-top:var(--rally-safe-top);padding-bottom:var(--rally-safe-bottom)}
 html[data-rally-display=standalone] body.foundation-connect-keyboard::before{display:none}
+
+/* Match the Citizen flag SVG exactly in each appearance; leave greeting accents unchanged. */
+html .shell .brand em,html[data-rally-appearance] .shell .brand em{color:#e3002b!important}
