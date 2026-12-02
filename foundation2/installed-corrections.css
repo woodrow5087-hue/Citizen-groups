@@ -4,8 +4,8 @@ html[data-rally-appearance]{--demo-surface:var(--appearance-surface);--demo-ink:
 :root .shell.signature-app .header{box-sizing:border-box;min-height:calc(48px + var(--rally-safe-top))!important;padding-top:var(--rally-safe-top)!important}
 html[data-rally-display=standalone] body:not(.foundation-conversation) .shell.signature-app{padding-top:0!important}
 /* Reserve the fixed bar plus its actual bottom offset once, after all content. */
-:root body:not(.foundation-conversation) .shell.signature-app{padding-bottom:calc(var(--nav-clearance) + var(--rally-safe-bottom) + 20px)!important}
-:root .shell.signature-app .primary-nav{bottom:calc(8px + var(--rally-safe-bottom))!important}
+:root body:not(.foundation-conversation) .shell.signature-app{padding-bottom:calc(var(--nav-clearance) + var(--sig-safe-bottom) + 20px)!important}
+:root .shell.signature-app .primary-nav{bottom:calc(8px + var(--sig-safe-bottom))!important}
 html[data-rally-display=standalone] body::before{content:'';position:fixed;inset:0 0 auto;height:var(--rally-safe-top);background:#202124;z-index:25;pointer-events:none}
 :root .shell.signature-app .group-primary-copy :is(h2,p,.group-identity-label){background:transparent!important}
 :root .shell.signature-app .group-primary-copy::before{background:var(--demo-photo)!important}
