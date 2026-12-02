@@ -1,0 +1,22 @@
+[
+  {
+    "route": "today",
+    "rawChangedPixels": 851
+  },
+  {
+    "route": "groups",
+    "rawChangedPixels": 0
+  },
+  {
+    "route": "team",
+    "rawChangedPixels": 0
+  },
+  {
+    "route": "read",
+    "rawChangedPixels": 0
+  },
+  {
+    "route": "connect",
+    "rawChangedPixels": 0
+  }
+]

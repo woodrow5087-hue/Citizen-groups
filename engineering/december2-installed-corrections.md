@@ -1,0 +1,22 @@
+# PR181 physical acceptance correction
+
+Owner reports installed-mode regressions on1c0a083 and authorizes this bounded correction on the same isolated `rally-one/december2-consolidated-demo` branch/PR181. That source remains recovery history, not physical acceptance. Preserve original17873111ac/1799bfa158, canonicalc43/main32, accepted0beb/recovery and PR176/remotee89/operatora7d. No live member data, credentials, authenticated provider calls, protected reference edits, historical investigation or promotion.
+
+## Findings and corrections
+
+- Installed manifest launches `./`; welcome previously only opened with `?welcome=1`. Use the existing completed onboarding scenario and guarded personalized profile to distinguish first installed launch from returning profiles. First launch opens the original animation/setup automatically; successful setup already persists through the original profile owner. Replay remains explicit, normal refresh/return restores the profile, cancellation does not pretend setup completed. No additional storage key, auth mechanism or permission grant.
+- Header/greeting rules and installed insets overlapped across imported stylesheets. One shared safe-top variable and a48px content header remove excess spacing; the original four-tab floating navigation reserves its height plus bottom offset after the final content. A charcoal safe-top plane keeps the existing translucent iOS status bar readable. Actual native status/keyboard/safe areas still require physical acceptance.
+- The broad opt-in appearance text override can beat component roles through specificity, turning text/icons dark on dark surfaces while axe misses layered/aria-labeled cases. Scoped component paint roles now keep Groups conversation and Team Room foregrounds readable, SVG controls sized/visible, and Group caption lines transparent over one continuous angled plane. No assets or protected SVG primitives change. Grid items stretch to equal paired row heights while enlarged text remains naturally scrollable.
+- Demo copy/legacy link moves into a native collapsed Demo information disclosure. A short fictional-activity disclosure remains visible. The unchanged legacy destination is still keyboard accessible and tested; the navigation test now opens the disclosure before checking/following it. No route or capability is removed.
+
+## Authorized portrait recovery and privacy
+
+Existing `rally-one-groups-v2.js` catalog and `assets/rally-one/groups-v2-people.webp` already contain the owner-supplied Dustin/Mandy/Nick photographs. Reuse that catalog and exact sprite positions0/20/60%, without external lookups or approximations. The shared presentation rail appears across Today, Groups, Team, Connect and member/leader contexts; read-only profile dialogs use the same names/photos. Existing fictional contacts and all their functions remain accessible. Real portrait IDs never replace message, attendance, permission, membership, leader-follow-up or care IDs. Their dialogs explicitly carry no attributed activity/history. Fictional Marcus/Taylor care remains separate. No source photo or historical renderer is overwritten.
+
+## Validation and human gate
+
+New installed regression follows a genuine first launch without query flags through setup, saves/reloads/reopens a new tab, exercises default/Light/Dark/System and20 route/appearance states, synthetic59px/34px safe insets, horizontal fit, paired widget heights, caption transparency, real rendered widget/icon contrast, footer reachability above navigation, portrait consistency/read-only state and privacy separation, plus Replay. Existing layout tests explicitly dismiss uncompleted first-run onboarding to prepare their older fixture journeys; separate first-run assertions enforce the new requirement. All original functional, permission, storage, visual/source and threshold checks remain.
+
+Run the normal full exact-head workflows, Chromium/WebKit, original onboarding/legacy-return, standalone, game and persistence gates. Accepted pre-consolidation source references remain immutable; review captures are evidence, not new baselines. Source/provenance and final results are recorded in PR181 and the owner review package.
+
+Stop for physical iPhone Safari/Home Screen/VoiceOver acceptance on the corrected immutable preview. No canonical/default/production promotion is authorized. All historical promotion and security/branch-protection gates remain.

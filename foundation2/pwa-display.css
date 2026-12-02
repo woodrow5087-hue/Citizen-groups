@@ -58,3 +58,12 @@ html[data-rally-display=standalone] .shell.signature-destinations .read-standalo
 html[data-rally-display=standalone] .shell.signature-destinations .read-standalone #standalone-mount>p{
  margin-inline:var(--sig-shell-inset);
 }
+
+/* Native Today response popovers share the existing installed dialog bounds. */
+html[data-rally-display=standalone] .adaptive-response:popover-open{
+ inset:calc(var(--rally-safe-top) + 8px) calc(var(--rally-safe-right) + 8px)
+  calc(var(--rally-safe-bottom) + 8px) calc(var(--rally-safe-left) + 8px);
+ width:min(410px,calc(100% - var(--rally-safe-left) - var(--rally-safe-right) - 16px));
+ max-height:calc(100dvh - var(--rally-safe-top) - var(--rally-safe-bottom) - 16px);
+ overscroll-behavior:contain;
+}

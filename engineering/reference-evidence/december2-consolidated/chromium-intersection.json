@@ -1,0 +1,122 @@
+[
+  {
+    "mode": "legacy",
+    "stage": "welcome",
+    "violations": []
+  },
+  {
+    "mode": "legacy",
+    "stage": "campus",
+    "violations": []
+  },
+  {
+    "mode": "legacy",
+    "stage": "role",
+    "violations": []
+  },
+  {
+    "mode": "legacy",
+    "stage": "involvement",
+    "violations": []
+  },
+  {
+    "mode": "legacy",
+    "stage": "today",
+    "violations": []
+  },
+  {
+    "mode": "legacy",
+    "stage": "profile",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "stage": "welcome",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "stage": "campus",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "stage": "role",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "stage": "involvement",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "stage": "today",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "stage": "profile",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "stage": "welcome",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "stage": "campus",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "stage": "role",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "stage": "involvement",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "stage": "today",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "stage": "profile",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "stage": "welcome",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "stage": "campus",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "stage": "role",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "stage": "involvement",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "stage": "today",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "stage": "profile",
+    "violations": []
+  }
+]

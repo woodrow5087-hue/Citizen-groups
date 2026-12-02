@@ -11,7 +11,7 @@ try{
   const ctx=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
   await ctx.addInitScript(()=>{const original=window.matchMedia.bind(window);window.matchMedia=q=>q==='(display-mode: standalone)'?{matches:true,addEventListener(){}}:original(q);});
   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(new URL('/foundation2/',base).href);await page.locator('.greeting').waitFor();
+  await page.goto(new URL('/foundation2/',base).href);if(await page.locator('#foundation-welcome').isVisible())await page.locator('#foundation-welcome').press('Escape');await page.locator('.greeting').waitFor();
   assert.equal(await page.locator('html').getAttribute('data-rally-display'),'standalone');
   assert.equal(await page.locator('.foundation-launch').count(),0);
   for(const file of ['manifest.webmanifest','pwa/icon-180.png','pwa/icon-192.png','pwa/icon-512.png']){
@@ -29,7 +29,7 @@ try{
   await frame.locator('#screen-direct:not([hidden])').waitFor();
   assert.equal(await page.locator('#primary-nav').isVisible(),false);
   await frame.locator('#direct-input').fill('Standalone fictional draft');
-  await page.reload();await frame.locator('#screen-direct:not([hidden])').waitFor();
+  await page.reload();if(await page.locator('#foundation-welcome').isVisible())await page.locator('#foundation-welcome').press('Escape');await frame.locator('#screen-direct:not([hidden])').waitFor();
   assert.equal(await frame.locator('#direct-input').inputValue(),'Standalone fictional draft');
   await page.screenshot({path:out+'/'+width+'-connect.png'});
   await page.locator('.connect-return').click();await page.locator('#primary-nav [data-route=read][aria-current=page]').waitFor();

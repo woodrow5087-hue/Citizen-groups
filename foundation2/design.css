@@ -1,10 +1,14 @@
+@import url("../rallypoint-welcome.css");
+@import url("../rally-one.css");
 @import url("signature.css");
 @import url("signature-today.css");
 @import url("adaptive-today.css");
 @import url("signature-destinations.css");
 @import url("connect-fullscreen.css");
 @import url("pwa-display.css");
+@import url("appearance.css");
 @import url("../rally-one-groups-v2.css");
+@import url("installed-corrections.css");
 /* Rally One · Foundation 2
    Deliberately single-owner design system for the Today vertical slice.
    Existing approved photo-profile CSS stays scoped to its renderer; no framework or global override stack. */
@@ -56,7 +60,10 @@ a{color:inherit}
 .preview-tools-panel label{font-weight:750;font-size:.8125rem}
 .preview-tools-panel select{width:100%;border:1px solid #6b6d70;border-radius:10px;background:#202325;color:var(--ink);padding:8px}
 .preview-tools-panel small{font-size:.6875rem;line-height:1.4;color:var(--muted)}
-#today{min-width:0;outline-offset:-1px}
+#today{min-width:0}
+/* Route changes focus the main landmark for assistive technology. Keep the
+   visible focus indicators on controls rather than framing the whole page. */
+#today:focus{outline:none;box-shadow:none}
 .greeting{margin:var(--space-2) 0 var(--space-4)}
 .eyebrow{text-transform:uppercase;font-size:.6875rem;font-weight:800;letter-spacing:.09em;line-height:1.45;color:var(--muted)}
 .greeting h1{font-size:var(--type-display);line-height:1.06;letter-spacing:-.053em;margin:6px 0 8px;font-weight:800;overflow-wrap:anywhere}
@@ -518,3 +525,17 @@ button.member-help{font:inherit;font-weight:800;color:var(--ink);background:tran
  .utility-link:hover,.read-game-link:hover{background:#34383a}
  .primary-nav a:hover,.header-actions button:hover,.header-actions a:hover{background:#34383a}
 }
+
+
+/* The shared opening artwork and transitions sit in a Foundation modal. */
+.foundation-welcome.rp-gateway{
+ position:fixed;inset:0;width:min(100%,460px);max-width:none;
+ height:100%;height:100dvh;max-height:none;margin:auto;padding:0;border:0;
+ --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+}
+.foundation-welcome::backdrop{background:#1c1c20}
+.foundation-welcome:focus{outline:none;box-shadow:none}
+.foundation-welcome .rp-onboard-back{font-size:1.5rem}
+
+.foundation-setup-form{display:flex;flex:1;flex-direction:column}
+.foundation-setup-form .rp-campus-card:focus-visible{outline-offset:2px}

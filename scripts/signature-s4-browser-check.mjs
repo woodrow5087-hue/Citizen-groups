@@ -31,6 +31,7 @@ try{
     const hit=await link.evaluate(el=>{const r=el.getBoundingClientRect();return {w:r.width,h:r.height,hit:el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))};});
     assert.ok(hit.w>=44&&hit.h>=44&&hit.hit,role+'/'+pose+'/'+route+' native navigation target '+JSON.stringify(hit));
    }
+   const details=page.locator('.demo-details');if(!(await details.evaluate(e=>e.open)))await details.locator('summary').click();
    const footer=page.locator('.preview-footer a');await footer.focus();await footer.scrollIntoViewIfNeeded();
    assert.ok(await footer.evaluate(el=>el.getBoundingClientRect().bottom<=document.querySelector('#primary-nav').getBoundingClientRect().top),role+'/'+pose+'/'+route+' final link reachable');
    await page.evaluate(()=>window.scrollTo(0,0));

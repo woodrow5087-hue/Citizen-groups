@@ -87,14 +87,17 @@ async function labelsWhole(page,label){
 }
 async function bottomClearance(page,label){
  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await frames(page);
+ // The legacy destination remains available inside the intentional demo disclosure.
+ const details=page.locator('.demo-details');if(!(await details.evaluate(e=>e.open)))await details.locator('summary').click();
+ await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await frames(page);
  const value=await page.evaluate(()=>{
   const nav=document.getElementById('primary-nav').getBoundingClientRect();
-  const nodes=[...document.querySelectorAll('.preview-footer>span,.preview-footer>a')];
+  const nodes=[...document.querySelectorAll('.preview-footer>span,.preview-footer a')];
   const last=document.querySelector('.adaptive-today')?.lastElementChild;if(last)nodes.push(last);
   return {navTop:nav.top,items:nodes.map(node=>{const rect=node.getBoundingClientRect();return {tag:node.tagName,className:node.className,bottom:rect.bottom};})};
  });
  assert.ok(value.items.length>=3&&value.items.every(item=>item.bottom<=value.navTop-3),label+' final content/footer clear floating navigation: '+JSON.stringify(value));
- const footer=page.locator('.preview-footer>a');await footer.evaluate(node=>node.scrollIntoView({block:'end'}));await frames(page);await footer.focus();
+ const footer=page.locator('.preview-footer a');await footer.evaluate(node=>node.scrollIntoView({block:'end'}));await frames(page);await footer.focus();
  const focus=await footer.evaluate(node=>{const rect=node.getBoundingClientRect(),nav=document.getElementById('primary-nav').getBoundingClientRect(),hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);return {focused:node===document.activeElement,bottom:rect.bottom,navTop:nav.top,hit:!!hit&&(hit===node||node.contains(hit))};});
  assert.ok(focus.focused&&focus.hit&&focus.bottom<=focus.navTop-3,label+' final footer link/focus remains unobscured: '+JSON.stringify(focus));
  await navigationHits(page,label+' at document bottom',{connect:false});

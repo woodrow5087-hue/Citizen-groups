@@ -1,0 +1,389 @@
+[
+  {
+    "mode": "dark",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "connect",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "care-modal",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "thread",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "direct",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "room",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "plans",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "people",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "new-dialog",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "route": "ask",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "today",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "span > em"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.18 (foreground color: #ff7b83, background color: #f7efe4, font size: 17.3pt (23px), font weight: bold). Expected contrast ratio of 3:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "light",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "connect",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "care-modal",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "thread",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "direct",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "room",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "plans",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "people",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "new-dialog",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "route": "ask",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "connect",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "care-modal",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "thread",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "direct",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "room",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "plans",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "people",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "new-dialog",
+    "violations": []
+  },
+  {
+    "mode": "system",
+    "route": "ask",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "role": "visitor",
+    "route": "today",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "span > em"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.18 (foreground color: #ff7b83, background color: #f7efe4, font size: 17.3pt (23px), font weight: bold). Expected contrast ratio of 3:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "light",
+    "role": "visitor",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "role": "visitor",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "role": "visitor",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "role": "team",
+    "route": "today",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "span > em"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.18 (foreground color: #ff7b83, background color: #f7efe4, font size: 17.3pt (23px), font weight: bold). Expected contrast ratio of 3:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "light",
+    "role": "team",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "role": "team",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "role": "team",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "role": "leader",
+    "route": "today",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": [
+          {
+            "target": [
+              "span > em"
+            ],
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.18 (foreground color: #ff7b83, background color: #f7efe4, font size: 17.3pt (23px), font weight: bold). Expected contrast ratio of 3:1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "light",
+    "role": "leader",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "role": "leader",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "light",
+    "role": "leader",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "visitor",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "visitor",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "visitor",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "visitor",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "team",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "team",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "team",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "team",
+    "route": "read",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "leader",
+    "route": "today",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "leader",
+    "route": "groups",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "leader",
+    "route": "team",
+    "violations": []
+  },
+  {
+    "mode": "dark",
+    "role": "leader",
+    "route": "read",
+    "violations": []
+  }
+]

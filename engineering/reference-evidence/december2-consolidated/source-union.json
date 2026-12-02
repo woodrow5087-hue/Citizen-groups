@@ -1,0 +1,85 @@
+{
+  "pr178": "73111ac12d70d0aa675a97dd596ee21cfc5059f4",
+  "pr179": "9bfa158a5f6568070a9196952934930233f4b2f4",
+  "commonBase": "014ace3375e0a260e6cebe95403fc7b376bbaae4",
+  "phase": "precommit resolved integration",
+  "indexIsExactDocumentedUnion": true,
+  "designIsPR178PlusSingleAppearanceImport": true,
+  "originalSpecificFiles": [
+    {
+      "path": "foundation2/adaptive-today.css",
+      "sourceCommit": "73111ac12d70d0aa675a97dd596ee21cfc5059f4",
+      "sha256": "53da4b69d2d3f157fdd3ccd3b79f3bea8ab593db2fa91cb3f27e9b468b955b95",
+      "byteIdentical": true
+    },
+    {
+      "path": "foundation2/app.js",
+      "sourceCommit": "73111ac12d70d0aa675a97dd596ee21cfc5059f4",
+      "sha256": "6973fd769e2cbdd8d4892e775455c99cbda1edb1542da6ae18857505b320b9aa",
+      "byteIdentical": true
+    },
+    {
+      "path": "foundation2/signature-destinations.css",
+      "sourceCommit": "73111ac12d70d0aa675a97dd596ee21cfc5059f4",
+      "sha256": "b8999c0bbdb9938682cdbbdad81ba3c63e448936253f6c4363978ecd9a7a1a73",
+      "byteIdentical": true
+    },
+    {
+      "path": "foundation2/today-view.js",
+      "sourceCommit": "73111ac12d70d0aa675a97dd596ee21cfc5059f4",
+      "sha256": "afa7631a536260d654b7d53f29249566432a166acf8e976266aefb06d4bbf630",
+      "byteIdentical": true
+    },
+    {
+      "path": "foundation2/welcome.js",
+      "sourceCommit": "73111ac12d70d0aa675a97dd596ee21cfc5059f4",
+      "sha256": "e1586b20cc301bcf6a9343e1df7b4fae9591c2ee330db3f79a8f68b1baf5707c",
+      "byteIdentical": true
+    },
+    {
+      "path": "scripts/convergence2a-preview-check.mjs",
+      "sourceCommit": "73111ac12d70d0aa675a97dd596ee21cfc5059f4",
+      "sha256": "5c219f16e860758812554b07f276ea713a91afbac30eec18efbd49e6f1eeb823",
+      "byteIdentical": true
+    },
+    {
+      "path": "scripts/groups-team-browser-check.mjs",
+      "sourceCommit": "73111ac12d70d0aa675a97dd596ee21cfc5059f4",
+      "sha256": "9d413221f3ba1b8d002b73cb07e689e4653af20419f0c1e57e3456db28285316",
+      "byteIdentical": true
+    },
+    {
+      "path": "test/foundation2-today.test.cjs",
+      "sourceCommit": "73111ac12d70d0aa675a97dd596ee21cfc5059f4",
+      "sha256": "e935791bddc8537caa43209025ca0487459f6d8f8e589601001ed3eb2549b308",
+      "byteIdentical": true
+    },
+    {
+      "path": "foundation2/appearance.js",
+      "sourceCommit": "9bfa158a5f6568070a9196952934930233f4b2f4",
+      "sha256": "8e043ac5cb9e33ec8bbdc5db64d0355ccf255bdda63e2d968fb693cb627f0e78",
+      "byteIdentical": true
+    },
+    {
+      "path": "foundation2/connect-presentation.js",
+      "sourceCommit": "9bfa158a5f6568070a9196952934930233f4b2f4",
+      "sha256": "054c82eecee4e0ad8e6f526d503737de31db0842993a8eeda9aade64ac8e9c42",
+      "byteIdentical": true
+    },
+    {
+      "path": "scripts/appearance-browser-check.mjs",
+      "sourceCommit": "9bfa158a5f6568070a9196952934930233f4b2f4",
+      "sha256": "8cdb1277f84e9100f4091835874f9de8c9b072c6ffa0256ad8acae061cad9ccf",
+      "byteIdentical": true
+    },
+    {
+      "path": "test/appearance.test.cjs",
+      "sourceCommit": "9bfa158a5f6568070a9196952934930233f4b2f4",
+      "sha256": "da68517aa13cdcf5b0e8dbf78cc116e602d661c5aae1591bfffd9168cd7b2233",
+      "byteIdentical": true
+    }
+  ],
+  "noOriginalReferenceThresholdOrAssertionRelaxation": true,
+  "appearanceCSSIsPR179PlusThreeSemanticCompatibilityRules": true,
+  "resolvedAppearanceCSSSHA256": "1aec3b03fba86d7d2f52078986e3b4dee6ff45f3a278d584c13410cdaf35b981"
+}
