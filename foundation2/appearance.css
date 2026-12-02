@@ -60,3 +60,5 @@ html[data-rally-appearance] .group-conversation button{background:var(--appearan
 
 /* PR178’s dark-header brand accent also needs the explicit Light palette. */
 html[data-rally-appearance] .shell .brand em{color:var(--appearance-link)!important}
+html[data-rally-appearance] .shell .adaptive-today .greet{background:var(--appearance-canvas)!important;color:var(--appearance-ink)!important}
+html[data-rally-appearance] .shell .header-spotify{background:var(--appearance-photo-plane)!important}

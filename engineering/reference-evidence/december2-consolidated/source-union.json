@@ -5,7 +5,6 @@
   "phase": "precommit resolved integration",
   "indexIsExactDocumentedUnion": true,
   "designIsPR178PlusSingleAppearanceImport": true,
-  "appearanceCSSIsPR179PlusSingleSemanticBrandAccent": true,
   "originalSpecificFiles": [
     {
       "path": "foundation2/adaptive-today.css",
@@ -80,5 +79,7 @@
       "byteIdentical": true
     }
   ],
-  "noOriginalReferenceThresholdOrAssertionRelaxation": true
+  "noOriginalReferenceThresholdOrAssertionRelaxation": true,
+  "appearanceCSSIsPR179PlusThreeSemanticCompatibilityRules": true,
+  "resolvedAppearanceCSSSHA256": "1aec3b03fba86d7d2f52078986e3b4dee6ff45f3a278d584c13410cdaf35b981"
 }

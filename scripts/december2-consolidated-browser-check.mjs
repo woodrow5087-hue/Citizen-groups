@@ -67,6 +67,16 @@ try {
     assert.match(await page.locator('#today h1').innerText(), /Taylor/);
     assert.match(await page.locator('.member-context').innerText(), /North campus/);
     assert.equal(await page.locator('.header-spotify').isVisible(), true);
+    // An aria-labeled heading and external SVG are not reliably covered by axe
+    // contrast inference. Check their actual rendered foreground/surface roles.
+    const paint = await page.evaluate(() => {
+      const rgb = (selector, property) => getComputedStyle(document.querySelector(selector))[property].match(/[\d.]+/g).slice(0, 3).map(Number);
+      return {background: rgb('.adaptive-today .greet', 'backgroundColor'), heading: rgb('.adaptive-today h1', 'color'), name: rgb('.profile-entry', 'color'), date: rgb('.member-context p', 'color'), spotify: rgb('.header-spotify', 'backgroundColor')};
+    });
+    const luminance = rgb => rgb.map(x => x / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4).reduce((sum, x, i) => sum + x * [.2126, .7152, .0722][i], 0);
+    const contrast = (a, b) => {const pair = [luminance(a), luminance(b)].sort((a, b) => a - b); return (pair[1] + .05) / (pair[0] + .05);};
+    for (const role of ['heading', 'name', 'date']) assert.ok(contrast(paint[role], paint.background) >= 4.5, mode + ' rendered greeting contrast: ' + role);
+    assert.ok(contrast([255, 255, 255], paint.spotify) >= 3, mode + ' original white Spotify icon must remain visible');
     await audit('today');
     await page.locator('#preview-tools>summary').click();
     assert.equal(await page.locator('[name=appearance]:checked').count(), mode === 'legacy' ? 0 : 1);
