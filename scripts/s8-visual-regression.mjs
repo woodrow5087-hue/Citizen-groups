@@ -3,6 +3,7 @@
 // as a separately captured historical reference with its intentional delta.
 // No saved image baselines, masks, tolerances, or application style overrides.
 import assert from 'node:assert/strict';
+import portraits from './demo-portrait-authorization.cjs';
 import invariant from './s9br-onboarding-source-invariant.cjs';
 import ux from '../test/helpers/ux01-source.cjs';
 import restoreConnect from '../test/helpers/ux03-source.cjs';
@@ -59,8 +60,9 @@ async function protectedEntries(root,directory=''){
 }
 async function protect(){
  const current=await protectedEntries('dist');
- assert.deepEqual(current,[...await protectedEntries(reference),'rally-one-widgets.js'].sort(),'Protected file inventory changed');
+ assert.deepEqual(current,[...await protectedEntries(reference),'rally-one-widgets.js',...Object.keys(portraits.authorized)].sort(),'Protected file inventory changed');
  for(const file of current){
+  if(Object.hasOwn(portraits.authorized,file)){portraits.verify(file,await readFile(resolve('dist',file)));continue;}
   const actual=await readFile(resolve('dist',file)),approved=await readFile(resolve(file==='rally-one-widgets.js'?adaptiveReference:reference,file));
   if(file==='rallypoint-welcome.js')invariant.assertWelcomeSource(approved,actual);
   else if(file==='rally-one-graphite-parity.css')assert.equal(ux.restoreUXSource(file,actual.toString()),approved.toString(),'Only exact owner-approved Read and UX02 additions are permitted');

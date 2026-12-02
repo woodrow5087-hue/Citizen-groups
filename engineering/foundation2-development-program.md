@@ -2,6 +2,9 @@
 Status: isolated December 2 consolidation of exact PR17873111ac and PR1799bfa158; both originals preserved. Native physical acceptance and promotion HOLD remain; accepted0beb and all recovery references preserved.
 Canonical: `c43ad897b0eb7b1273661ea31c69fcc88c5687ae`; production main32bed048 unchanged.
 
+## PR181 exact portrait inventory authorization
+Owner authorizes only the six original demo-portrait assets added at90f30b1. The inventory guard enumerates their exact paths and pins SHA-256 bytes in `scripts/demo-portrait-authorization.cjs`; all historical references, other protected bytes and zero-pixel comparisons remain unchanged. No photographs altered. Complete normal exact-head QA and immutable preview verification required; historical promotion blockers and physical acceptance remain pending. Same demo branch only; no canonical/production change.
+
 ## PR181 installed physical defects — current authorized correction
 Owner rejects installed appearance on1c0a083 and authorizes only bounded first-launch/profile restoration, semantic paint/layout/safe-area/nav correction, existing Citizen portrait recovery and reduced demo copy. Same branch/PR181 only. See [correction contract](december2-installed-corrections.md). Real Dustin/Mandy/Nick portrait profiles stay read-only and separate from fictional care/attendance/message identities. Preserve every engine/permission/store, original branches, canonical/main, PR176/operator and accepted0beb/recovery. Run all existing normal gates plus installed-first-entry/contrast/privacy coverage; no protected baseline or threshold changes. No live data/auth tests, unrelated investigation, promotion or new feature program. Physical corrected-source acceptance remains pending.
 
